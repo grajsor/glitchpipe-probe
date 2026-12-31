@@ -1,0 +1,28 @@
+2026-12-31T18:41:14.1395134+00:00 startup phase=on-startup ms=212
+2026-12-31T18:41:14.2138841+00:00 startup phase=before-window ms=286
+2026-12-31T18:41:14.3906177+00:00 startup phase=xaml-done ms=463
+2026-12-31T18:41:14.4583912+00:00 startup phase=window-built ms=530
+2026-12-31T18:41:14.4735929+00:00 startup phase=show-called ms=546
+2026-12-31T18:41:14.6265572+00:00 startup phase=loaded ms=699
+2026-12-31T18:41:14.6820441+00:00 startup phase=show-returned ms=754
+2026-12-31T18:41:14.7029478+00:00 stall priority=Input waited=375 from=MainWindow.InitializeComponent
+2026-12-31T18:41:14.7174790+00:00 startup phase=window-shown ms=790
+2026-12-31T18:41:14.7492122+00:00 startup phase=crash-notice-done ms=821
+2026-12-31T18:41:14.7496355+00:00 startup phase=questions-waited ms=822
+2026-12-31T18:41:15.0136104+00:00 startup phase=startup-tabs-done ms=1086
+2026-12-31T18:41:15.0270077+00:00 stall priority=Input waited=383 from=MainWindow.<.ctor>b__574_15
+2026-12-31T18:41:15.0288270+00:00 stall priority=Input waited=371 from=App.OnStartup
+2026-12-31T18:41:15.0290083+00:00 stall priority=Input waited=310 from=MainWindow.ShowBuildAge
+2026-12-31T18:41:15.0613071+00:00 stall priority=Background waited=388 from=App.OnStartup
+2026-12-31T18:41:15.0758078+00:00 stall priority=ContextIdle waited=800 from=MainWindow.InitializeComponent
+2026-12-31T18:41:15.0766183+00:00 stall priority=ContextIdle waited=787 from=MainWindow.InitializeComponent
+2026-12-31T18:41:15.0776330+00:00 stall priority=ContextIdle waited=545 from=MainWindow.BuildStrip
+2026-12-31T18:41:15.1382885+00:00 startup phase=jumplist-done ms=1210
+2026-12-31T18:41:15.1383876+00:00 startup phase=first-idle ms=1210
+2026-12-31T18:41:15.2128870+00:00 ui-load uia-calls=1020 uia-ms=19 ui-ms=428 gen2=0
+2026-12-31T18:41:15.6163219+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T18:41:15.8154994+00:00 stall priority=ContextIdle waited=208 from=SessionDrawer.ShowLayouts
+2026-12-31T18:41:15.8161220+00:00 stall priority=ContextIdle waited=208 from=SessionDrawer.ShowLayouts
+2026-12-31T18:41:16.1405015+00:00 stall priority=Background waited=228 from=App.Main
+2026-12-31T18:41:16.1470669+00:00 stall priority=ContextIdle waited=236 from=App.Main
+2026-12-31T18:41:16.2117864+00:00 ui-load uia-calls=5448 uia-ms=107 ui-ms=628 gen2=0
