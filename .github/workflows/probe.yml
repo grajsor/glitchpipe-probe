@@ -1,7 +1,10 @@
-# The eleventh look at GitHub's free Windows machines, 2 of them: the tenth
-# again, with what stopped it worked around. On WSL 1 systemd's helper cannot
-# read its files, and with it Ubuntu 26.04's openssh-server is not installed.
-# The answers are in the branches results-wsl1-again-<machine>.
+# The twelfth look at GitHub's free Windows machines, 10 of them for the six
+# parts of the window tests. WSL 2 can freeze a machine with an AMD EPYC 9V45
+# (actions/runner-images#14938), so such a machine stops before WSL starts. The
+# others take the next free part, and another when they are done. A part is
+# taken by making a tag, which only one machine can. No secret; the only
+# action is GitHub's own cache. The answers: branches results-m<machine>, and
+# results-shared for all of them.
 name: probe
 
 on:
@@ -22,6 +25,7 @@ env:
   # One commit for every machine, also when master moves meanwhile.
   CODE_COMMIT: 401dcc68cbce39665a94063f9b0a8532749d2da2
   PARTS: '6'
+  MACHINES: '10'
   WSL_UTF8: '1'
   DOTNET_NOLOGO: '1'
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -331,89 +335,60 @@ env:
   # Ubuntu and the test server, in a process of its own beside the build.
   LINUX: |
     $began = [Diagnostics.Stopwatch]::StartNew()
-    $ubuntu = "Ubuntu-$env:UBUNTU"
-    [IO.File]::WriteAllText("$env:USERPROFILE\.wslconfig", "[general]`ninstanceIdleTimeout=-1`n")
-    Ask 'WSL 1 feature' { (Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux).State }
-    Invoke-Timed 'wsl-default-1' { wsl.exe --set-default-version 1 }
-    Invoke-Timed 'wsl-install' { wsl.exe --install --distribution $ubuntu --no-launch }
-    # Nothing may start it as version 2: that is the machine that freezes.
-    $env:WSL_UTF8 = '1'
-    $list = (wsl.exe --list --verbose | Out-String).Replace("`0", '')
-    Say "installed: $(($list.Trim() -split '\r?\n')[-1].Trim())"
-    if ($list -notmatch "$([regex]::Escape($ubuntu))\s+\S+\s+1\b") { throw "$ubuntu is not on WSL 1" }
-    $setup = @'
+    $image = 'C:\wsl-ready\ubuntu.vhdx'
+    # As TOOLING.md wants it: NAT, and up also while nothing uses it.
+    [IO.File]::WriteAllText("$env:USERPROFILE\.wslconfig",
+        "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nnetworkingMode=nat`nvmIdleTimeout=-1`n")
+    if (Test-Path $image) {
+        Invoke-Timed 'wsl-import' { wsl.exe --import-in-place Ubuntu-26.04 $image }
+    }
+    else {
+        Invoke-Timed 'wsl-install' { wsl.exe --install --distribution Ubuntu-26.04 --no-launch }
+        # An ordinary user with sudo, as on the build laptop, and the packages
+        # up.sh would install, by its own list.
+        $setup = @'
     set -eux
-    uname -a
     id probe 2>/dev/null || useradd -m -s /bin/bash -u 1000 probe || useradd -m -s /bin/bash probe
     echo 'probe ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/probe
     chmod 440 /etc/sudoers.d/probe
-    printf '[user]\ndefault=probe\n' >/etc/wsl.conf
-    # Without systemd a package would start its own server from its init script.
-    printf '#!/bin/sh\nexit 101\n' >/usr/sbin/policy-rc.d
-    chmod 755 /usr/sbin/policy-rc.d
-    # On WSL 1 these two fail on their own files, and take openssh-server's
-    # install with them; they would make the users and folders made here.
-    for helper in systemd-sysusers systemd-tmpfiles; do
-      dpkg-divert --local --rename --add "/usr/bin/$helper"
-      printf '#!/bin/sh\nexit 0\n' >"/usr/bin/$helper"
-      chmod 755 "/usr/bin/$helper"
-    done
-    getent group _ssh || groupadd --system _ssh
-    id sshd || useradd --system --no-create-home --home-dir /run/sshd --shell /usr/sbin/nologin --gid nogroup sshd
+    printf '[boot]\nsystemd=true\n[user]\ndefault=probe\n' >/etc/wsl.conf
+    systemctl mask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service unattended-upgrades.service || true
+    echo 'DPkg::Lock::Timeout "300";' >/etc/apt/apt.conf.d/99probe
     packages=$(sed -n 's/^for p in \(openssh-server.*\); do$/\1/p' glitchpipe/tests/sshd/up.sh)
     test -n "$packages"
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
     apt-get install -y -qq $packages
-    # Does ss name the process behind a port? up.sh and the tests ask it.
-    python3 -m http.server 2299 --bind 127.0.0.1 >/dev/null 2>&1 &
-    listener=$!
-    sleep 2
-    if ss -ltnpH 'sport = :2299' | grep -q "pid=$listener"; then
-      echo works >/root/ss-answer
-    else
-      echo 'does not work, stand-in used' >/root/ss-answer
-      cat >/usr/local/bin/ss <<'SS'
-    #!/bin/bash
-    # For this trial only: names the test server's listener on a port.
-    port=$(sed -n 's/.*sport = :\([0-9]*\).*/\1/p' <<<"$*")
-    case $port in
-      2222) want='sshd .*/modern\.conf' ;;
-      2223) want='sshd .*/kbd\.conf' ;;
-      2224) want='sshd .*/legacy\.conf' ;;
-      2225) want='sshd .*/kerberos\.conf' ;;
-      3390) want='xrdp --nodaemon' ;;
-      8888) want='krb5kdc' ;;
-      *) exit 0 ;;
-    esac
-    for pid in $(ls /proc | grep -E '^[0-9]+$' | sort -n); do
-      line=$(tr '\0' ' ' 2>/dev/null <"/proc/$pid/cmdline") || continue
-      [[ $line =~ ^(sshd:\ )?(/usr/s?bin/)?$want ]] || continue
-      echo "LISTEN 0 128 0.0.0.0:$port 0.0.0.0:* users:((\"server\",pid=$pid,fd=3))"
-      exit 0
-    done
-    exit 0
-    SS
-      chmod 755 /usr/local/bin/ss
-    fi
-    kill $listener
+    apt-get clean
+    # up.sh switches the packaged sshd off only when it installed it itself.
+    systemctl disable ssh.socket ssh.service || true
     '@
-    [IO.File]::WriteAllText("$env:USERPROFILE\wsl-setup.sh", $setup.Replace("`r", '') + "`n")
-    Set-Location $env:USERPROFILE
-    Invoke-Timed 'wsl-setup' { wsl.exe --distribution $ubuntu -u root -e bash ./wsl-setup.sh }
-    Ask 'ss' { wsl.exe --distribution $ubuntu -u root -e cat /root/ss-answer }
-    wsl.exe --terminate $ubuntu
-    wsl.exe --set-default $ubuntu
-    if ($LASTEXITCODE -ne 0) { throw "$ubuntu is not there ($LASTEXITCODE)" }
-    Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
-    wsl.exe -u root -e mkdir -p -m 755 /run/sshd
-    Set-Location $code
-    try { Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh } }
-    catch {
-        Get-Content "$results\up.txt" -Tail 8 | ForEach-Object { Say "  $_" }
-        Ask 'server logs' { wsl.exe -u root -e bash -c 'cd tests/sshd/out && tail -n 15 *.log krb5/*.log' }
-        throw
+        [IO.File]::WriteAllText("$env:USERPROFILE\wsl-setup.sh", $setup.Replace("`r", '') + "`n")
+        Set-Location $env:USERPROFILE
+        Invoke-Timed 'wsl-setup' { wsl.exe --distribution Ubuntu-26.04 -u root -e bash ./wsl-setup.sh }
+        wsl.exe --terminate Ubuntu-26.04
+        if ($env:KEEP_IMAGE -eq '1') {
+            New-Item -ItemType Directory -Force (Split-Path $image) | Out-Null
+            # Ending Ubuntu alone leaves its disk in use by WSL's own machine.
+            Invoke-Timed 'wsl-shutdown' { wsl.exe --shutdown }
+            foreach ($try in 1..6) {
+                try { Invoke-Timed "wsl-export-$try" { wsl.exe --export Ubuntu-26.04 $image --format vhd }; break }
+                catch {
+                    Get-Content "$results\wsl-export-$try.txt" | Where-Object { $_ } | ForEach-Object { Say "  $_" }
+                    if ($try -eq 6) { throw }
+                    Remove-Item $image -Force -ErrorAction Ignore
+                    Start-Sleep 5
+                }
+            }
+            Say ('the image: {0:0} MB' -f ((Get-Item $image).Length / 1MB))
+        }
     }
+    wsl.exe --set-default Ubuntu-26.04
+    if ($LASTEXITCODE -ne 0) { throw "Ubuntu-26.04 is not there ($LASTEXITCODE)" }
+    # One program that stays, so that Ubuntu does too.
+    Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
+    Set-Location $code
+    Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh }
     Say ('linux: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
 
   SETUP: |
@@ -425,16 +400,14 @@ env:
         -RedirectStandardOutput "$results\linux-console.txt" -RedirectStandardError "$results\linux-errors.txt"
     $null = $linux.Handle # or its exit code is lost
     try {
-        Set-Location $code
-        Invoke-Timed 'sshnet' { pwsh -NoProfile -File external/sshnet/build.ps1 }
-        Invoke-Timed 'build' { dotnet build ssh.slnx -c Release }
+        Build-Code
         Say ('build: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
     }
     finally {
         if (-not $linux.WaitForExit(900000)) { $linux.Kill($true); Say 'linux: NOT READY after 15 minutes' }
         if (Test-Path $linuxSummary) { Get-Content $linuxSummary | ForEach-Object { Say "  $_" } }
         Say "linux: exit code $($linux.ExitCode)"
-        Say ('setup: {0:0} s' -f $began.Elapsed.TotalSeconds)
+        Say ('setup, both at once: {0:0} s' -f $began.Elapsed.TotalSeconds)
         foreach ($port in 2222, 2223, 2224, 2225, 3390) {
             $client = [Net.Sockets.TcpClient]::new()
             try { $open = $client.ConnectAsync('127.0.0.1', $port).Wait(3000) }
@@ -442,36 +415,60 @@ env:
             finally { $client.Dispose() }
             if (-not $open) { Say "port ${port}: NO ANSWER" }
         }
-        Ask 'virtual machine processes' { $vm = Get-Process vmmem*, vmwp -ErrorAction Ignore; if ($vm) { $vm.ProcessName } else { 'none' } }
     }
-    if ($linux.ExitCode -ne 0) { throw 'the test server is not up' }
+
+  # The next part nobody has, or nothing when all are taken.
+  QUEUE: |
+    function Get-FreePart {
+        foreach ($part in 1..[int]$env:PARTS) {
+            $body = @{ ref = "refs/tags/part-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-$part"; sha = $env:GITHUB_SHA } | ConvertTo-Json
+            $status = 0
+            $answer = Invoke-RestMethod -Method Post -Uri "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/git/refs" -Body $body `
+                -Headers @{ Authorization = "Bearer $env:API_TOKEN"; Accept = 'application/vnd.github+json' } `
+                -ContentType 'application/json' -SkipHttpErrorCheck -StatusCodeVariable status -MaximumRetryCount 0
+            if ($status -eq 201) { return $part }
+            if ($status -ne 422 -or "$($answer.message)" -notmatch 'already exists') { throw "part $part could not be asked for: $status $($answer.message)" }
+        }
+    }
 
 jobs:
-  tests:
-    name: WSL 1, machine ${{ matrix.machine }}
+  machines:
+    name: machine ${{ matrix.machine }}
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        machine: [1, 2]
+        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     env:
-      UBUNTU: '26.04'
-      RESULTS_NAME: wsl1-again-${{ matrix.machine }}
+      RESULTS_NAME: m${{ matrix.machine }}
     steps:
+      # Before anything else: on the wrong processor WSL must never start.
+      - name: Is this machine usable
+        id: processor
+        run: |
+          Invoke-Expression $env:HELPERS
+          $processor = (Get-CimInstance Win32_Processor | Select-Object -First 1).Name.Trim()
+          if (-not $processor) { throw 'the processor has no name' }
+          $usable = if ($processor -match '9V45') { 'no' } else { 'yes' }
+          Say "processor: $processor"
+          Say "usable: $usable"
+          "usable=$usable" | Add-Content $env:GITHUB_OUTPUT -Encoding utf8
+
       - name: Get the code
         id: code
+        if: steps.processor.outputs.usable == 'yes'
         continue-on-error: true
         run: |
           Invoke-Expression $env:HELPERS
           # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
           $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
           "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
-          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
           Get-Code
 
       - name: Our SSH.NET build, fetched
         id: restore_sshnet
+        if: steps.processor.outputs.usable == 'yes'
         continue-on-error: true
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
@@ -481,6 +478,7 @@ jobs:
 
       - name: NuGet's packages, fetched
         id: restore_nuget
+        if: steps.processor.outputs.usable == 'yes'
         continue-on-error: true
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
@@ -488,26 +486,172 @@ jobs:
           path: ~\.nuget\packages
           key: nuget-53003774998-1
 
-      - name: The test server on WSL 1, and the build
+      - name: The ready-made Ubuntu, fetched
+        id: restore_ubuntu
+        if: steps.processor.outputs.usable == 'yes'
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: C:\wsl-ready
+          key: ubuntu-53003774998-1
+
+      - name: Linux and the build at once
         id: setup
+        if: steps.processor.outputs.usable == 'yes'
         continue-on-error: true
         timeout-minutes: 30
         run: |
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:SETUP
 
-      - name: SSH tests
-        id: ssh
+      - name: The app's rights
+        id: rights
+        if: steps.setup.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 20
-        env:
-          SSH_FIXTURE_UP: '1'
         run: |
           Invoke-Expression $env:HELPERS
-          # Also when only a part of the test server is missing, such as RDP.
-          $client = [Net.Sockets.TcpClient]::new('127.0.0.1', 2222)
-          $client.Dispose()
-          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
+          Set-Location $code
+          icacls GlitchPipe.exe /setintegritylevel high
+          if ($LASTEXITCODE -ne 0) { throw "icacls could not set high ($LASTEXITCODE)" }
+          Say "rights: $((icacls GlitchPipe.exe) -match 'Mandatory' | ForEach-Object Trim)"
+
+      - name: Window tests, part after part
+        id: windows
+        if: steps.setup.outcome == 'success' && steps.rights.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          API_TOKEN: ${{ github.token }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:QUEUE
+          Set-WindowTestEnvironment
+          Set-Location $code
+          $lines = @(dotnet test tests\Ssh.Tests\Ssh.Tests.csproj -c Release --no-build --list-tests --filter TestCategory=Acceptance)
+          if ($LASTEXITCODE -ne 0) { throw "the tests could not be listed ($LASTEXITCODE)" }
+          [string[]]$all = @($lines | Where-Object { $_ -match '^    \S' } | ForEach-Object { ($_.Trim() -split '[ (]')[0] } | Select-Object -Unique)
+          if ($all.Count -lt 100) { throw "only $($all.Count) window tests were listed" }
+          [Array]::Sort($all, [StringComparer]::Ordinal)
+          [IO.File]::WriteAllLines("$results\all-tests.txt", $all)
+          # These stop the test server and start it again: last, as in the nightly.
+          $restart = 'Five_tabs_and_a_server_going_away', 'A_lost_connection_retries_then_waits_for_r',
+              'The_form_connects_refuses_and_asks', 'Reconnect_asks_for_the_proxy_password'
+          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          Start-Sleep 2
+          Ask 'screen' { [Probe.Native]::Mode() }
+          foreach ($other in Get-Process WindowsTerminal, wslsettings -ErrorAction Ignore | Where-Object { $_.MainWindowHandle -ne 0 }) {
+              $null = [Probe.Native]::ShowWindow($other.MainWindowHandle, 7) # minimized, and nothing else comes forward
+              Say "minimized: $($other.ProcessName)"
+          }
+          Start-Sleep 1
+          $clock = [Diagnostics.Stopwatch]::StartNew()
+          $failed = @()
+          while ($part = Get-FreePart) {
+              $mine = @(for ($i = $part - 1; $i -lt $all.Count; $i += [int]$env:PARTS) { $all[$i] })
+              Say ''
+              Say ('part {0} of {1}: {2} of {3} window tests, taken after {4:0} s' -f $part, $env:PARTS, $mine.Count, $all.Count, $clock.Elapsed.TotalSeconds)
+              foreach ($group in @{ Name = "part$part"; Tests = @($mine | Where-Object { $_ -notin $restart }) },
+                                 @{ Name = "part$part-restart"; Tests = @($mine | Where-Object { $_ -in $restart }) }) {
+                  if ($group.Tests.Count -eq 0) { continue }
+                  Say "pointer parked: $([Probe.Native]::ParkPointer())"
+                  try { Invoke-Tests $group.Name ('TestCategory=Acceptance&(Name=' + ($group.Tests -join '|Name=') + ')') }
+                  catch { Say "$($_.Exception.Message)"; $failed += $group.Name }
+              }
+          }
+          Ask 'picture after' { Save-Picture 'after-windows' }
+          Say ('no part left after {0:0} s' -f $clock.Elapsed.TotalSeconds)
+          if ($failed) { throw "failed: $($failed -join ', ')" }
+          $global:LASTEXITCODE = 0
+
+      - name: Logs and pictures
+        id: logs
+        if: always() && steps.processor.outputs.usable == 'yes'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          Invoke-Expression $env:HELPERS
+          # Only the logs: the keys and the password in that folder stay here.
+          $logs = Join-Path $results 'server-logs'
+          New-Item -ItemType Directory -Force $logs | Out-Null
+          Copy-Item (Join-Path $code 'tests\sshd\out\*.log') $logs -ErrorAction Continue
+          # The pictures some tests take when they fail.
+          Copy-Item (Join-Path $env:TEMP 'ssh-screen-*.png') $results -ErrorAction Continue
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
+
+  # Red unless every window test ran on some machine and passed.
+  shared:
+    needs: machines
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      RESULTS_NAME: shared
+    steps:
+      - name: Count
+        id: count
+        env:
+          API_TOKEN: ${{ github.token }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          $work = Join-Path $env:USERPROFILE 'machines'
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
+          $all = @()
+          $seen = @{} # test -> outcome, where, message
+          $twice = @()
+          foreach ($machine in 1..[int]$env:MACHINES) {
+              $folder = Join-Path $work "m$machine"
+              git clone -q --depth 1 --branch "results-m$machine" $url $folder
+              if ($LASTEXITCODE -ne 0) { Say "machine ${machine}: NO RESULTS"; continue }
+              # An older run's branch would count as this one's.
+              if ((git -C $folder log -1 --format=%s) -ne "run $env:GITHUB_RUN_ID") { Say "machine ${machine}: NO RESULTS FROM THIS RUN"; continue }
+              $lines = [IO.File]::ReadAllLines("$folder\summary.txt")
+              if ($all.Count -eq 0 -and (Test-Path "$folder\all-tests.txt")) { $all = [IO.File]::ReadAllLines("$folder\all-tests.txt") }
+              $count = 0; $bad = 0
+              foreach ($trx in Get-ChildItem $folder -Recurse -Filter *.trx) {
+                  $xml = [xml]::new()
+                  $xml.Load($trx.FullName)
+                  foreach ($result in $xml.SelectNodes("//*[local-name()='UnitTestResult']")) {
+                      $test = ($result.GetAttribute('testName') -split '[ (]')[0]
+                      $node = $result.SelectSingleNode(".//*[local-name()='Message']")
+                      $outcome = switch ($result.GetAttribute('outcome')) { 'Passed' { 'passed' } { $_ -in 'NotExecuted', 'Inconclusive' } { 'skipped' } default { 'FAILED' } }
+                      $count++
+                      if ($outcome -eq 'FAILED') { $bad++ }
+                      if ($seen.ContainsKey($test)) {
+                          if ($seen[$test].Where -ne $trx.BaseName) { $twice += $test }
+                          if ($seen[$test].Outcome -ne 'passed') { continue } # a row that did not pass stays seen
+                      }
+                      $seen[$test] = @{
+                          Outcome = $outcome; Where = $trx.BaseName
+                          Message = if ($node) { ($node.InnerText.Trim() -split '\r?\n' | Where-Object { $_ } | Select-Object -First 4) -join ' / ' } else { '' }
+                      }
+                  }
+              }
+              $parts = @($lines | Where-Object { $_ -match '^part \d+ of ' } | ForEach-Object { ($_ -split ' ')[1] }) -join ' and '
+              Say ('machine {0}: {1}; parts: {2}; {3} tests, {4} failed' -f $machine, ($lines[0] -replace '^processor: '), $(if ($parts) { $parts } else { 'none' }), $count, $bad)
+          }
+          foreach ($part in 1..[int]$env:PARTS) {
+              $null = Invoke-RestMethod -Method Delete -Uri "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/git/refs/tags/part-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-$part" `
+                  -Headers @{ Authorization = "Bearer $env:API_TOKEN" } -SkipHttpErrorCheck
+          }
+          $outcomes = @($all | ForEach-Object { if ($seen.ContainsKey($_)) { $seen[$_].Outcome } else { 'NOT RUN' } })
+          Say ''
+          Say ("$($all.Count) window tests: " + (($outcomes | Group-Object | Sort-Object Name | ForEach-Object { "$($_.Count) $($_.Name)" }) -join ', '))
+          if ($twice) { Say "run on two machines: $($twice.Count)" }
+          foreach ($test in $all) {
+              if (-not $seen.ContainsKey($test)) { Say "  ${test}: NOT RUN" }
+              elseif ($seen[$test].Outcome -ne 'passed') { Say "  ${test}: $($seen[$test].Outcome), $($seen[$test].Where): $($seen[$test].Message)" }
+          }
+          if ($all.Count -eq 0 -or @($outcomes | Where-Object { $_ -ne 'passed' }).Count -gt 0) { throw 'not every window test passed' }
+          $global:LASTEXITCODE = 0
 
       - name: Publish the results
         if: always()
