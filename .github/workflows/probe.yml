@@ -1,0 +1,644 @@
+# A one-time look at GitHub's free Windows machines: can they build GlitchPipe
+# and run its tests? Goes in a throwaway public repository, as
+# .github/workflows/probe.yml. It uses no secret and nobody else's actions.
+#
+# Every step may fail without stopping the ones after it, so a green run means
+# only that the probe got to its end. The answers are in the branches
+# results-look, results-build and results-server, in summary.txt first.
+name: probe
+
+on:
+  push:
+    branches-ignore: ['results-**']
+  workflow_dispatch:
+
+# Only to write the results-* branches of this repository.
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  CODE_URL: https://github.com/grajsor/glitchpipe.git
+  CODE_REF: master
+  WSL_UTF8: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  # Each step that needs these runs them first: Invoke-Expression $env:HELPERS
+  HELPERS: |
+    Set-StrictMode -Version 3
+    $ErrorActionPreference = 'Stop'
+    $code = Join-Path $env:USERPROFILE 'glitchpipe'
+    $results = Join-Path $env:USERPROFILE 'probe-results'
+    New-Item -ItemType Directory -Force $results | Out-Null
+    $summary = Join-Path $results 'summary.txt'
+
+    function Say([string]$Text) {
+        Write-Host $Text
+        Add-Content -LiteralPath $summary -Value $Text -Encoding utf8
+    }
+
+    # One question whose failure is an answer too.
+    function Ask([string]$What, [scriptblock]$Question) {
+        $global:LASTEXITCODE = 0
+        try { $answer = (& $Question 2>&1 | Out-String).Trim() }
+        catch { $answer = "FAILED: $($_.Exception.Message)" }
+        if ($LASTEXITCODE -ne 0) { $answer += " (exit code $LASTEXITCODE)" }
+        $global:LASTEXITCODE = 0 # or GitHub would call the step failed
+        if ($answer.Contains("`n")) { $answer = "`n" + ($answer -replace '(?m)^', '    ') }
+        Say "${What}: $answer"
+    }
+
+    # A program that must succeed, with its time and its whole output in a file.
+    function Invoke-Timed([string]$What, [scriptblock]$Work) {
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        $global:LASTEXITCODE = 0
+        $log = Join-Path $results "$What.txt"
+        try {
+            & $Work 2>&1 | Tee-Object -FilePath $log | Out-Host
+            if ($LASTEXITCODE -ne 0) { throw "exit code $LASTEXITCODE" }
+            Say ('{0}: ok in {1:0} s' -f $What, $watch.Elapsed.TotalSeconds)
+        }
+        catch {
+            Say ('{0}: FAILED after {1:0} s: {2}' -f $What, $watch.Elapsed.TotalSeconds, $_.Exception.Message)
+            throw
+        }
+    }
+
+    function Invoke-Tests([string]$Label, [string]$Filter) {
+        Set-Location $code
+        $folder = Join-Path $results $Label
+        New-Item -ItemType Directory -Force $folder | Out-Null
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        dotnet test tests\Ssh.Tests\Ssh.Tests.csproj -c Release --no-build --filter $Filter `
+            --results-directory $folder --blame-hang-timeout 5m --blame-hang-dump-type none `
+            --logger "trx;LogFileName=$Label.trx" --logger 'console;verbosity=normal' `
+            -- RunConfiguration.TreatNoTestsAsError=true 2>&1 | Tee-Object -FilePath (Join-Path $folder 'console.txt') | Out-Host
+        $exit = $LASTEXITCODE
+        $trx = Join-Path $folder "$Label.trx"
+        if (-not (Test-Path $trx)) {
+            Say "${Label}: NO RESULT FILE, exit code $exit; see $Label/console.txt"
+            throw "$Label left no result file"
+        }
+        $xml = [xml]::new()
+        $xml.Load($trx)
+        $ran = @($xml.SelectNodes("//*[local-name()='UnitTestResult']"))
+        $passed = @($ran | Where-Object { $_.GetAttribute('outcome') -eq 'Passed' })
+        $failed = @($ran | Where-Object { $_.GetAttribute('outcome') -notin 'Passed', 'NotExecuted', 'Inconclusive' })
+        $skipped = @($ran | Where-Object { $_.GetAttribute('outcome') -in 'NotExecuted', 'Inconclusive' })
+        Say ''
+        Say ('{0}: {1} tests, {2} passed, {3} FAILED, {4} skipped, {5:0} s, exit code {6}' -f `
+            $Label, $ran.Count, $passed.Count, $failed.Count, $skipped.Count, $watch.Elapsed.TotalSeconds, $exit)
+        foreach ($test in $failed + $skipped) {
+            $node = $test.SelectSingleNode(".//*[local-name()='Message']")
+            $message = if ($node) { ($node.InnerText.Trim() -split '\r?\n' | Select-Object -First 3) -join ' / ' } else { 'no message' }
+            Say "  $($test.GetAttribute('outcome')) $($test.GetAttribute('testName')): $message"
+        }
+        Say '  slowest:'
+        $ran | Where-Object { $_.GetAttribute('duration') } |
+            Sort-Object { [TimeSpan]::Parse($_.GetAttribute('duration'), [Globalization.CultureInfo]::InvariantCulture) } -Descending |
+            Select-Object -First 5 |
+            ForEach-Object { Say "    $($_.GetAttribute('duration').Substring(0, 12)) $($_.GetAttribute('testName'))" }
+        if ($exit -ne 0) { throw "${Label}: dotnet test ended with $exit" }
+    }
+
+    function Save-Picture([string]$Name) {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bitmap = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
+        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+        try {
+            $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bounds.Size)
+            $bitmap.Save((Join-Path $results "$Name.png"), [Drawing.Imaging.ImageFormat]::Png)
+        }
+        finally { $graphics.Dispose(); $bitmap.Dispose() }
+        "$($bounds.Width) x $($bounds.Height), in $Name.png"
+    }
+
+    # The code, SSH.NET with our patch, the solution, and the exe as it ships.
+    function Get-Code {
+        $global:LASTEXITCODE = 0
+        git clone -q --depth 1 --branch $env:CODE_REF $env:CODE_URL $code
+        if ($LASTEXITCODE -ne 0) { throw "git clone failed ($LASTEXITCODE)" }
+        Say "code: $(git -C $code log -1 --format='%H %cI')"
+    }
+    function Build-Code {
+        Set-Location $code
+        Invoke-Timed 'sshnet' { pwsh -NoProfile -File external/sshnet/build.ps1 }
+        Invoke-Timed 'build' { dotnet build ssh.slnx -c Release }
+        Invoke-Timed 'publish' { pwsh -NoProfile -File build.ps1 -NoTest -NoUpdateCheck }
+        if (-not (Test-Path GlitchPipe.exe)) { throw 'no GlitchPipe.exe after the publish' }
+        Say "GlitchPipe.exe: $((Get-Item GlitchPipe.exe).Length) bytes"
+    }
+
+    # What the window tests look at: the exe as it ships, real mouse input
+    # allowed (nobody sits at this machine), and a server that already stands.
+    function Set-WindowTestEnvironment {
+        $env:SSH_ACCEPTANCE = '1'
+        $env:SSH_ACCEPTANCE_EXE = Join-Path $code 'GlitchPipe.exe'
+        $env:SSH_REAL_INPUT = '1'
+        $env:SSH_FIXTURE_UP = '1'
+        if (-not (Test-Path $env:SSH_ACCEPTANCE_EXE)) { throw 'no GlitchPipe.exe to test' }
+    }
+
+    if (-not ('Probe.Native' -as [type])) {
+        Add-Type -TypeDefinition @'
+    using System;
+    using System.Collections.Generic;
+    using System.Runtime.InteropServices;
+    using System.Text;
+
+    namespace Probe
+    {
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        public struct DevMode
+        {
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            public ushort SpecVersion, DriverVersion, Size, DriverExtra;
+            public uint Fields;
+            public int PositionX, PositionY;
+            public uint Orientation, FixedOutput;
+            public short Color, Duplex, YResolution, TTOption, Collate;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string FormName;
+            public ushort LogPixels;
+            public uint BitsPerPel, Width, Height, Flags, Frequency;
+            public uint IcmMethod, IcmIntent, MediaType, DitherType, Reserved1, Reserved2, PanningWidth, PanningHeight;
+        }
+
+        public static class Native
+        {
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsW(string device, int mode, ref DevMode found);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettingsW(ref DevMode mode, uint flags);
+            [DllImport("user32.dll")] public static extern uint GetDpiForSystem();
+            [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowW(string name, string title);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(uint flags, int x, int y, uint data, UIntPtr extra);
+            [DllImport("user32.dll", SetLastError = true)] static extern IntPtr OpenInputDesktop(uint flags, bool inherit, uint access);
+            [DllImport("user32.dll")] static extern bool CloseDesktop(IntPtr desktop);
+            [DllImport("user32.dll")] static extern IntPtr GetProcessWindowStation();
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformationW(IntPtr which, int index, StringBuilder text, int bytes, out int needed);
+            [DllImport("kernel32.dll")] public static extern uint WTSGetActiveConsoleSessionId();
+            [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode)] static extern bool WTSQuerySessionInformationW(IntPtr server, int session, int which, out IntPtr buffer, out int bytes);
+            [DllImport("wtsapi32.dll")] static extern void WTSFreeMemory(IntPtr memory);
+
+            static DevMode Empty() { var mode = new DevMode(); mode.Size = (ushort)Marshal.SizeOf(typeof(DevMode)); return mode; }
+
+            public static string Mode()
+            {
+                var mode = Empty();
+                return EnumDisplaySettingsW(null, -1, ref mode) ? mode.Width + " x " + mode.Height + ", " + mode.BitsPerPel + " bit" : "no display mode";
+            }
+
+            public static string Modes()
+            {
+                var found = new List<string>();
+                var mode = Empty();
+                for (int i = 0; EnumDisplaySettingsW(null, i, ref mode); i++)
+                {
+                    string size = mode.Width + "x" + mode.Height;
+                    if (!found.Contains(size)) found.Add(size);
+                }
+                return found.Count == 0 ? "none" : string.Join(" ", found);
+            }
+
+            // 0 is success; the other values are Windows' DISP_CHANGE_*.
+            public static int SetMode(uint width, uint height)
+            {
+                var mode = Empty();
+                if (!EnumDisplaySettingsW(null, -1, ref mode)) return -100;
+                mode.Width = width;
+                mode.Height = height;
+                mode.Fields = 0x80000 | 0x100000; // DM_PELSWIDTH | DM_PELSHEIGHT
+                return ChangeDisplaySettingsW(ref mode, 0);
+            }
+
+            static string NameOf(IntPtr which)
+            {
+                var text = new StringBuilder(256);
+                int needed;
+                return GetUserObjectInformationW(which, 2, text, 512, out needed) ? text.ToString() : "unknown";
+            }
+
+            public static string Station() { return NameOf(GetProcessWindowStation()); }
+
+            public static string InputDesktop()
+            {
+                IntPtr desktop = OpenInputDesktop(0, false, 1);
+                if (desktop == IntPtr.Zero) return "cannot be opened, error " + Marshal.GetLastWin32Error();
+                try { return NameOf(desktop); } finally { CloseDesktop(desktop); }
+            }
+
+            // The same reading as the tests' own AppDriver.DesktopIsLocked.
+            public static string Lock()
+            {
+                IntPtr buffer; int bytes;
+                if (!WTSQuerySessionInformationW(IntPtr.Zero, -1, 25, out buffer, out bytes)) return "unknown";
+                try { return Marshal.ReadInt32(buffer, 16) == 0 ? "LOCKED" : "unlocked"; } finally { WTSFreeMemory(buffer); }
+            }
+
+            public static void Click(int x, int y)
+            {
+                SetCursorPos(x, y);
+                mouse_event(2, 0, 0, 0, UIntPtr.Zero);
+                mouse_event(4, 0, 0, 0, UIntPtr.Zero);
+            }
+        }
+    }
+    '@
+    }
+
+  # The last step of every job: what it found, as a branch of this repository.
+  PUBLISH: |
+    Say ''
+    Say 'steps:'
+    foreach ($step in ($env:STEPS | ConvertFrom-Json -AsHashtable).GetEnumerator() | Sort-Object Key) {
+        Say "  $($step.Key): $($step.Value.outcome)"
+    }
+    Get-Content $summary -Raw | ForEach-Object { "``````text`n$_`n``````" } | Add-Content $env:GITHUB_STEP_SUMMARY -Encoding utf8
+    # A dump holds a whole process, and GitHub takes no file over 100 MB.
+    Get-ChildItem $results -Recurse -File | Where-Object { $_.Extension -eq '.dmp' -or $_.Length -gt 20MB } | Remove-Item -Force
+    Set-Location $results
+    $branch = "results-$env:GITHUB_JOB"
+    $login = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:PUSH_TOKEN"))
+    Write-Host "::add-mask::$login"
+    git init -q -b $branch
+    git config core.autocrlf false
+    git config core.longpaths true
+    git config user.name probe
+    git config user.email probe@example.invalid
+    git add -A
+    git commit -q -m "run $env:GITHUB_RUN_ID"
+    git -c "http.extraheader=AUTHORIZATION: basic $login" push -q --force "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+    if ($LASTEXITCODE -ne 0) { throw "the results could not be pushed ($LASTEXITCODE)" }
+
+jobs:
+  # ------------------------------------------------------------------ 1. look
+  look:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: The machine
+        id: machine
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          Say "GitHub's machine, $([DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm')) UTC"
+          Ask 'image' { "$env:ImageOS $env:ImageVersion" }
+          Ask 'windows' { $os = Get-CimInstance Win32_OperatingSystem; "$($os.Caption), $($os.Version)" }
+          Ask 'processor' { Get-CimInstance Win32_Processor | ForEach-Object { "$($_.Name), $($_.NumberOfCores) cores, $($_.NumberOfLogicalProcessors) threads" } }
+          Ask 'memory' { '{0:0.0} GB' -f ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB) }
+          Ask 'drives' { Get-PSDrive -PSProvider FileSystem | ForEach-Object { '{0}: {1:0} GB free' -f $_.Name, ($_.Free / 1GB) } }
+          Ask 'administrator' { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators') }
+          Ask 'uac' { (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System).EnableLUA }
+          Ask 'temp folder' { $env:TEMP }
+          Ask 'long paths' { (Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem).LongPathsEnabled }
+          Ask 'powershell' { $PSVersionTable.PSVersion }
+          Ask 'git' { git --version }
+          Ask 'dotnet' { dotnet --list-sdks }
+          Ask 'ssh.exe' { (Get-Command ssh.exe -All).Source }
+          Ask 'antivirus' { "real-time protection: $((Get-MpComputerStatus).RealTimeProtectionEnabled)" }
+
+      - name: The desktop
+        id: desktop
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          Say ''
+          Ask 'session' { "$((Get-Process -Id $PID).SessionId), the console's is $([Probe.Native]::WTSGetActiveConsoleSessionId())" }
+          Ask 'sessions' { query.exe session }
+          Ask 'interactive' { [Environment]::UserInteractive }
+          Ask 'window station' { [Probe.Native]::Station() }
+          Ask 'input desktop' { [Probe.Native]::InputDesktop() }
+          Ask 'lock' { [Probe.Native]::Lock() }
+          Ask 'explorer' { @(Get-Process explorer -ErrorAction SilentlyContinue).Count }
+          Ask 'taskbar' { [Probe.Native]::FindWindowW('Shell_TrayWnd', [NullString]::Value) -ne [IntPtr]::Zero }
+          Ask 'screen' { [Probe.Native]::Mode() }
+          Ask 'screen modes' { [Probe.Native]::Modes() }
+          Ask 'scaling' { "$([Probe.Native]::GetDpiForSystem() / 96 * 100) %" }
+          Ask 'graphics' { (Get-CimInstance Win32_VideoController).Name }
+          Ask 'picture' { Save-Picture 'desktop' }
+
+      - name: A window in front and a real click
+        id: window
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          Invoke-Expression $env:HELPERS
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Wait-Windows([int]$Milliseconds) {
+              $watch = [Diagnostics.Stopwatch]::StartNew()
+              while ($watch.ElapsedMilliseconds -lt $Milliseconds) { [Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 20 }
+          }
+          Say ''
+          $script:clicks = 0
+          $form = [Windows.Forms.Form]@{ Text = 'probe'; Width = 500; Height = 300; StartPosition = 'CenterScreen' }
+          $button = [Windows.Forms.Button]@{ Text = 'click me'; Dock = 'Fill' }
+          $button.add_Click({ $script:clicks++ })
+          $form.Controls.Add($button)
+          $form.Show()
+          Wait-Windows 1000
+          Say "in front when it opens: $([Probe.Native]::GetForegroundWindow() -eq $form.Handle)"
+          $null = [Probe.Native]::SetForegroundWindow($form.Handle)
+          Wait-Windows 1000
+          Say "in front when it asks: $([Probe.Native]::GetForegroundWindow() -eq $form.Handle)"
+          $middle = $button.PointToScreen([Drawing.Point]::new($button.Width / 2, $button.Height / 2))
+          [Probe.Native]::Click($middle.X, $middle.Y)
+          Wait-Windows 1000
+          Say "real clicks that arrived: $script:clicks of 1"
+          Ask 'picture' { Save-Picture 'window' }
+          $form.Close()
+
+      - name: A bigger screen
+        id: screen
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          Say ''
+          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          Start-Sleep 2
+          Ask 'screen now' { [Probe.Native]::Mode() }
+          Ask 'picture' { Save-Picture 'desktop-big' }
+
+      - name: WSL as it comes
+        id: wsl
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          Invoke-Expression $env:HELPERS
+          Say ''
+          Ask 'wsl --version' { wsl.exe --version }
+          Ask 'wsl --status' { wsl.exe --status }
+          Ask 'wsl --list' { wsl.exe --list --verbose }
+          Ask 'hypervisor' { (Get-CimInstance Win32_ComputerSystem).HypervisorPresent }
+          Ask 'nested virtualization' { "firmware: $((Get-CimInstance Win32_Processor | Select-Object -First 1).VirtualizationFirmwareEnabled)" }
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
+
+  # ----------------------------------------- 2. build and tests without a server
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      # The window tests that never connect to the test server.
+      WINDOW_TESTS: >-
+        Settings_ok_apply_cancel_and_defaults
+        Closing_the_last_tab_leaves_the_empty_state
+        Tab_pills_reorder_by_dragging
+        The_window_comes_back_where_it_was
+        Two_thousand_saved_sessions_open_and_filter
+        Import_from_ssh_config
+        Import_from_putty
+        Import_from_securecrt
+        Import_limit_refuses_over_100
+        Export_a_whole_profile
+        Drawer_lists_the_sessions_or_says_why_it_cannot
+        Drawer_drags_land_where_they_are_dropped
+        Drawer_drags_follow_the_filter_and_outside_changes
+        Clicks_in_the_drawers_menus_and_the_cards_drop_downs_keep_them_open
+        A_local_tab_runs_a_program_and_restarts_after_it_exits
+        Command_line_errors_end_their_tabs_without_dialogs
+        A_window_that_starts_maximized_keeps_its_edges_on_screen
+        The_maximized_window_stops_at_the_taskbar
+        A_start_deletes_an_old_unpacked_copy_of_the_app
+        Real_input_clicks_a_button
+        The_form_is_a_dialog_over_the_window
+        Settings_is_a_dialog_over_the_window
+        An_ended_tab_greys_its_menu_and_the_grip_resizes
+        Many_tabs_scroll_with_fixed_arrows
+        The_form_and_its_forwards_fit_and_edit
+        The_rdp_ended_card_fits
+    steps:
+      - name: Get the code
+        id: code
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
+          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
+          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Get-Code
+
+      - name: Build
+        id: build
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          Invoke-Expression $env:HELPERS
+          Build-Code
+
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Tests 'unit' 'TestCategory!=Acceptance&TestCategory!=WindowsRdp&FullyQualifiedName!~LiveTests&FullyQualifiedName!~TerminalNativeTests'
+
+      - name: Terminal control tests
+        id: terminal
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Tests 'terminal' 'FullyQualifiedName~TerminalNativeTests'
+
+      - name: Stand-in for the server's files
+        id: standin
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          # Every window test wants a password file and the server's public host
+          # key before it starts, also one that never connects. Nothing answers to these.
+          $out = Join-Path $code 'tests\sshd\out'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $type = [Text.Encoding]::ASCII.GetBytes('ssh-ed25519')
+          $key = [byte[]](0, 0, 0, $type.Length) + $type + [byte[]](0, 0, 0, 32) + [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+          [IO.File]::WriteAllText("$out\host_ed25519.pub", "ssh-ed25519 $([Convert]::ToBase64String($key)) stand-in`n")
+          [IO.File]::WriteAllText("$out\password", "no-server-here`n")
+
+      - name: Window tests, the screen as it comes
+        id: windows
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          Invoke-Expression $env:HELPERS
+          Set-WindowTestEnvironment
+          Say ''
+          Ask 'screen' { [Probe.Native]::Mode() }
+          try { Invoke-Tests 'windows' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
+          finally { Ask 'picture after' { Save-Picture 'after-windows' } }
+
+      - name: Window tests, a bigger screen
+        id: windows_big
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          Invoke-Expression $env:HELPERS
+          Set-WindowTestEnvironment
+          Say ''
+          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          Start-Sleep 2
+          Ask 'screen' { [Probe.Native]::Mode() }
+          try { Invoke-Tests 'windows-big' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
+          finally { Ask 'picture after' { Save-Picture 'after-windows-big' } }
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
+
+  # ------------------------------------------------- 3. the test server in WSL
+  server:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - name: Get the code
+        id: code
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
+          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Get-Code
+
+      - name: Ubuntu in WSL
+        id: ubuntu
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          Invoke-Expression $env:HELPERS
+          # As TOOLING.md wants it: NAT, and up also while nothing uses it.
+          [IO.File]::WriteAllText("$env:USERPROFILE\.wslconfig",
+              "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nnetworkingMode=nat`nvmIdleTimeout=-1`n")
+          # 26.04: the server's settings name a key exchange that 24.04's sshd does not have.
+          Invoke-Timed 'wsl-install' { wsl.exe --install --distribution Ubuntu-26.04 --no-launch }
+          wsl.exe --set-default Ubuntu-26.04
+          if ($LASTEXITCODE -ne 0) { throw "Ubuntu-26.04 is not there ($LASTEXITCODE)" }
+
+          # An ordinary user with sudo, as on the build laptop: sshd takes keys
+          # from a Windows drive only when they are not root's own.
+          $setup = @'
+          set -eux
+          uname -a
+          id probe 2>/dev/null || useradd -m -s /bin/bash -u 1000 probe || useradd -m -s /bin/bash probe
+          echo 'probe ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/probe
+          chmod 440 /etc/sudoers.d/probe
+          printf '[boot]\nsystemd=true\n[user]\ndefault=probe\n' >/etc/wsl.conf
+          # Ubuntu's own updates would hold apt's lock while up.sh installs.
+          systemctl mask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service unattended-upgrades.service || true
+          echo 'DPkg::Lock::Timeout "300";' >/etc/apt/apt.conf.d/99probe
+          '@
+          [IO.File]::WriteAllText("$env:USERPROFILE\wsl-setup.sh", $setup.Replace("`r", '') + "`n")
+          Set-Location $env:USERPROFILE
+          Invoke-Timed 'wsl-setup' { wsl.exe -u root -e bash ./wsl-setup.sh }
+          wsl.exe --terminate Ubuntu-26.04
+          # One program that stays, so that Ubuntu does too.
+          Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
+          Start-Sleep 5
+          Ask 'wsl' { wsl.exe --list --verbose }
+          Ask 'wsl user' { wsl.exe -e id }
+          Ask 'wsl system' { wsl.exe -e systemctl is-system-running }
+          Ask 'wsl drive' { wsl.exe -e findmnt -no SOURCE,FSTYPE,OPTIONS /mnt/c }
+
+      - name: The test server
+        id: fixture
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          Invoke-Expression $env:HELPERS
+          Set-Location $code
+          Say ''
+          try { Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh } }
+          finally {
+              Ask 'sshd' { wsl.exe -e bash -c '/usr/sbin/sshd -V 2>&1; xrdp --version 2>&1 | head -n 1' }
+              foreach ($port in 2222, 2223, 2224, 2225, 3390) {
+                  $client = [Net.Sockets.TcpClient]::new()
+                  try { $open = $client.ConnectAsync('127.0.0.1', $port).Wait(3000) }
+                  catch { $open = $false }
+                  finally { $client.Dispose() }
+                  Say "port $port from Windows: $(if ($open) { 'answers' } else { 'NO ANSWER' })"
+              }
+          }
+
+      - name: Build
+        id: build
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          Invoke-Expression $env:HELPERS
+          Say ''
+          Build-Code
+
+      - name: SSH tests
+        id: ssh
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          SSH_FIXTURE_UP: '1'
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
+
+      - name: A handful of window tests
+        id: windows
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          # The terminal, copies, the form and host keys, a remote desktop, real clicks, and speed.
+          WINDOW_TESTS: >-
+            Connected_tab_programs_paste_and_close
+            Connected_tab_clicks_and_double_clicks
+            Files_opens_beside_the_terminal
+            F5_copies_both_ways
+            The_form_and_host_keys
+            Rdp_opens_a_saved_session_and_fits_the_tab
+            A_question_stays_behind_another_app_in_front
+            A_flood_stays_bounded_and_ctrl_c_is_prompt
+            The_click_drift_setting_decides_when_a_move_is_a_drag
+            Drawer_opens_over_a_session_without_resizing_it
+        run: |
+          Invoke-Expression $env:HELPERS
+          Set-WindowTestEnvironment
+          Say ''
+          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          Start-Sleep 2
+          Ask 'screen' { [Probe.Native]::Mode() }
+          try { Invoke-Tests 'windows' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
+          finally { Ask 'picture after' { Save-Picture 'after-windows' } }
+
+      - name: The server's logs
+        id: logs
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          Invoke-Expression $env:HELPERS
+          # Only the logs: the keys and the password in that folder stay here.
+          $logs = Join-Path $results 'server-logs'
+          New-Item -ItemType Directory -Force $logs | Out-Null
+          Copy-Item (Join-Path $code 'tests\sshd\out\*.log') $logs
+          Ask 'wsl at the end' { wsl.exe --list --verbose }
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
