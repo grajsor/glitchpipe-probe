@@ -1,0 +1,90 @@
+commit 401dcc68cbce39665a94063f9b0a8532749d2da2
+w1-r1: 32 tests, 1 failed, 344 s in tests
+w2-r1: 32 tests, 1 failed, 407 s in tests
+w3-r1: 32 tests, 1 failed, 207 s in tests
+w4-r1: 31 tests, 0 failed, 341 s in tests
+w5-r1: 31 tests, 0 failed, 273 s in tests
+w6-r1: 31 tests, 0 failed, 191 s in tests
+w1-r2: 32 tests, 1 failed, 255 s in tests
+w2-r2: 32 tests, 1 failed, 267 s in tests
+w3-r2: 32 tests, 1 failed, 333 s in tests
+w4-r2: 31 tests, 0 failed, 265 s in tests
+w5-r2: 31 tests, 0 failed, 381 s in tests
+w6-r2: 31 tests, 0 failed, 282 s in tests
+w1-r3: 32 tests, 1 failed, 321 s in tests
+w2-r3: NO RESULTS FROM THIS RUN
+w3-r3: 32 tests, 1 failed, 219 s in tests
+w4-r3: 31 tests, 0 failed, 280 s in tests
+w5-r3: 31 tests, 0 failed, 307 s in tests
+w6-r3: 31 tests, 0 failed, 326 s in tests
+
+189 window tests in the list
+round 1: 3 FAILED, 186 passed
+round 2: 3 FAILED, 186 passed
+round 3: 2 FAILED, 32 NOT RUN, 155 passed
+
+tests that did not pass in every round:
+  A_background_rdp_tab_waits_until_shown: passed, passed, NOT RUN
+  A_chord_reaches_the_app_without_os_input: passed, passed, NOT RUN
+  A_failed_startup_tab_opens_no_dialog: passed, passed, NOT RUN
+  A_jump_chain_is_made_of_saved_sessions: passed, passed, NOT RUN
+  A_live_rdp_tab_moves_to_a_second_window: FAILED, FAILED, FAILED
+      w1-r1: Test method Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window threw exception: / System.TimeoutException: timed out after 10 s waiting for a posted move reaches the remote pointer after the move
+      w1-r2: Test method Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window threw exception: / System.TimeoutException: timed out after 10 s waiting for a posted move reaches the remote pointer after the move
+      w1-r3: Test method Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window threw exception: / System.TimeoutException: timed out after 10 s waiting for a posted move reaches the remote pointer after the move
+  A_live_terminal_tab_moves_to_a_second_window: passed, passed, NOT RUN
+  A_new_tab_opens_the_drawer_as_a_launcher: passed, passed, NOT RUN
+  A_real_double_click_on_the_caption_maximizes_and_restores: passed, passed, NOT RUN
+  A_saved_layout_opens_its_sessions_in_their_places: FAILED, FAILED, NOT RUN
+      w2-r1: Test method Ssh.Tests.AcceptanceTests.A_saved_layout_opens_its_sessions_in_their_places threw exception: / System.TimeoutException: timed out after 15 s waiting for the replace question after the row click; name field shown: True, layout opened (its question up): False, pills: 2 ---> System.TimeoutException: timed out after 15 s waiting for the replace question after the row click
+      w2-r2: Test method Ssh.Tests.AcceptanceTests.A_saved_layout_opens_its_sessions_in_their_places threw exception: / System.TimeoutException: timed out after 15 s waiting for the replace question after the row click; name field shown: True, layout opened (its question up): False, pills: 2 ---> System.TimeoutException: timed out after 15 s waiting for the replace question after the row click
+  A_session_logs_its_output_to_a_file: passed, passed, NOT RUN
+  A_tab_question_hangs_under_its_pill_and_names_it: passed, passed, NOT RUN
+  Agent_forwarding_needs_the_global_switch: passed, passed, NOT RUN
+  An_osc8_link_says_where_it_goes: passed, passed, NOT RUN
+  An_rdp_tab_asks_its_jump_hosts_first: passed, passed, NOT RUN
+  Closing_during_a_copy_asks: passed, passed, NOT RUN
+  Command_line_errors_end_their_tabs_without_dialogs: passed, passed, NOT RUN
+  Connected_tab_programs_paste_and_close: passed, passed, NOT RUN
+  Drawer_folders_create_move_rename_and_ungroup: passed, passed, NOT RUN
+  Duplicate_opens_a_second_shell_on_the_same_connection: passed, passed, NOT RUN
+  F3_views_a_file_in_the_file_tab: passed, passed, NOT RUN
+  Five_tabs_and_a_server_going_away: passed, passed, NOT RUN
+  Focus_returns_after_a_question_or_a_notice: FAILED, FAILED, FAILED
+      w3-r1: Test method Ssh.Tests.AcceptanceTests.Focus_returns_after_a_question_or_a_notice threw exception: / System.TimeoutException: timed out after 15 s waiting for the host field to have the focus
+      w3-r2: Test method Ssh.Tests.AcceptanceTests.Focus_returns_after_a_question_or_a_notice threw exception: / System.TimeoutException: timed out after 15 s waiting for the host field to have the focus
+      w3-r3: Test method Ssh.Tests.AcceptanceTests.Focus_returns_after_a_question_or_a_notice threw exception: / System.TimeoutException: timed out after 15 s waiting for the host field to have the focus
+  Import_a_whole_profile: passed, passed, NOT RUN
+  Keywords_are_coloured_in_the_output: passed, passed, NOT RUN
+  Old_logs_are_removed_at_start: passed, passed, NOT RUN
+  Rdp_a_resize_while_connecting_is_fitted_once_connected: passed, passed, NOT RUN
+  Rdp_settings_and_credentials_follow_the_form: passed, passed, NOT RUN
+  Saved_sessions_round_trip_edit_and_delete: passed, passed, NOT RUN
+  Startup_sessions_connect_in_their_own_tabs: passed, passed, NOT RUN
+  The_click_drift_setting_decides_when_a_move_is_a_drag: passed, passed, NOT RUN
+  The_form_advanced_proxy_and_cancel: passed, passed, NOT RUN
+  The_last_tabs_reopen_when_asked: passed, passed, NOT RUN
+  The_tab_menu_acts_on_the_active_tab: passed, passed, NOT RUN
+  Two_thousand_saved_sessions_open_and_filter: passed, passed, NOT RUN
+
+passed in every round: 155 of 189
+
+slowest, by their slowest round:
+    57.1 s  A_lost_connection_retries_then_waits_for_r
+    55.4 s  Five_tabs_and_a_server_going_away
+    44.9 s  Connected_tab_paste_box_scrolling_and_cursor
+    41.4 s  The_file_keys_work
+    41.3 s  The_agent_logs_in_without_a_key_file_or_password
+    34.5 s  The_form_and_host_keys
+    33.4 s  Typed_input_goes_to_every_tab_not_left_out
+    32.8 s  Many_tabs_scroll_with_fixed_arrows
+    32.6 s  Export_and_import_a_file_with_its_passwords
+    29.9 s  A_chord_reaches_the_app_without_os_input
+    28.7 s  A_saved_layout_opens_its_sessions_in_their_places
+    27.3 s  The_form_connects_refuses_and_asks
+    25.6 s  Files_drag_between_the_panes
+    25.5 s  Connected_tab_programs_paste_and_close
+    25.3 s  Connected_tab_colours_double_clicks_and_paste_size
+
+steps:
+  count: success
