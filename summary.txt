@@ -1,0 +1,39 @@
+processor: AMD EPYC 7763 64-Core Processor
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 3 s
+build: ok in 113 s
+publish: ok in 29 s
+GlitchPipe.exe: 78413384 bytes
+build: ready in 146 s
+  wsl-import: ok in 11 s
+  up: ok in 15 s
+  linux: ready in 28 s
+linux: exit code 0
+setup, both at once: 146 s
+rights: Mandatory Label\High Mandatory Level:(NW)
+part 6 of 6: 31 of 189 window tests
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+windows: 31 tests, 31 passed, 0 FAILED, 0 skipped, 328 s, exit code 0
+  slowest:
+    00:00:25.314 Connected_tab_colours_double_clicks_and_paste_size
+    00:00:23.707 Tabs_split_into_groups_and_join_again
+    00:00:21.351 Drawer_row_menu_keyboard_names_and_filter
+    00:00:18.505 A_flood_stays_bounded_and_ctrl_c_is_prompt
+    00:00:16.622 Drawer_drags_land_where_they_are_dropped
+picture after: 1920 x 1080, in after-windows.png
+no restart tests in this part
+
+steps:
+  code: success
+  logs: success
+  restart: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  rights: success
+  setup: success
+  split: success
+  windows: success
