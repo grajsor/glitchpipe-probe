@@ -1,8 +1,7 @@
-# The fifth look at GitHub's free Windows machines: a ready-made Ubuntu.
-# cold: sets Ubuntu up beside the build and puts its disk aside in GitHub's cache.
-# warm: starts from that disk, as a second run would, and proves it with the SSH tests.
-# No secret; the only action is GitHub's own cache. The answers are in the
-# branches results-cold, results-warm1 and results-warm2.
+# The fourth probe's comparison run again, on two machines: the focus test with
+# the app at an ordinary user's rights, alone and after the tests that came
+# before it. No secret, nobody else's actions. The answers are in the branches
+# results-focus-medium1 and -2.
 name: probe
 
 on:
@@ -344,7 +343,6 @@ env:
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
     apt-get install -y -qq $packages
-    apt-get clean
     # up.sh switches the packaged sshd off only when it installed it itself.
     systemctl disable ssh.socket ssh.service || true
     '@
@@ -354,17 +352,7 @@ env:
         wsl.exe --terminate Ubuntu-26.04
         if ($env:KEEP_IMAGE -eq '1') {
             New-Item -ItemType Directory -Force (Split-Path $image) | Out-Null
-            # Ending Ubuntu alone leaves its disk in use by WSL's own machine.
-            Invoke-Timed 'wsl-shutdown' { wsl.exe --shutdown }
-            foreach ($try in 1..6) {
-                try { Invoke-Timed "wsl-export-$try" { wsl.exe --export Ubuntu-26.04 $image --format vhd }; break }
-                catch {
-                    Get-Content "$results\wsl-export-$try.txt" | Where-Object { $_ } | ForEach-Object { Say "  $_" }
-                    if ($try -eq 6) { throw }
-                    Remove-Item $image -Force -ErrorAction Ignore
-                    Start-Sleep 5
-                }
-            }
+            Invoke-Timed 'wsl-export' { wsl.exe --export Ubuntu-26.04 $image --format vhd }
             Say ('the image: {0:0} MB' -f ((Get-Item $image).Length / 1MB))
         }
     }
@@ -402,81 +390,84 @@ env:
         }
     }
 
+  EXPERIMENT: |
+    function Show-Windows {
+        Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } |
+            ForEach-Object { Say "  window: $($_.ProcessName) ($([Probe.Native]::Rights($_.Id))) '$($_.MainWindowTitle)'" }
+    }
+
+    # What is in front, each program's rights, and a picture every ten seconds.
+    function Start-Watcher([string]$Folder) {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        Start-ThreadJob -ArgumentList $Folder {
+            param($Folder)
+            $log = Join-Path $Folder 'watch.txt'
+            $last = [IntPtr]::new(-1); $seen = @{}; $round = 0
+            while ($true) {
+                try {
+                    $now = [DateTime]::UtcNow.ToString('HH:mm:ss.fff')
+                    $front = [Probe.Native]::GetForegroundWindow()
+                    if ($front -ne $last) {
+                        $last = $front
+                        $id = [Probe.Native]::ProcessOf($front)
+                        $name = (Get-Process -Id $id -ErrorAction Ignore).ProcessName
+                        Add-Content $log ('{0} front 0x{1:X} {2} ({3}) ''{4}''' -f $now, $front.ToInt64(), $name, [Probe.Native]::Rights($id), [Probe.Native]::Title($front))
+                    }
+                    if ($round % 10 -eq 0) {
+                        foreach ($process in Get-Process GlitchPipe, explorer, testhost, dotnet -ErrorAction Ignore) {
+                            if (-not $seen.ContainsKey($process.Id)) {
+                                $seen[$process.Id] = $true
+                                Add-Content $log "$now process $($process.ProcessName) $($process.Id) ($([Probe.Native]::Rights($process.Id)))"
+                            }
+                        }
+                    }
+                    if ($round % 200 -eq 199) {
+                        $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+                        $bitmap = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
+                        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+                        $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bounds.Size)
+                        $bitmap.Save((Join-Path $Folder "$($now.Replace(':', '-')).jpg"), [Drawing.Imaging.ImageFormat]::Jpeg)
+                        $graphics.Dispose(); $bitmap.Dispose()
+                    }
+                }
+                catch { Add-Content $log "$now watcher: $($_.Exception.Message)" -ErrorAction Ignore }
+                $round++
+                Start-Sleep -Milliseconds 50
+            }
+        }
+    }
+
+    # build.ps1 marks the exe Medium, an ordinary user's rights; all else there runs High.
+    function Invoke-Experiment([string]$Name, [string]$Rights, [string[]]$Tests) {
+        $folder = Join-Path $results $Name
+        New-Item -ItemType Directory -Force "$folder\key-traces" | Out-Null
+        Set-Location $code
+        icacls GlitchPipe.exe /setintegritylevel $Rights | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "icacls could not set $Rights" }
+        Say ''
+        Say "=== $Name, screen $([Probe.Native]::SetMode(1920, 1080)): $([Probe.Native]::Mode()); $((icacls GlitchPipe.exe) -match 'Mandatory' | ForEach-Object Trim)"
+        Show-Windows
+        Set-WindowTestEnvironment
+        $env:SSH_KEY_TRACE_DIR = "$folder\key-traces"
+        $env:SSH_DRAG_TRACE = "$folder\drag.txt"
+        $watcher = Start-Watcher $folder
+        try { Invoke-Tests $Name ('TestCategory=Acceptance&(Name=' + ($Tests -join '|Name=') + ')') }
+        catch { Say "  $($_.Exception.Message)" }
+        finally { $watcher | Stop-Job -PassThru | Remove-Job -Force }
+    }
+
 jobs:
-  cold:
+  focus:
+    name: focus, app medium, machine ${{ matrix.machine }}
     runs-on: windows-latest
-    timeout-minutes: 60
-    env:
-      RESULTS_NAME: cold
-      KEEP_IMAGE: '1'
-    steps:
-      - name: Get the code
-        id: code
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
-          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
-          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
-          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
-          Get-Code
-
-      - name: Linux and the build at once
-        id: setup
-        continue-on-error: true
-        timeout-minutes: 30
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:SETUP
-
-      - name: Our SSH.NET build, put aside
-        id: save_sshnet
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: NuGet's packages, put aside
-        id: save_nuget
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: The ready-made Ubuntu, put aside
-        id: save_ubuntu
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
-
-  warm:
-    name: warm, machine ${{ matrix.machine }}
-    needs: cold
-    if: always()
-    runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         machine: [1, 2]
     env:
-      RESULTS_NAME: warm${{ matrix.machine }}
+      RIGHTS: medium
+      RESULTS_NAME: focus-medium${{ matrix.machine }}
     steps:
       - name: Get the code
         id: code
@@ -489,33 +480,6 @@ jobs:
           Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
           Get-Code
 
-      - name: Our SSH.NET build, fetched
-        id: restore_sshnet
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: NuGet's packages, fetched
-        id: restore_nuget
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: The ready-made Ubuntu, fetched
-        id: restore_ubuntu
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Linux and the build at once
         id: setup
         continue-on-error: true
@@ -524,15 +488,26 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:SETUP
 
-      - name: SSH tests
-        id: ssh
+      - name: The focus test alone
+        id: alone
         continue-on-error: true
-        timeout-minutes: 20
-        env:
-          SSH_FIXTURE_UP: '1'
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
-          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'alone' $env:RIGHTS 'Focus_returns_after_a_question_or_a_notice'
+
+      - name: After the tests that came before it
+        id: part3
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:EXPERIMENT
+          # The same part of the tests, on the same commit, as in the second probe.
+          $names = @((Invoke-WebRequest "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/results-w3-r1/mine.txt").Content -split '\r?\n' | Where-Object { $_ })
+          if ($names.Count -ne 32 -or $names -notcontains 'Focus_returns_after_a_question_or_a_notice') { throw "not the part expected: $($names.Count) names" }
+          Invoke-Experiment 'part3' $env:RIGHTS $names
 
       - name: Publish the results
         if: always()
