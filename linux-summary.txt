@@ -1,0 +1,15 @@
+WSL 1 feature: Enabled
+wsl-default-1: ok in 0 s
+wsl-install: ok in 135 s
+installed: * Ubuntu-24.04    Stopped         1
+wsl-setup: ok in 99 s
+ss: does not work, stand-in used
+up: FAILED after 5 s: exit code 1
+  up.sh: certifying client_cert_ed25519 for sshtest
+  up.sh: certifying client_cert_rsa for sshtest
+  up.sh: certifying client_cert_other for somebody-else
+  up.sh: creating user sshtestroot
+  modern.conf: line 7: Bad configuration option: PerSourcePenalties
+  Unsupported KEX algorithm "mlkem768x25519-sha256"
+  modern.conf line 29: Bad SSH2 KexAlgorithms 'mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521'.
+  up.sh: error: sshd -t rejected modern.conf

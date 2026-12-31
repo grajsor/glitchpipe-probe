@@ -1,0 +1,27 @@
+up.sh: creating user sshtest
+up.sh: creating user sshtest2fa
+up.sh: creating user sshtestkeys
+up.sh: creating user sshtest2step
+up.sh: creating user sshtestnosftp
+up.sh: adding the PAM rule for sshtest2fa
+up.sh: adding the no-delay PAM rule for the test users
+up.sh: sshtest keyboard-interactive is unchanged (the PAM rule excludes it)
+up.sh: generating host_ed25519
+up.sh: generating host_ecdsa256
+up.sh: generating host_rsa3072
+up.sh: generating client_ed25519
+up.sh: generating client_ecdsa384
+up.sh: generating client_rsa3072
+up.sh: generating client_ed25519_enc
+up.sh: generating user_ca
+up.sh: generating client_cert_ed25519
+up.sh: generating client_cert_rsa
+up.sh: generating client_cert_other
+up.sh: certifying client_cert_ed25519 for sshtest
+up.sh: certifying client_cert_rsa for sshtest
+up.sh: certifying client_cert_other for somebody-else
+up.sh: creating user sshtestroot
+modern.conf: line 7: Bad configuration option: PerSourcePenalties
+Unsupported KEX algorithm "mlkem768x25519-sha256"
+modern.conf line 29: Bad SSH2 KexAlgorithms 'mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521'.
+up.sh: error: sshd -t rejected modern.conf

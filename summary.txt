@@ -1,0 +1,35 @@
+processor: AMD EPYC 7763 64-Core Processor
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 1 s
+build: ok in 92 s
+build: ready in 93 s
+  WSL 1 feature: Enabled
+  wsl-default-1: ok in 0 s
+  wsl-install: ok in 135 s
+  installed: * Ubuntu-24.04    Stopped         1
+  wsl-setup: ok in 99 s
+  ss: does not work, stand-in used
+  up: FAILED after 5 s: exit code 1
+    up.sh: certifying client_cert_ed25519 for sshtest
+    up.sh: certifying client_cert_rsa for sshtest
+    up.sh: certifying client_cert_other for somebody-else
+    up.sh: creating user sshtestroot
+    modern.conf: line 7: Bad configuration option: PerSourcePenalties
+    Unsupported KEX algorithm "mlkem768x25519-sha256"
+    modern.conf line 29: Bad SSH2 KexAlgorithms 'mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521'.
+    up.sh: error: sshd -t rejected modern.conf
+linux: exit code 1
+setup: 244 s
+port 2222: NO ANSWER
+port 2223: NO ANSWER
+port 2224: NO ANSWER
+port 2225: NO ANSWER
+port 3390: NO ANSWER
+virtual machine processes: none
+
+steps:
+  code: success
+  restore_nuget: success
+  restore_sshnet: success
+  setup: failure
+  ssh: skipped
