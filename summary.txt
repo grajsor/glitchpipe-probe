@@ -1,0 +1,88 @@
+GitHub's machine, 2026-12-31 13:30 UTC
+image: win25-vs2026 20261213.340.1
+windows: Microsoft Windows Server 2025 Datacenter, 10.0.26100
+processor: INTEL(R) XEON(R) PLATINUM 8573C, 2 cores, 4 threads
+memory: 16.0 GB
+drives: 
+    C: 25 GB free
+    D: 220 GB free
+    Temp: 25 GB free
+administrator: True
+uac: 1
+temp folder: C:\Users\RUNNER~1\AppData\Local\Temp
+long paths: 1
+powershell: 
+    Major  Minor  Patch  PreReleaseLabel BuildLabel
+    -----  -----  -----  --------------- ----------
+    7      6      11
+git: git version 2.56.1.windows.2
+dotnet: 
+    8.0.134 [C:\Program Files\dotnet\sdk]
+    8.0.206 [C:\Program Files\dotnet\sdk]
+    8.0.319 [C:\Program Files\dotnet\sdk]
+    8.0.428 [C:\Program Files\dotnet\sdk]
+    9.0.124 [C:\Program Files\dotnet\sdk]
+    9.0.205 [C:\Program Files\dotnet\sdk]
+    9.0.321 [C:\Program Files\dotnet\sdk]
+    10.0.116 [C:\Program Files\dotnet\sdk]
+    10.0.204 [C:\Program Files\dotnet\sdk]
+    10.0.303 [C:\Program Files\dotnet\sdk]
+    10.0.405 [C:\Program Files\dotnet\sdk]
+    11.0.101 [C:\Program Files\dotnet\sdk]
+ssh.exe: 
+    C:\Windows\System32\OpenSSH\ssh.exe
+    C:\Program Files\Git\usr\bin\ssh.exe
+antivirus: real-time protection: False
+
+session: 2, the console's is 2
+sessions: 
+    SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+     services                                            0  Disc                        
+    >console                   runneradmin               2  Active                      
+     31c5ce94259d4006a9e4                            65536  Listen                      
+     rdp-tcp                                         65537  Listen (exit code 1)
+interactive: True
+window station: WinSta0
+input desktop: Default
+lock: unlocked
+explorer: 1
+taskbar: True
+screen: 1024 x 768, 32 bit
+screen modes: 640x480 800x600 1024x768 1152x864 1280x720 1280x800 1280x1024 1366x768 1440x900 1600x900 1600x1200 1680x1050 1920x1080
+scaling: 100 %
+graphics: Microsoft Hyper-V Video
+picture: 1024 x 768, in desktop.png
+
+in front when it opens: True
+in front when it asks: True
+real clicks that arrived: 1 of 1
+picture: 1024 x 768, in window.png
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen now: 1920 x 1080, 32 bit
+picture: 1920 x 1080, in desktop-big.png
+
+wsl --version: 
+    WSL version: 3.0.5.0
+    Kernel version: 6.18.58.1-1
+    WSLg version: 1.0.79
+    MSRDC version: 1.2.7391
+    Direct3D version: 1.611.1-81528511
+    DXCore version: 10.0.26100.1-240331-1435.ge-release
+    Windows version: 10.0.26100.34034
+wsl --status: Default Version: 2
+wsl --list: 
+    Windows Subsystem for Linux has no installed distributions.
+    You can resolve this by installing a distribution with the instructions below:
+    
+    Use 'wsl.exe --list --online' to list available distributions
+    and 'wsl.exe --install <Distro>' to install. (exit code -1)
+hypervisor: True
+nested virtualization: firmware: False
+
+steps:
+  desktop: success
+  machine: success
+  screen: success
+  window: success
+  wsl: success
