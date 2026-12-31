@@ -1,0 +1,28 @@
+2026-12-31T17:53:01.5529562+00:00 startup phase=on-startup ms=219
+2026-12-31T17:53:01.6340420+00:00 startup phase=before-window ms=300
+2026-12-31T17:53:01.8107830+00:00 startup phase=xaml-done ms=477
+2026-12-31T17:53:01.8770788+00:00 startup phase=window-built ms=543
+2026-12-31T17:53:01.8914696+00:00 startup phase=show-called ms=557
+2026-12-31T17:53:02.0198739+00:00 startup phase=loaded ms=686
+2026-12-31T17:53:02.0813784+00:00 startup phase=show-returned ms=747
+2026-12-31T17:53:02.1089765+00:00 stall priority=Input waited=361 from=MainWindow.InitializeComponent
+2026-12-31T17:53:02.1137919+00:00 startup phase=window-shown ms=780
+2026-12-31T17:53:02.1456421+00:00 startup phase=crash-notice-done ms=812
+2026-12-31T17:53:02.1461770+00:00 startup phase=questions-waited ms=812
+2026-12-31T17:53:02.3280282+00:00 stall priority=Input waited=291 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:53:02.3304908+00:00 stall priority=Input waited=273 from=App.OnStartup
+2026-12-31T17:53:02.3307394+00:00 stall priority=Input waited=214 from=MainWindow.ShowBuildAge
+2026-12-31T17:53:02.3500610+00:00 startup phase=first-terminal ms=1016
+2026-12-31T17:53:02.3583192+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:53:02.3781266+00:00 startup phase=restore-connects ms=1044
+2026-12-31T17:53:02.4128737+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:53:02.4358006+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:53:02.4537417+00:00 stall priority=Background waited=381 from=App.OnStartup
+2026-12-31T17:53:02.4543696+00:00 stall priority=ContextIdle waited=755 from=MainWindow.InitializeComponent
+2026-12-31T17:53:02.4554726+00:00 stall priority=ContextIdle waited=740 from=MainWindow.InitializeComponent
+2026-12-31T17:53:02.4566693+00:00 stall priority=ContextIdle waited=514 from=MainWindow.BuildStrip
+2026-12-31T17:53:02.5339292+00:00 startup phase=jumplist-done ms=1200
+2026-12-31T17:53:02.5340590+00:00 startup phase=first-idle ms=1200
+2026-12-31T17:53:02.6209232+00:00 ui-load uia-calls=426 uia-ms=14 ui-ms=434 gen2=0
+2026-12-31T17:53:02.9671665+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:53:03.0037091+00:00 startup phase=startup-tabs-done ms=1670
