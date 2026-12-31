@@ -1,0 +1,27 @@
+2026-12-31T17:28:02.4007273+00:00 startup phase=on-startup ms=154
+2026-12-31T17:28:02.4467548+00:00 startup phase=before-window ms=200
+2026-12-31T17:28:02.5574164+00:00 startup phase=xaml-done ms=311
+2026-12-31T17:28:02.5965838+00:00 startup phase=window-built ms=350
+2026-12-31T17:28:02.6057486+00:00 startup phase=show-called ms=359
+2026-12-31T17:28:02.6902854+00:00 startup phase=loaded ms=444
+2026-12-31T17:28:02.7320289+00:00 startup phase=show-returned ms=485
+2026-12-31T17:28:02.7551576+00:00 stall priority=Input waited=233 from=MainWindow.InitializeComponent
+2026-12-31T17:28:02.7588041+00:00 startup phase=window-shown ms=512
+2026-12-31T17:28:02.7994009+00:00 startup phase=crash-notice-done ms=553
+2026-12-31T17:28:02.7997111+00:00 startup phase=questions-waited ms=553
+2026-12-31T17:28:02.9364534+00:00 startup phase=first-terminal ms=690
+2026-12-31T17:28:02.9400022+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:28:02.9523225+00:00 startup phase=restore-built ms=706
+2026-12-31T17:28:02.9566725+00:00 startup phase=restore-connects ms=710
+2026-12-31T17:28:02.9790799+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:28:02.9940966+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:28:03.0185456+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:28:03.0248665+00:00 stall priority=Background waited=299 from=App.OnStartup
+2026-12-31T17:28:03.0268282+00:00 stall priority=ContextIdle waited=539 from=MainWindow.InitializeComponent
+2026-12-31T17:28:03.0275497+00:00 stall priority=ContextIdle waited=530 from=MainWindow.InitializeComponent
+2026-12-31T17:28:03.0286501+00:00 stall priority=ContextIdle waited=386 from=MainWindow.BuildStrip
+2026-12-31T17:28:03.1091788+00:00 startup phase=jumplist-done ms=862
+2026-12-31T17:28:03.1097131+00:00 startup phase=first-idle ms=863
+2026-12-31T17:28:03.2253798+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:28:03.4482917+00:00 ui-load uia-calls=2983 uia-ms=27 ui-ms=386 gen2=0
+2026-12-31T17:28:04.4451434+00:00 ui-load uia-calls=2612 uia-ms=21 ui-ms=72 gen2=0
