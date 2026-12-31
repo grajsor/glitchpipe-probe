@@ -1,0 +1,31 @@
+2026-12-31T17:48:08.5350411+00:00 startup phase=on-startup ms=273
+2026-12-31T17:48:08.6094436+00:00 startup phase=before-window ms=347
+2026-12-31T17:48:08.7934093+00:00 startup phase=xaml-done ms=531
+2026-12-31T17:48:08.8604817+00:00 startup phase=window-built ms=598
+2026-12-31T17:48:08.8770227+00:00 startup phase=show-called ms=615
+2026-12-31T17:48:09.0078223+00:00 startup phase=loaded ms=745
+2026-12-31T17:48:09.0705001+00:00 startup phase=show-returned ms=808
+2026-12-31T17:48:09.0960159+00:00 stall priority=Input waited=364 from=MainWindow.InitializeComponent
+2026-12-31T17:48:09.1061904+00:00 startup phase=window-shown ms=844
+2026-12-31T17:48:09.1437843+00:00 startup phase=crash-notice-done ms=881
+2026-12-31T17:48:09.1442261+00:00 startup phase=questions-waited ms=882
+2026-12-31T17:48:09.1922597+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:48:09.2604497+00:00 startup phase=startup-tabs-done ms=998
+2026-12-31T17:48:09.2645758+00:00 stall priority=Input waited=238 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:48:09.2673615+00:00 stall priority=Input waited=224 from=App.OnStartup
+2026-12-31T17:48:09.2913886+00:00 stall priority=Background waited=230 from=App.OnStartup
+2026-12-31T17:48:09.2980315+00:00 stall priority=ContextIdle waited=620 from=MainWindow.InitializeComponent
+2026-12-31T17:48:09.2987555+00:00 stall priority=ContextIdle waited=608 from=MainWindow.InitializeComponent
+2026-12-31T17:48:09.2997566+00:00 stall priority=ContextIdle waited=370 from=MainWindow.BuildStrip
+2026-12-31T17:48:09.3670338+00:00 startup phase=jumplist-done ms=1105
+2026-12-31T17:48:09.3671605+00:00 startup phase=first-idle ms=1105
+2026-12-31T17:48:09.6089585+00:00 ui-load uia-calls=2212 uia-ms=63 ui-ms=347 gen2=0
+2026-12-31T17:48:09.8357113+00:00 stall priority=Input waited=230 from=Overlay.Close
+2026-12-31T17:48:09.8387179+00:00 stall priority=Inactive waited=232 from=Overlay.Close
+2026-12-31T17:48:09.8444757+00:00 stall priority=Input waited=234 from=MainWindow.OnDrawerClosed
+2026-12-31T17:48:09.8593662+00:00 stall priority=Background waited=258 from=App.Main
+2026-12-31T17:48:09.8730693+00:00 stall priority=ContextIdle waited=273 from=App.Main
+2026-12-31T17:48:09.8736158+00:00 stall priority=ContextIdle waited=244 from=SessionView.InitializeComponent
+2026-12-31T17:48:09.8739493+00:00 stall priority=ContextIdle waited=201 from=SessionView.InitializeComponent
+2026-12-31T17:48:10.6078197+00:00 ui-load uia-calls=5694 uia-ms=151 ui-ms=416 gen2=1
+2026-12-31T17:48:11.2628360+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
