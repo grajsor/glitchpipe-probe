@@ -1,0 +1,183 @@
+2026-12-31T15:34:42.4322475+00:00 startup phase=on-startup ms=240
+2026-12-31T15:34:42.5048638+00:00 startup phase=before-window ms=312
+2026-12-31T15:34:42.7101714+00:00 startup phase=xaml-done ms=518
+2026-12-31T15:34:42.7817748+00:00 startup phase=window-built ms=589
+2026-12-31T15:34:42.7955098+00:00 startup phase=show-called ms=603
+2026-12-31T15:34:42.9370173+00:00 startup phase=loaded ms=744
+2026-12-31T15:34:43.0102044+00:00 startup phase=show-returned ms=818
+2026-12-31T15:34:43.0499433+00:00 stall priority=Input waited=415 from=MainWindow.InitializeComponent
+2026-12-31T15:34:43.0533299+00:00 startup phase=window-shown ms=861
+2026-12-31T15:34:43.1272483+00:00 startup phase=crash-notice-done ms=935
+2026-12-31T15:34:43.1278742+00:00 startup phase=questions-waited ms=935
+2026-12-31T15:34:43.4438222+00:00 startup phase=startup-tabs-done ms=1251
+2026-12-31T15:34:43.4610730+00:00 stall priority=Input waited=498 from=MainWindow.<.ctor>b__574_15
+2026-12-31T15:34:43.4632055+00:00 stall priority=Input waited=484 from=App.OnStartup
+2026-12-31T15:34:43.4635118+00:00 stall priority=Input waited=367 from=MainWindow.ShowBuildAge
+2026-12-31T15:34:43.5024156+00:00 ui-load uia-calls=22 uia-ms=2 ui-ms=434 gen2=0
+2026-12-31T15:34:43.5028844+00:00 stall priority=Background waited=505 from=App.OnStartup
+2026-12-31T15:34:43.5162629+00:00 stall priority=ContextIdle waited=942 from=MainWindow.InitializeComponent
+2026-12-31T15:34:43.5171336+00:00 stall priority=ContextIdle waited=922 from=MainWindow.InitializeComponent
+2026-12-31T15:34:43.5182016+00:00 stall priority=ContextIdle waited=664 from=MainWindow.BuildStrip
+2026-12-31T15:34:43.5857461+00:00 startup phase=jumplist-done ms=1393
+2026-12-31T15:34:43.5858878+00:00 startup phase=first-idle ms=1393
+2026-12-31T15:34:44.5020425+00:00 ui-load uia-calls=4910 uia-ms=190 ui-ms=336 gen2=0
+2026-12-31T15:34:44.9986358+00:00 stall priority=Input waited=812 from=App.Main
+2026-12-31T15:34:45.0424187+00:00 stall priority=Background waited=862 from=App.Main
+2026-12-31T15:34:45.0431003+00:00 stall priority=ContextIdle waited=862 from=App.Main
+2026-12-31T15:34:45.5021874+00:00 ui-load uia-calls=17 uia-ms=0 ui-ms=0 gen2=0
+2026-12-31T15:34:46.5039115+00:00 ui-load uia-calls=2507 uia-ms=39 ui-ms=2178 gen2=0
+2026-12-31T15:34:46.7656053+00:00 startup phase=first-terminal ms=4573
+2026-12-31T15:34:46.7896121+00:00 ssh-connect sshtest@127.0.0.1:58131
+2026-12-31T15:34:47.5025291+00:00 ui-load uia-calls=7599 uia-ms=146 ui-ms=320 gen2=0
+2026-12-31T15:34:47.6362444+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:47.7003266+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:47.7105024+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:48.0293551+00:00 focus queue focus=0xE02CC input=0x0 active=0xC0080 foreground=0xC0080 popup=0x1202C0 main=0xC0080 cancel=False
+2026-12-31T15:34:48.0426034+00:00 focus question-open setfocus=ok focus=0x1202C0 input=0x20002 active=0x1202C0 foreground=0x1202C0 popup=0x1202C0 main=0xC0080 cancel=False
+2026-12-31T15:34:48.0504528+00:00 focus question-callback waited=7 focus=0x1202C0 input=0x0 active=0x1202C0 foreground=0x1202C0 popup=0x1202C0 main=0xC0080 cancel=False
+2026-12-31T15:34:48.0524980+00:00 focus question-idle focus=0x1202C0 input=0x0 active=0x1202C0 foreground=0x1202C0 popup=0x1202C0 main=0xC0080 cancel=False
+2026-12-31T15:34:48.5018628+00:00 ui-load uia-calls=6506 uia-ms=116 ui-ms=397 gen2=0
+2026-12-31T15:34:48.5914557+00:00 stall priority=Background waited=202 from=App.Main
+2026-12-31T15:34:48.5987750+00:00 stall priority=ContextIdle waited=206 from=SessionDrawer.ShowLayouts
+2026-12-31T15:34:48.5996048+00:00 stall priority=ContextIdle waited=206 from=SessionDrawer.ShowLayouts
+2026-12-31T15:34:49.3252435+00:00 stall priority=Input waited=284 from=App.Main
+2026-12-31T15:34:49.3259896+00:00 stall priority=Background waited=287 from=App.Main
+2026-12-31T15:34:49.3263474+00:00 stall priority=ContextIdle waited=290 from=App.Main
+2026-12-31T15:34:49.5025376+00:00 ui-load uia-calls=4330 uia-ms=112 ui-ms=375 gen2=0
+2026-12-31T15:34:51.1340782+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:34:51.2131275+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:51.4488731+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.4800809+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.4805921+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.4807613+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.4808518+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.4809385+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.5038005+00:00 ui-load uia-calls=7641 uia-ms=91 ui-ms=1959 gen2=0
+2026-12-31T15:34:51.5197299+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.5523998+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.5831601+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.7551093+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:34:51.8184117+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:51.8267733+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:51.8463031+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.8466061+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.8467086+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:51.8826467+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.2074637+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:52.2292873+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:52.4231646+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.4242849+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.4246041+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.4247153+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.4541605+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:52.4752146+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:52.5157373+00:00 ui-load uia-calls=6679 uia-ms=79 ui-ms=344 gen2=0
+2026-12-31T15:34:53.2705884+00:00 stall priority=Input waited=230 from=App.Main
+2026-12-31T15:34:53.2717049+00:00 stall priority=Background waited=236 from=App.Main
+2026-12-31T15:34:53.5154460+00:00 ui-load uia-calls=5449 uia-ms=89 ui-ms=231 gen2=0
+2026-12-31T15:34:54.8704935+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:34:55.1693795+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:55.1913857+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:55.5028736+00:00 ui-load uia-calls=10753 uia-ms=128 ui-ms=1812 gen2=0
+2026-12-31T15:34:55.6538467+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:55.6543388+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:55.6545829+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:55.6547701+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:55.6887152+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:55.7056080+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:56.4766072+00:00 stall priority=Input waited=231 from=App.Main
+2026-12-31T15:34:56.4774696+00:00 stall priority=Background waited=238 from=App.Main
+2026-12-31T15:34:56.5016953+00:00 ui-load uia-calls=8092 uia-ms=119 ui-ms=266 gen2=0
+2026-12-31T15:34:58.1708191+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:34:58.5016326+00:00 ui-load uia-calls=7101 uia-ms=85 ui-ms=1800 gen2=0
+2026-12-31T15:34:58.8341268+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:58.8501717+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:59.3155848+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:59.3159890+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:59.3161139+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:59.3162039+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:59.3463386+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1202D2
+2026-12-31T15:34:59.3609858+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:34:59.5082721+00:00 ui-load uia-calls=12516 uia-ms=155 ui-ms=250 gen2=0
+2026-12-31T15:34:59.8923194+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:59.9043066+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:59.9152655+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:34:59.9194492+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:00.5089152+00:00 ui-load uia-calls=8655 uia-ms=168 ui-ms=487 gen2=0
+2026-12-31T15:35:00.6957806+00:00 stall priority=Input waited=226 from=App.Main
+2026-12-31T15:35:00.6965441+00:00 stall priority=Background waited=231 from=App.Main
+2026-12-31T15:35:00.6969119+00:00 stall priority=ContextIdle waited=232 from=App.Main
+2026-12-31T15:35:01.5105148+00:00 ui-load uia-calls=19 uia-ms=0 ui-ms=0 gen2=0
+2026-12-31T15:35:02.5033786+00:00 ui-load uia-calls=6151 uia-ms=77 ui-ms=1732 gen2=0
+2026-12-31T15:35:02.6200505+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:02.9473240+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:02.9680652+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:02.9741139+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:03.5021812+00:00 ui-load uia-calls=11954 uia-ms=156 ui-ms=291 gen2=0
+2026-12-31T15:35:03.7682030+00:00 focus queue focus=0x8030C input=0x0 active=0xC0080 foreground=0xC0080 popup=0x7035C main=0xC0080 cancel=False
+2026-12-31T15:35:03.7768732+00:00 focus question-open setfocus=ok focus=0x7035C input=0x0 active=0x7035C foreground=0x7035C popup=0x7035C main=0xC0080 cancel=False
+2026-12-31T15:35:03.7813132+00:00 focus question-callback waited=4 focus=0x7035C input=0x0 active=0x7035C foreground=0x7035C popup=0x7035C main=0xC0080 cancel=False
+2026-12-31T15:35:03.7827920+00:00 focus question-idle focus=0x7035C input=0x0 active=0x7035C foreground=0x7035C popup=0x7035C main=0xC0080 cancel=False
+2026-12-31T15:35:04.1255720+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:04.1300509+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:04.1472928+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:04.5019241+00:00 ui-load uia-calls=11660 uia-ms=137 ui-ms=368 gen2=0
+2026-12-31T15:35:04.9466348+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:05.5021931+00:00 ui-load uia-calls=11409 uia-ms=250 ui-ms=342 gen2=0
+2026-12-31T15:35:05.6113710+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:06.0524817+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:06.0748481+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:06.4738849+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xA030C
+2026-12-31T15:35:06.4743176+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xA030C
+2026-12-31T15:35:06.4744667+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xA030C
+2026-12-31T15:35:06.4745614+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xA030C
+2026-12-31T15:35:06.5068256+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0xA030C
+2026-12-31T15:35:06.5074200+00:00 ui-load uia-calls=11842 uia-ms=169 ui-ms=250 gen2=0
+2026-12-31T15:35:06.5232018+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:07.4353915+00:00 ssh-connect sshtest@127.0.0.1:2223
+2026-12-31T15:35:07.5084409+00:00 ui-load uia-calls=9918 uia-ms=166 ui-ms=401 gen2=1
+2026-12-31T15:35:08.1631590+00:00 ssh-connect sshtest@127.0.0.1:2223
+2026-12-31T15:35:08.5047535+00:00 ui-load uia-calls=11260 uia-ms=160 ui-ms=222 gen2=1
+2026-12-31T15:35:08.5589552+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:08.5801763+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:08.8903549+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1502D2
+2026-12-31T15:35:08.8906877+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1502D2
+2026-12-31T15:35:08.8907997+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1502D2
+2026-12-31T15:35:08.8908812+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1502D2
+2026-12-31T15:35:08.9210682+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1502D2
+2026-12-31T15:35:08.9364498+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:09.5002912+00:00 ui-load uia-calls=11486 uia-ms=138 ui-ms=354 gen2=1
+2026-12-31T15:35:10.1367440+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:10.2381880+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:10.2878451+00:00 focus queue focus=0xD030C input=0x20002 active=0xC0080 foreground=0xC0080 popup=0x1802D2 main=0xC0080 cancel=False
+2026-12-31T15:35:10.2962146+00:00 focus question-open setfocus=ok focus=0x1802D2 input=0x20000 active=0x1802D2 foreground=0x1802D2 popup=0x1802D2 main=0xC0080 cancel=True
+2026-12-31T15:35:10.3021979+00:00 focus question-callback waited=6 focus=0x1802D2 input=0x0 active=0x1802D2 foreground=0x1802D2 popup=0x1802D2 main=0xC0080 cancel=True
+2026-12-31T15:35:10.3151843+00:00 focus question-idle focus=0x1802D2 input=0x0 active=0x1802D2 foreground=0x1802D2 popup=0x1802D2 main=0xC0080 cancel=True
+2026-12-31T15:35:10.5213331+00:00 ui-load uia-calls=9640 uia-ms=174 ui-ms=458 gen2=1
+2026-12-31T15:35:11.0722047+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:11.0824428+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:11.5013006+00:00 ui-load uia-calls=15383 uia-ms=192 ui-ms=213 gen2=1
+2026-12-31T15:35:11.5996977+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:11.6026438+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:11.6515257+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:11.6690401+00:00 focus queue focus=0xD030C input=0x0 active=0xC0080 foreground=0xC0080 popup=0x1902D2 main=0xC0080 cancel=False
+2026-12-31T15:35:11.6771784+00:00 focus question-open setfocus=ok focus=0x1902D2 input=0x0 active=0x1902D2 foreground=0x1902D2 popup=0x1902D2 main=0xC0080 cancel=True
+2026-12-31T15:35:11.6785263+00:00 focus question-callback waited=2 focus=0x1902D2 input=0x0 active=0x1902D2 foreground=0x1902D2 popup=0x1902D2 main=0xC0080 cancel=True
+2026-12-31T15:35:11.6825782+00:00 focus question-idle focus=0x1902D2 input=0x0 active=0x1902D2 foreground=0x1902D2 popup=0x1902D2 main=0xC0080 cancel=True
+2026-12-31T15:35:11.9715152+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:11.9838150+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:35:11.9965193+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:12.0001936+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:35:12.1002699+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:12.1594090+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.1925792+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.4802220+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:12.5100960+00:00 ui-load uia-calls=8650 uia-ms=107 ui-ms=206 gen2=1
+2026-12-31T15:35:12.5617700+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.5621247+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.5622493+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.5623267+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.6033707+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0xD030C
+2026-12-31T15:35:12.6176429+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:35:13.5007744+00:00 ui-load uia-calls=10890 uia-ms=159 ui-ms=293 gen2=1
+2026-12-31T15:35:13.5324207+00:00 ssh-connect sshtest@127.0.0.1:2224

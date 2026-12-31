@@ -1,0 +1,43 @@
+processor: INTEL(R) XEON(R) PLATINUM 8573C
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 98 s
+build: ok in 95 s
+publish: ok in 29 s
+GlitchPipe.exe: 78413525 bytes
+build: ready in 223 s
+  wsl-install: ok in 41 s
+  wsl-setup: ok in 90 s
+  up: ok in 47 s
+  linux: ready in 180 s
+linux: exit code 0
+setup, both at once: 223 s
+
+=== alone, screen 0: 1920 x 1080, 32 bit; Mandatory Label\Medium Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+alone: 1 tests, 1 passed, 0 FAILED, 0 skipped, 16 s, exit code 0
+  slowest:
+    00:00:12.449 Focus_returns_after_a_question_or_a_notice
+
+=== part3, screen 0: 1920 x 1080, 32 bit; Mandatory Label\Medium Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+part3: 32 tests, 31 passed, 1 FAILED, 0 skipped, 322 s, exit code 1
+  Failed Focus_returns_after_a_question_or_a_notice: Test method Ssh.Tests.AcceptanceTests.Focus_returns_after_a_question_or_a_notice threw exception: / System.TimeoutException: timed out after 15 s waiting for the host field to have the focus
+  slowest:
+    00:00:31.707 The_form_and_host_keys
+    00:00:29.617 Typed_input_goes_to_every_tab_not_left_out
+    00:00:22.717 Focus_returns_after_a_question_or_a_notice
+    00:00:17.791 F5_copies_both_ways
+    00:00:17.319 Many_tabs_keep_the_new_tab_button_reachable
+  part3: dotnet test ended with 1
+
+steps:
+  alone: success
+  code: success
+  part3: failure
+  setup: success
