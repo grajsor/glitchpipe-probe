@@ -1,8 +1,12 @@
-# The seventh look at GitHub's free Windows machines: every window test, split
-# over six machines, three rounds, with the app at the same rights as Explorer
-# there. One machine makes the ready-made Ubuntu first. No secret; the only
-# action is GitHub's own cache. The answer is in the branch results-all, in
-# summary.txt; each machine's own is results-w<part>-r<round>.
+# The eighth look at GitHub's free Windows machines.
+# tests: the three parts with a failing test, in the two combinations not yet
+#        measured: ordinary rights with the ready-made Ubuntu, and
+#        administrator's rights with a fresh one. Twice each.
+# setup: only the setup, on many machines: is one still lost when WSL starts
+#        first and the build comes after it?
+# No secret; the only action is GitHub's own cache. The answers of tests are in
+# the branches results-p<part>-<rights>-<ubuntu>-<round>; those of setup are the
+# jobs' own states and times.
 name: probe
 
 on:
@@ -386,6 +390,9 @@ env:
         -RedirectStandardOutput "$results\linux-console.txt" -RedirectStandardError "$results\linux-errors.txt"
     $null = $linux.Handle # or its exit code is lost
     try {
+        # WSL first, alone: machines were lost while it started beside the build.
+        if (-not $linux.WaitForExit(600000)) { throw 'linux: NOT READY after 10 minutes' }
+        Say ('linux first: {0:0} s' -f $began.Elapsed.TotalSeconds)
         Build-Code
         Say ('build: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
     }
@@ -393,7 +400,7 @@ env:
         if (-not $linux.WaitForExit(900000)) { $linux.Kill($true); Say 'linux: NOT READY after 15 minutes' }
         if (Test-Path $linuxSummary) { Get-Content $linuxSummary | ForEach-Object { Say "  $_" } }
         Say "linux: exit code $($linux.ExitCode)"
-        Say ('setup, both at once: {0:0} s' -f $began.Elapsed.TotalSeconds)
+        Say ('setup, linux first: {0:0} s' -f $began.Elapsed.TotalSeconds)
         foreach ($port in 2222, 2223, 2224, 2225, 3390) {
             $client = [Net.Sockets.TcpClient]::new()
             try { $open = $client.ConnectAsync('127.0.0.1', $port).Wait(3000) }
@@ -403,83 +410,72 @@ env:
         }
     }
 
+  WATCH: |
+    function Show-Windows {
+        Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } |
+            ForEach-Object { Say "  window: $($_.ProcessName) ($([Probe.Native]::Rights($_.Id))) '$($_.MainWindowTitle)'" }
+    }
+
+    # What is in front, each program's rights, and a picture every ten seconds.
+    function Start-Watcher([string]$Folder) {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        Start-ThreadJob -ArgumentList $Folder {
+            param($Folder)
+            $log = Join-Path $Folder 'watch.txt'
+            $last = [IntPtr]::new(-1); $seen = @{}; $round = 0
+            while ($true) {
+                try {
+                    $now = [DateTime]::UtcNow.ToString('HH:mm:ss.fff')
+                    $front = [Probe.Native]::GetForegroundWindow()
+                    if ($front -ne $last) {
+                        $last = $front
+                        $id = [Probe.Native]::ProcessOf($front)
+                        $name = (Get-Process -Id $id -ErrorAction Ignore).ProcessName
+                        Add-Content $log ('{0} front 0x{1:X} {2} ({3}) ''{4}''' -f $now, $front.ToInt64(), $name, [Probe.Native]::Rights($id), [Probe.Native]::Title($front))
+                    }
+                    if ($round % 10 -eq 0) {
+                        foreach ($process in Get-Process GlitchPipe, explorer, testhost, dotnet -ErrorAction Ignore) {
+                            if (-not $seen.ContainsKey($process.Id)) {
+                                $seen[$process.Id] = $true
+                                Add-Content $log "$now process $($process.ProcessName) $($process.Id) ($([Probe.Native]::Rights($process.Id)))"
+                            }
+                        }
+                    }
+                    if ($round % 200 -eq 199) {
+                        $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+                        $bitmap = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
+                        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+                        $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bounds.Size)
+                        $bitmap.Save((Join-Path $Folder "$($now.Replace(':', '-')).jpg"), [Drawing.Imaging.ImageFormat]::Jpeg)
+                        $graphics.Dispose(); $bitmap.Dispose()
+                    }
+                }
+                catch { Add-Content $log "$now watcher: $($_.Exception.Message)" -ErrorAction Ignore }
+                $round++
+                Start-Sleep -Milliseconds 50
+            }
+        }
+    }
+
 jobs:
-  image:
-    runs-on: windows-latest
-    timeout-minutes: 30
-    env:
-      RESULTS_NAME: image
-      KEEP_IMAGE: '1'
-    steps:
-      - name: Get the code
-        id: code
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
-          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
-          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
-          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
-          Get-Code
-
-      - name: Linux and the build at once
-        id: setup
-        continue-on-error: true
-        timeout-minutes: 30
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:SETUP
-
-      - name: Our SSH.NET build, put aside
-        id: save_sshnet
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: NuGet's packages, put aside
-        id: save_nuget
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: The ready-made Ubuntu, put aside
-        id: save_ubuntu
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
-
-  windows:
-    name: part ${{ matrix.part }}, round ${{ matrix.round }}
-    needs: image
-    if: always()
+  tests:
+    name: part ${{ matrix.part }}, ${{ matrix.rights }}, ${{ matrix.ubuntu }} Ubuntu, round ${{ matrix.round }}
     runs-on: windows-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
-        round: [1, 2, 3]
+        part: [1, 2, 3]
+        round: [1, 2]
+        rights: [medium, high]
+        ubuntu: [ready, fresh]
+        exclude:
+          - { rights: medium, ubuntu: fresh }
+          - { rights: high, ubuntu: ready }
     env:
       PART: ${{ matrix.part }}
-      RESULTS_NAME: w${{ matrix.part }}-r${{ matrix.round }}
+      RIGHTS: ${{ matrix.rights }}
+      RESULTS_NAME: p${{ matrix.part }}-${{ matrix.rights }}-${{ matrix.ubuntu }}-${{ matrix.round }}
     steps:
       - name: Get the code
         id: code
@@ -499,7 +495,7 @@ jobs:
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
+          key: sshnet-53003774998-1
 
       - name: NuGet's packages, fetched
         id: restore_nuget
@@ -508,18 +504,19 @@ jobs:
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
+          key: nuget-53003774998-1
 
       - name: The ready-made Ubuntu, fetched
         id: restore_ubuntu
+        if: matrix.ubuntu == 'ready'
         continue-on-error: true
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ubuntu-53003774998-1
 
-      - name: Linux and the build at once
+      - name: Linux first, then the build
         id: setup
         continue-on-error: true
         timeout-minutes: 30
@@ -527,15 +524,14 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:SETUP
 
-      - name: The same rights as Explorer
+      - name: The app's rights
         id: rights
         continue-on-error: true
         run: |
           Invoke-Expression $env:HELPERS
           Set-Location $code
-          # build.ps1 marks the exe Medium; everything else there runs High.
-          icacls GlitchPipe.exe /setintegritylevel High
-          if ($LASTEXITCODE -ne 0) { throw "icacls could not set High ($LASTEXITCODE)" }
+          icacls GlitchPipe.exe /setintegritylevel $env:RIGHTS
+          if ($LASTEXITCODE -ne 0) { throw "icacls could not set $env:RIGHTS ($LASTEXITCODE)" }
           Say "rights: $((icacls GlitchPipe.exe) -match 'Mandatory' | ForEach-Object Trim)"
 
       - name: This machine's part of the tests
@@ -570,23 +566,13 @@ jobs:
           Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
           Start-Sleep 2
           Ask 'screen' { [Probe.Native]::Mode() }
+          Invoke-Expression $env:WATCH
+          Show-Windows
+          $env:SSH_DRAG_TRACE = Join-Path $results 'drag.txt'
+          New-Item -ItemType Directory -Force "$results\watch" | Out-Null
+          $watcher = Start-Watcher "$results\watch"
           try { Invoke-Tests 'windows' ('TestCategory=Acceptance&(Name=' + ([IO.File]::ReadAllLines("$results\mine.txt") -join '|Name=') + ')') }
-          finally { Ask 'picture after' { Save-Picture 'after-windows' } }
-
-      - name: Window tests that restart the server
-        id: restart
-        continue-on-error: true
-        timeout-minutes: 15
-        run: |
-          Invoke-Expression $env:HELPERS
-          $names = [IO.File]::ReadAllLines("$results\mine-restart.txt")
-          if ($names.Count -eq 0) { Say 'no restart tests in this part'; exit 0 }
-          Set-WindowTestEnvironment
-          Say ''
-          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
-          Start-Sleep 2
-          Ask 'screen' { [Probe.Native]::Mode() }
-          Invoke-Tests 'restart' ('TestCategory=Acceptance&(Name=' + ($names -join '|Name=') + ')')
+          finally { $watcher | Stop-Job -PassThru | Remove-Job -Force; Ask 'picture after' { Save-Picture 'after-windows' } }
 
       - name: Logs and pictures
         id: logs
@@ -611,89 +597,55 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:PUBLISH
 
-  # Every machine's results side by side.
-  all:
-    needs: windows
-    if: always()
+  setup:
+    name: setup only, machine ${{ matrix.machine }}
     runs-on: windows-latest
-    timeout-minutes: 20
-    env:
-      RESULTS_NAME: all
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
     steps:
-      - name: Count
-        id: count
-        continue-on-error: true
+      - name: Get the code
+        id: code
         run: |
           Invoke-Expression $env:HELPERS
-          $work = Join-Path $env:USERPROFILE 'parts'
-          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
-          $rounds = 1..3
-          $all = @()
-          $seen = @{} # test -> round -> outcome, seconds, message
-          Say "commit $env:CODE_COMMIT"
-          foreach ($round in $rounds) {
-              foreach ($part in 1..[int]$env:PARTS) {
-                  $name = "w$part-r$round"
-                  $folder = Join-Path $work $name
-                  git clone -q --depth 1 --branch "results-$name" $url $folder
-                  if ($LASTEXITCODE -ne 0) { Say "${name}: NO RESULTS"; continue }
-                  # An older run's branch would count as this one's.
-                  if ((git -C $folder log -1 --format=%s) -ne "run $env:GITHUB_RUN_ID") { Say "${name}: NO RESULTS FROM THIS RUN"; continue }
-                  if ($all.Count -eq 0 -and (Test-Path "$folder\all-tests.txt")) { $all = [IO.File]::ReadAllLines("$folder\all-tests.txt") }
-                  $count = 0; $bad = 0; $seconds = 0.0
-                  foreach ($trx in Get-ChildItem $folder -Recurse -Filter *.trx) {
-                      $xml = [xml]::new()
-                      $xml.Load($trx.FullName)
-                      foreach ($result in $xml.SelectNodes("//*[local-name()='UnitTestResult']")) {
-                          $test = ($result.GetAttribute('testName') -split '[ (]')[0]
-                          $took = $result.GetAttribute('duration')
-                          $time = if ($took) { [TimeSpan]::Parse($took, [Globalization.CultureInfo]::InvariantCulture).TotalSeconds } else { 0.0 }
-                          $node = $result.SelectSingleNode(".//*[local-name()='Message']")
-                          $outcome = switch ($result.GetAttribute('outcome')) { 'Passed' { 'passed' } { $_ -in 'NotExecuted', 'Inconclusive' } { 'skipped' } default { 'FAILED' } }
-                          if (-not $seen.ContainsKey($test)) { $seen[$test] = @{} }
-                          $seen[$test][$round] = @{
-                              Outcome = $outcome; Seconds = $time; Where = $name
-                              Message = if ($node) { ($node.InnerText.Trim() -split '\r?\n' | Where-Object { $_ } | Select-Object -First 4) -join ' / ' } else { '' }
-                          }
-                          $count++; $seconds += $time
-                          if ($outcome -eq 'FAILED') { $bad++ }
-                      }
-                  }
-                  Say ('{0}: {1} tests, {2} failed, {3:0} s in tests' -f $name, $count, $bad, $seconds)
-              }
-          }
-          Say ''
-          Say "$($all.Count) window tests in the list"
-          foreach ($round in $rounds) {
-              $outcomes = @($all | ForEach-Object { if ($seen.ContainsKey($_) -and $seen[$_].ContainsKey($round)) { $seen[$_][$round].Outcome } else { 'NOT RUN' } })
-              Say ("round ${round}: " + (($outcomes | Group-Object | Sort-Object Name | ForEach-Object { "$($_.Count) $($_.Name)" }) -join ', '))
-          }
-          Say ''
-          Say 'tests that did not pass in every round:'
-          $steady = 0
-          foreach ($test in $all) {
-              $row = @(foreach ($round in $rounds) { if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round)) { $seen[$test][$round].Outcome } else { 'NOT RUN' } })
-              if (@($row | Where-Object { $_ -ne 'passed' }).Count -eq 0) { $steady++; continue }
-              Say "  ${test}: $($row -join ', ')"
-              foreach ($round in $rounds) {
-                  if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round) -and $seen[$test][$round].Outcome -ne 'passed') {
-                      Say "      $($seen[$test][$round].Where): $($seen[$test][$round].Message)"
-                  }
-              }
-          }
-          Say ''
-          Say "passed in every round: $steady of $($all.Count)"
-          Say ''
-          Say 'slowest, by their slowest round:'
-          $seen.GetEnumerator() | ForEach-Object { [pscustomobject]@{ Test = $_.Key; Seconds = ($_.Value.Values | ForEach-Object { $_.Seconds } | Measure-Object -Maximum).Maximum } } |
-              Sort-Object Seconds -Descending | Select-Object -First 15 | ForEach-Object { Say ('  {0,6:0.0} s  {1}' -f $_.Seconds, $_.Test) }
-          $global:LASTEXITCODE = 0
+          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
+          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
+          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
+          Get-Code
 
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
+      - name: Our SSH.NET build, fetched
+        id: restore_sshnet
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\glitchpipe\external\sshnet\packages
+          key: sshnet-53003774998-1
+
+      - name: NuGet's packages, fetched
+        id: restore_nuget
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\.nuget\packages
+          key: nuget-53003774998-1
+
+      - name: The ready-made Ubuntu, fetched
+        id: restore_ubuntu
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: C:\wsl-ready
+          key: ubuntu-53003774998-1
+
+      - name: Linux first, then the build
+        id: setup
+        timeout-minutes: 12
         run: |
           Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
+          Invoke-Expression $env:SETUP
