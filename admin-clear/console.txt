@@ -1,0 +1,24 @@
+Test run for C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+  Failed Files_drag_between_the_panes [1 m 11 s]
+  Error Message:
+   Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception:
+System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  Stack Trace:
+     at Ssh.Tests.AppDriver.WaitLoopAsync[T](Func`1 probe, TimeSpan timeout, String what)
+   at Ssh.Tests.AppDriver.WaitAsync(Func`1 condition, TimeSpan timeout, String what)
+   at Ssh.Tests.RealInput.DragAsync(AutomationElement from, Point to, IntPtr expectedForeground, Func`1 whileHeld, Boolean shift, Func`1 afterDrop)
+   at Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes()
+   at Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes()
+   at Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes()
+   at Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.Execution.TestMethodInfo.ExecuteInternalAsync(Object[] arguments, CancellationTokenSource timeoutTokenSource, TestInvocationState invocationState)
+
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+  Passed Focus_returns_after_a_question_or_a_notice [8 s]
+Results File: C:\Users\runneradmin\probe-results\admin-clear\admin-clear.trx
+
+Total tests: 2
+     Passed: 1
+     Failed: 1
+Test Run Failed.
+ Total time: 1.3569 Minutes

@@ -1,0 +1,80 @@
+processor: AMD EPYC 7763 64-Core Processor
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 99 s
+build: ok in 106 s
+publish: ok in 27 s
+GlitchPipe.exe: 78413442 bytes
+build: ready in 232 s
+  wsl-install: ok in 40 s
+  wsl-setup: ok in 95 s
+  up: ok in 54 s
+  linux: ready in 193 s
+linux: exit code 0
+setup, both at once: 232 s
+
+=== admin, screen 0: 1920 x 1080, 32 bit
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+rights of the tests: high
+
+admin: 2 tests, 1 passed, 1 FAILED, 0 skipped, 91 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:19.214 Files_drag_between_the_panes
+    00:00:08.958 Focus_returns_after_a_question_or_a_notice
+  admin: dotnet test ended with 1
+
+=== user, screen 0: 1920 x 1080, 32 bit
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+rights of the tests: high
+
+user: 2 tests, 1 passed, 1 FAILED, 0 skipped, 85 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:14.589 Files_drag_between_the_panes
+    00:00:08.313 Focus_returns_after_a_question_or_a_notice
+  user: dotnet test ended with 1
+
+desktop cleared; in front: WindowsTerminal 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+picture: 1920 x 1080, in cleared.png
+
+=== admin-clear, screen 0: 1920 x 1080, 32 bit
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+rights of the tests: high
+
+admin-clear: 2 tests, 1 passed, 1 FAILED, 0 skipped, 82 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:11.931 Files_drag_between_the_panes
+    00:00:08.392 Focus_returns_after_a_question_or_a_notice
+  admin-clear: dotnet test ended with 1
+
+=== user-clear, screen 0: 1920 x 1080, 32 bit
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+rights of the tests: high
+
+user-clear: 2 tests, 1 passed, 1 FAILED, 0 skipped, 83 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:12.023 Files_drag_between_the_panes
+    00:00:08.747 Focus_returns_after_a_question_or_a_notice
+  user-clear: dotnet test ended with 1
+
+DCOM events: 
+    14:43:06 10016 The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID  {9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}  and APPID  {2ED83BAA-B2FD-43B1-99BF-E6149C622692}  to the user NT AUTHORITY\NETWORK SERVICE SID (S-1-5-20) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool.
+    14:32:52 10016 The application-specific permission settings do not grant Local Activation permission for the COM Server application with CLSID  {9EA82395-E31B-41CA-8DF7-EC1CEE7194DF}  and APPID  {2ED83BAA-B2FD-43B1-99BF-E6149C622692}  to the user NT AUTHORITY\NETWORK SERVICE SID (S-1-5-20) from address LocalHost (Using LRPC) running in the application container Unavailable SID (Unavailable). This security permission can be modified using the Component Services administrative tool.
+
+steps:
+  admin: failure
+  admin_clear: failure
+  clear: success
+  code: success
+  refused: success
+  setup: success
+  user: success
+  user_clear: success
