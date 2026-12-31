@@ -1,0 +1,46 @@
+processor: AMD EPYC 9V45 96-Core Processor
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 4 s
+build: ok in 72 s
+publish: ok in 24 s
+GlitchPipe.exe: 78413572 bytes
+build: ready in 101 s
+  wsl-import: ok in 11 s
+  up: ok in 15 s
+  linux: ready in 27 s
+linux: exit code 0
+setup, both at once: 101 s
+rights: Mandatory Label\High Mandatory Level:(NW)
+part 2 of 6: 32 of 189 window tests
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+windows: 31 tests, 30 passed, 1 FAILED, 0 skipped, 237 s, exit code 1
+  Failed A_saved_layout_opens_its_sessions_in_their_places: Test method Ssh.Tests.AcceptanceTests.A_saved_layout_opens_its_sessions_in_their_places threw exception: / System.TimeoutException: timed out after 15 s waiting for the replace question after the row click; name field shown: True, layout opened (its question up): False, pills: 2 ---> System.TimeoutException: timed out after 15 s waiting for the replace question after the row click
+  slowest:
+    00:00:23.032 A_saved_layout_opens_its_sessions_in_their_places
+    00:00:18.603 Connected_tab_programs_paste_and_close
+    00:00:18.363 A_chord_reaches_the_app_without_os_input
+    00:00:15.581 Import_a_whole_profile
+    00:00:14.201 The_last_tabs_reopen_when_asked
+picture after: 1920 x 1080, in after-windows.png
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+restart: 1 tests, 1 passed, 0 FAILED, 0 skipped, 33 s, exit code 0
+  slowest:
+    00:00:32.252 Five_tabs_and_a_server_going_away
+
+steps:
+  code: success
+  logs: success
+  restart: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  rights: success
+  setup: success
+  split: success
+  windows: failure

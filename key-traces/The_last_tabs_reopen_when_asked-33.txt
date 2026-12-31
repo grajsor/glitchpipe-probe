@@ -1,0 +1,25 @@
+2026-12-31T17:06:50.3674745+00:00 startup phase=on-startup ms=187
+2026-12-31T17:06:50.4216150+00:00 startup phase=before-window ms=242
+2026-12-31T17:06:50.5291074+00:00 startup phase=xaml-done ms=349
+2026-12-31T17:06:50.5606834+00:00 startup phase=window-built ms=381
+2026-12-31T17:06:50.5693028+00:00 startup phase=show-called ms=389
+2026-12-31T17:06:50.6557249+00:00 startup phase=loaded ms=476
+2026-12-31T17:06:50.6984532+00:00 startup phase=show-returned ms=518
+2026-12-31T17:06:50.7182162+00:00 stall priority=Input waited=224 from=MainWindow.InitializeComponent
+2026-12-31T17:06:50.7236666+00:00 startup phase=window-shown ms=544
+2026-12-31T17:06:50.7491649+00:00 startup phase=crash-notice-done ms=569
+2026-12-31T17:06:50.7494681+00:00 startup phase=questions-waited ms=569
+2026-12-31T17:06:50.8770700+00:00 startup phase=first-terminal ms=697
+2026-12-31T17:06:50.8817653+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:06:50.8885100+00:00 startup phase=restore-built ms=709
+2026-12-31T17:06:50.8933843+00:00 startup phase=restore-connects ms=713
+2026-12-31T17:06:50.9116153+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:06:50.9244678+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:06:50.9400925+00:00 stall priority=Background waited=249 from=App.OnStartup
+2026-12-31T17:06:50.9403998+00:00 stall priority=ContextIdle waited=477 from=MainWindow.InitializeComponent
+2026-12-31T17:06:50.9412804+00:00 stall priority=ContextIdle waited=471 from=MainWindow.InitializeComponent
+2026-12-31T17:06:50.9421995+00:00 stall priority=ContextIdle waited=334 from=MainWindow.BuildStrip
+2026-12-31T17:06:51.0128534+00:00 startup phase=jumplist-done ms=833
+2026-12-31T17:06:51.0129659+00:00 startup phase=first-idle ms=833
+2026-12-31T17:06:51.2723608+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:06:51.3105768+00:00 startup phase=startup-tabs-done ms=1131
