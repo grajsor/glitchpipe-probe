@@ -1,0 +1,47 @@
+up.sh: creating user sshtest
+up.sh: creating user sshtest2fa
+up.sh: creating user sshtestkeys
+up.sh: creating user sshtest2step
+up.sh: creating user sshtestnosftp
+up.sh: adding the PAM rule for sshtest2fa
+up.sh: adding the no-delay PAM rule for the test users
+up.sh: sshtest keyboard-interactive is unchanged (the PAM rule excludes it)
+up.sh: generating host_ed25519
+up.sh: generating host_ecdsa256
+up.sh: generating host_rsa3072
+up.sh: generating client_ed25519
+up.sh: generating client_ecdsa384
+up.sh: generating client_rsa3072
+up.sh: generating client_ed25519_enc
+up.sh: generating user_ca
+up.sh: generating client_cert_ed25519
+up.sh: generating client_cert_rsa
+up.sh: generating client_cert_other
+up.sh: certifying client_cert_ed25519 for sshtest
+up.sh: certifying client_cert_rsa for sshtest
+up.sh: certifying client_cert_other for somebody-else
+up.sh: creating user sshtestroot
+up.sh: creating realm SSHTEST.TEST
+No policy specified for host/localhost@SSHTEST.TEST; defaulting to no policy
+No policy specified for host/127.0.0.1@SSHTEST.TEST; defaulting to no policy
+up.sh: adding Kerberos principal host/172.30.134.16
+No policy specified for host/172.30.134.16@SSHTEST.TEST; defaulting to no policy
+up.sh: adding host/172.30.134.16 to sshd.keytab
+up.sh: adding Kerberos principal host/runnervm8z2it
+No policy specified for host/runnervm8z2it@SSHTEST.TEST; defaulting to no policy
+up.sh: adding host/runnervm8z2it to sshd.keytab
+up.sh: adding Kerberos principal host/runnervm8z2it.localdomain
+No policy specified for host/runnervm8z2it.localdomain@SSHTEST.TEST; defaulting to no policy
+up.sh: adding host/runnervm8z2it.localdomain to sshd.keytab
+up.sh: kdc up on 8888 (pid 1313)
+up.sh: modern up on 2222 (pid 1340)
+up.sh: kbd up on 2223 (pid 1370)
+up.sh: legacy up on 2224 (pid 1400)
+up.sh: kerberos up on 2225 (pid 1434)
+up.sh: xrdp 0.10.1 (in-place resize)
+up.sh: unmounting WSLg's read-only /tmp/.X11-unix (run 'wsl --shutdown' later for WSLg GUI apps)
+up.sh: xrdp-sesman up (pid 1489)
+up.sh: xrdp up on 3390 (pid 1512)
+up.sh: fixture is up: localhost:2222 (modern), :2223 (kbd), :2224 (legacy), :2225 (kerberos), :3390 (xrdp)
+up.sh: password: /mnt/c/Users/runneradmin/glitchpipe/tests/sshd/out/password   passphrase: fixture-passphrase
+up.sh: fixture addresses: 172.30.134.16

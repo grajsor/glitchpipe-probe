@@ -1,0 +1,54 @@
+2026-12-31T18:40:44.7265252+00:00 startup phase=on-startup ms=184
+2026-12-31T18:40:44.7875844+00:00 startup phase=before-window ms=245
+2026-12-31T18:40:44.9359009+00:00 startup phase=xaml-done ms=393
+2026-12-31T18:40:44.9844771+00:00 startup phase=window-built ms=442
+2026-12-31T18:40:44.9961461+00:00 startup phase=show-called ms=454
+2026-12-31T18:40:45.1019039+00:00 startup phase=loaded ms=559
+2026-12-31T18:40:45.1477462+00:00 startup phase=show-returned ms=605
+2026-12-31T18:40:45.1651273+00:00 stall priority=Input waited=276 from=MainWindow.InitializeComponent
+2026-12-31T18:40:45.1867960+00:00 startup phase=window-shown ms=644
+2026-12-31T18:40:45.2471779+00:00 startup phase=crash-notice-done ms=705
+2026-12-31T18:40:45.2475672+00:00 startup phase=questions-waited ms=705
+2026-12-31T18:40:45.4214921+00:00 startup phase=startup-tabs-done ms=879
+2026-12-31T18:40:45.4319901+00:00 stall priority=Input waited=314 from=MainWindow.<.ctor>b__574_15
+2026-12-31T18:40:45.4345985+00:00 stall priority=Input waited=308 from=App.OnStartup
+2026-12-31T18:40:45.4347849+00:00 stall priority=Input waited=245 from=MainWindow.ShowBuildAge
+2026-12-31T18:40:45.4606706+00:00 stall priority=Background waited=322 from=App.OnStartup
+2026-12-31T18:40:45.4716955+00:00 stall priority=ContextIdle waited=623 from=MainWindow.InitializeComponent
+2026-12-31T18:40:45.4724228+00:00 stall priority=ContextIdle waited=613 from=MainWindow.InitializeComponent
+2026-12-31T18:40:45.4734829+00:00 stall priority=ContextIdle waited=436 from=MainWindow.BuildStrip
+2026-12-31T18:40:45.6548531+00:00 startup phase=jumplist-done ms=1112
+2026-12-31T18:40:45.6549726+00:00 startup phase=first-idle ms=1112
+2026-12-31T18:40:45.7846363+00:00 ui-load uia-calls=2466 uia-ms=27 ui-ms=487 gen2=0
+2026-12-31T18:40:46.4264375+00:00 stall priority=Input waited=421 from=App.Main
+2026-12-31T18:40:46.4277651+00:00 stall priority=Background waited=425 from=App.Main
+2026-12-31T18:40:46.4288768+00:00 stall priority=ContextIdle waited=426 from=App.Main
+2026-12-31T18:40:46.7856776+00:00 ui-load uia-calls=1808 uia-ms=96 ui-ms=122 gen2=0
+2026-12-31T18:40:48.3177167+00:00 startup phase=first-terminal ms=3775
+2026-12-31T18:40:48.3417751+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T18:40:48.7852905+00:00 ui-load uia-calls=10607 uia-ms=134 ui-ms=2232 gen2=1
+2026-12-31T18:40:48.9261768+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T18:40:48.9729024+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T18:40:48.9764324+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T18:40:49.4527616+00:00 stall priority=Background waited=245 from=App.Main
+2026-12-31T18:40:49.4807725+00:00 stall priority=ContextIdle waited=271 from=SessionDrawer.ShowLayouts
+2026-12-31T18:40:49.4814702+00:00 stall priority=ContextIdle waited=272 from=SessionDrawer.ShowLayouts
+2026-12-31T18:40:49.7933985+00:00 ui-load uia-calls=6365 uia-ms=133 ui-ms=565 gen2=1
+2026-12-31T18:40:51.4707194+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T18:40:51.7585873+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T18:40:51.7744459+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T18:40:51.7801250+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T18:40:51.7850994+00:00 ui-load uia-calls=10992 uia-ms=89 ui-ms=1720 gen2=1
+2026-12-31T18:40:52.3232135+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T18:40:52.4290241+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4293416+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4315534+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4316407+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4318461+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4319424+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4320227+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4320637+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4719513+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4721079+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x5034A
+2026-12-31T18:40:52.4984293+00:00 focus terminal caller=FocusTerminalByItself active=False card=False front=1 own=1
+2026-12-31T18:40:52.7894403+00:00 ui-load uia-calls=19239 uia-ms=189 ui-ms=216 gen2=1
