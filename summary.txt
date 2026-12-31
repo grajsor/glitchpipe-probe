@@ -1,0 +1,23 @@
+processor: AMD EPYC 7763 64-Core Processor
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 80 s
+build: ok in 143 s
+publish: ok in 25 s
+GlitchPipe.exe: 78413415 bytes
+build: ready in 248 s
+  wsl-install: ok in 34 s
+  wsl-setup: ok in 99 s
+  wsl-shutdown: ok in 1 s
+  wsl-export-1: ok in 13 s
+  the image: 1982 MB
+  up: ok in 56 s
+  linux: ready in 207 s
+linux: exit code 0
+setup, both at once: 248 s
+
+steps:
+  code: success
+  save_nuget: success
+  save_sshnet: success
+  save_ubuntu: success
+  setup: success
