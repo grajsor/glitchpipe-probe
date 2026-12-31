@@ -1,0 +1,79 @@
+2026-12-31T17:10:14.7974991+00:00 startup phase=on-startup ms=227
+2026-12-31T17:10:14.8943419+00:00 startup phase=before-window ms=324
+2026-12-31T17:10:15.1519781+00:00 startup phase=xaml-done ms=582
+2026-12-31T17:10:15.2239238+00:00 startup phase=window-built ms=654
+2026-12-31T17:10:15.2366305+00:00 startup phase=show-called ms=666
+2026-12-31T17:10:15.3651801+00:00 startup phase=loaded ms=795
+2026-12-31T17:10:15.4237359+00:00 startup phase=show-returned ms=854
+2026-12-31T17:10:15.4421303+00:00 stall priority=Input waited=383 from=MainWindow.InitializeComponent
+2026-12-31T17:10:15.4602602+00:00 startup phase=window-shown ms=890
+2026-12-31T17:10:15.5112628+00:00 startup phase=crash-notice-done ms=941
+2026-12-31T17:10:15.5116380+00:00 startup phase=questions-waited ms=941
+2026-12-31T17:10:15.5337179+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:10:15.6246476+00:00 startup phase=startup-tabs-done ms=1054
+2026-12-31T17:10:15.6376581+00:00 stall priority=Input waited=254 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:10:15.6409600+00:00 stall priority=Input waited=242 from=App.OnStartup
+2026-12-31T17:10:15.6680600+00:00 stall priority=Background waited=252 from=App.OnStartup
+2026-12-31T17:10:15.6750440+00:00 stall priority=ContextIdle waited=687 from=MainWindow.InitializeComponent
+2026-12-31T17:10:15.6758653+00:00 stall priority=ContextIdle waited=666 from=MainWindow.InitializeComponent
+2026-12-31T17:10:15.6774294+00:00 stall priority=ContextIdle waited=388 from=MainWindow.BuildStrip
+2026-12-31T17:10:15.7375272+00:00 startup phase=jumplist-done ms=1167
+2026-12-31T17:10:15.7376228+00:00 startup phase=first-idle ms=1167
+2026-12-31T17:10:15.8864559+00:00 ui-load uia-calls=1992 uia-ms=37 ui-ms=305 gen2=0
+key=0x5D hwnd=0x500BA time=336375
+2026-12-31T17:10:16.7388937+00:00 stall priority=Input waited=307 from=App.Main
+2026-12-31T17:10:16.7392347+00:00 stall priority=Input waited=305 from=App.Main
+2026-12-31T17:10:16.7398976+00:00 stall priority=Input waited=303 from=App.Main
+2026-12-31T17:10:16.7402305+00:00 stall priority=Input waited=303 from=App.Main
+2026-12-31T17:10:16.7407310+00:00 stall priority=Inactive waited=303 from=App.Main
+2026-12-31T17:10:16.7452206+00:00 stall priority=Inactive waited=297 from=Overlay.Close
+2026-12-31T17:10:16.7648956+00:00 stall priority=Background waited=333 from=App.Main
+2026-12-31T17:10:16.7771564+00:00 stall priority=ContextIdle waited=346 from=App.Main
+2026-12-31T17:10:16.7776640+00:00 stall priority=ContextIdle waited=334 from=App.Main
+2026-12-31T17:10:16.7778168+00:00 stall priority=ContextIdle waited=304 from=SessionView.InitializeComponent
+2026-12-31T17:10:16.8862597+00:00 ui-load uia-calls=6648 uia-ms=137 ui-ms=506 gen2=0
+2026-12-31T17:10:17.2864660+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x0D hwnd=0x500BA time=337578
+2026-12-31T17:10:17.8939901+00:00 ui-load uia-calls=6523 uia-ms=122 ui-ms=423 gen2=0
+key=0x0D hwnd=0x500BA time=338343
+2026-12-31T17:10:18.8948063+00:00 ui-load uia-calls=10761 uia-ms=188 ui-ms=224 gen2=0
+key=0x0D hwnd=0x500BA time=339187
+key=0x1B hwnd=0x500BA time=339453
+key=0x5D hwnd=0x500BA time=339812
+2026-12-31T17:10:19.8916838+00:00 ui-load uia-calls=8373 uia-ms=167 ui-ms=228 gen2=0
+key=0x5D hwnd=0x500BA time=340484
+key=0x71 hwnd=0x500BA time=340890
+2026-12-31T17:10:20.8911017+00:00 ui-load uia-calls=8134 uia-ms=171 ui-ms=436 gen2=0
+key=0x0D hwnd=0x500BA time=341000
+key=0x5D hwnd=0x500BA time=341562
+key=0x0D hwnd=0x500BA time=341703
+2026-12-31T17:10:21.8861141+00:00 ui-load uia-calls=8415 uia-ms=152 ui-ms=212 gen2=0
+key=0x5D hwnd=0x500BA time=342390
+2026-12-31T17:10:22.8887201+00:00 ui-load uia-calls=11684 uia-ms=195 ui-ms=286 gen2=0
+key=0x5D hwnd=0x500BA time=343062
+2026-12-31T17:10:23.2624380+00:00 startup phase=first-terminal ms=8692
+2026-12-31T17:10:23.2776587+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:10:23.3027983+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:10:23.3322286+00:00 stall priority=Input waited=265 from=App.Main
+2026-12-31T17:10:23.3371585+00:00 stall priority=Input waited=267 from=App.Main
+2026-12-31T17:10:23.3373917+00:00 stall priority=Input waited=265 from=App.Main
+2026-12-31T17:10:23.3375407+00:00 stall priority=Input waited=265 from=App.Main
+2026-12-31T17:10:23.3376574+00:00 stall priority=Inactive waited=265 from=App.Main
+2026-12-31T17:10:23.3395882+00:00 stall priority=Inactive waited=260 from=Overlay.Close
+2026-12-31T17:10:23.3452959+00:00 stall priority=Input waited=201 from=SessionView.set_IsActive
+2026-12-31T17:10:23.3464349+00:00 stall priority=Background waited=278 from=App.Main
+2026-12-31T17:10:23.3471642+00:00 stall priority=ContextIdle waited=280 from=App.Main
+2026-12-31T17:10:23.3485084+00:00 stall priority=ContextIdle waited=255 from=SessionView.InitializeComponent
+2026-12-31T17:10:23.8862171+00:00 ui-load uia-calls=1258 uia-ms=29 ui-ms=277 gen2=0
+2026-12-31T17:10:24.8972118+00:00 ui-load uia-calls=34 uia-ms=0 ui-ms=2 gen2=0
+2026-12-31T17:10:25.0039119+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:10:25.3050230+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x500BA time=345515
+2026-12-31T17:10:25.4693699+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x500BA
+2026-12-31T17:10:25.4699942+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x500BA
+2026-12-31T17:10:25.8952547+00:00 ui-load uia-calls=5515 uia-ms=142 ui-ms=421 gen2=0
+key=0x1B hwnd=0x500BA time=346125
+2026-12-31T17:10:26.0623344+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x500BA
+2026-12-31T17:10:26.0643708+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:10:26.0689415+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x500BA
+2026-12-31T17:10:26.3186633+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
