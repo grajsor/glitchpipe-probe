@@ -1,0 +1,246 @@
+_XSERVTransmkdir: Mode of /tmp/.X11-unix should be set to 1777
+_XSERVTransmkdir: this may cause subsequent errors
+_XSERVTransSocketCreateListener: failed to bind listener
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: failed to create listener for unix
+
+X.Org X Server 1.21.1.22
+X Protocol Version 11, Revision 0
+Current Operating System: Linux runnervm8z2it 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64
+Kernel command line: initrd=\initrd.img WSL_ROOT_INIT=1 panic=-1 nr_cpus=4 hv_utils.timesync_implicit=1 printk.devkmsg=on page_reporting.page_reporting_order=5 console=hvc0 debug pty.legacy_count=0 WSL_ENABLE_CRASH_DUMP=1
+xorg-server 2:21.1.22-1ubuntu1.3 (For technical support please see http://www.ubuntu.com/support) 
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(++) Log file: ".xorgxrdp.10.log", Time: Thu Dec 31 17:33:51 2026
+(++) Using config file: "/etc/X11/xrdp/xorg.conf"
+(==) Using system config directory "/usr/share/X11/xorg.conf.d"
+xorgxrdpSetup:
+xrdpdevSetup:
+rdpmousePlug:
+rdpkeybPlug:
+rdpIdentify:
+rdpDriverFunc: op 10
+rdpProbe:
+rdpProbe: found DRMDevice xorg.conf value [/dev/dri/renderD128]
+rdpProbe: found DRI3 xorg.conf value [1]
+rdpProbe: found DRMAllowList xorg.conf value [i915 radeon]
+rdpPreInit:
+rdpPreInit: /dev/dri/renderD128 open failed
+rdpScreenInit: virtualX 800 virtualY 600 rgbBits 8 depth 24
+rdpScreenInit: pfbMemory bytes 1920000
+rdpScreenInit: pfbMemory 0x7d24de070010
+rdpSimdInit: assigning yuv functions
+rdpSimdInit: cpuid ax 1 cx 0 return ax 0x00b00f21 bx 0x03040800 cx 0xfeda3203 dx 0x178bfbff
+rdpSimdInit: sse2 amd64 yuv functions assigned
+rdpClientConInit: disconnect idle session after [0] sec
+rdpClientConInit: kill disconnected [0] timeout [0] sec
+rdpXvInit: depth 24
+rdpScreenInit: out
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+rdpCreateScreenResources:
+rdpmousePreInit: drv 0x5d6e138a1f60 info 0x5d6e13999e50, flags 0x0
+rdpmouseControl: what 0
+rdpmouseDeviceInit:
+rdpmouseCtrl:
+rdpRegisterInputCallback: type 1 proc 0x7d24de73c5c0
+rdpmouseControl: what 1
+rdpmouseDeviceOn:
+rdpkeybPreInit: drv 0x5d6e138b0270 info 0x5d6e13b61270, flags 0x0
+rdpkeybControl: what 0
+rdpkeybDeviceInit:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpRegisterInputCallback: type 0 proc 0x7d24de246e80
+rdpkeybControl: what 1
+rdpkeybDeviceOn:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpDeferredRandR:
+rdpResizeSession: width 1024 height 768
+  calling RRScreenSizeSet
+rdpRRScreenSetSize: width 1024 height 768 mmWidth 271 mmHeight 203
+rdpRRGetInfo:
+  screen resized to 1024x768
+  RRScreenSizeSet ok 1
+rdpResizeSession: width 1268 height 764
+  calling RRScreenSizeSet
+rdpRRScreenSetSize: width 1268 height 764 mmWidth 335 mmHeight 202
+rdpRRGetInfo:
+  screen resized to 1268x764
+  RRScreenSizeSet ok 1
+rdpRRSetRdpOutputs: numCrtcs 0 numOutputs 0 monitorCount 0
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 1268 height 764
+rdpRRConnectOutput:
+rdpRRGetInfo:
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpClientConGotConnection:
+rdpClientConGotConnection: g_sck_accept ok new_sck 8
+rdpClientConGetConnection: idle_disconnect_timeout set to non-positive value, idle timer turned off
+rdpAddClientConToDev: adding first clientCon 0x5d6e13b8b0e0
+rdpClientConProcessMsgVersion: version 0 0 0 1
+rdpClientConProcessMsgClientInput: invalidate x 0 y 0 cx 1268 cy 764
+rdpClientConProcessMsgClientInfo:
+  got client info bytes 7192
+  jpeg support 0
+  offscreen support 1
+  offscreen size 5242880
+  offscreen entries 100
+rdpClientConAllocateSharedMemory: shmemfd 18 shmemptr 0x7d24dd278000 bytes 1937504
+  client can not do multimon
+rdpRRSetRdpOutputs: numCrtcs 1 numOutputs 1 monitorCount 0
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 1268 height 764
+rdpRRConnectOutput:
+  client can not do offscreen to offscreen blits
+  client can do new(color) cursor
+rdpLoadLayout: keylayout 0x00000409 variant  display 10
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpClientConProcessMonitorUpdateMsg: (988x624) #1
+rdpClientConAllocateSharedMemory: shmemfd 18 shmemptr 0x7d24de117000 bytes 1233024
+rdpRRScreenSetSize: width 988 height 624 mmWidth 261 mmHeight 165
+rdpRRGetInfo:
+  screen resized to 988x624
+rdpClientConProcessScreenSizeMsg: RRScreenSizeSet ok=[1]
+  client can do multimon
+  client monitor data, monitorCount=1
+    left 0 top 0 right 987 bottom 623
+rdpRRSetRdpOutputs: numCrtcs 1 numOutputs 1 monitorCount 1
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 988 height 624
+rdpRRConnectOutput:
+rdpClientConProcessMsgClientInput: invalidate x 0 y 0 cx 988 cy 624
+rdpClientConRecv: g_sck_recv failed(returned 0)
+rdpClientConRecvMsg: error
+rdpClientConCheck: rdpClientConGotData failed
+rdpClientConDisconnect:
+rdpRemoveClientConFromDev: removing clientCon 0x5d6e13b8b0e0
+rdpClientConGotConnection:
+rdpClientConGotConnection: g_sck_accept ok new_sck 8
+rdpClientConGetConnection: idle_disconnect_timeout set to non-positive value, idle timer turned off
+rdpAddClientConToDev: adding first clientCon 0x5d6e13b8b0e0
+rdpClientConProcessMsgVersion: version 0 0 0 1
+rdpClientConProcessMsgClientInput: invalidate x 0 y 0 cx 1268 cy 764
+rdpClientConProcessMsgClientInfo:
+  got client info bytes 7192
+  jpeg support 0
+  offscreen support 1
+  offscreen size 5242880
+  offscreen entries 100
+rdpClientConAllocateSharedMemory: shmemfd 18 shmemptr 0x7d24dd62b000 bytes 1937504
+rdpRRScreenSetSize: width 1268 height 764 mmWidth 335 mmHeight 202
+rdpRRGetInfo:
+  screen resized to 1268x764
+rdpClientConProcessScreenSizeMsg: RRScreenSizeSet ok=[1]
+  client can not do multimon
+rdpRRSetRdpOutputs: numCrtcs 1 numOutputs 1 monitorCount 0
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 1268 height 764
+rdpRRConnectOutput:
+  client can not do offscreen to offscreen blits
+  client can do new(color) cursor
+rdpLoadLayout: keylayout 0x00000409 variant  display 10
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpClientConRecv: g_sck_recv failed(returned 0)
+rdpClientConRecvMsg: error
+rdpClientConCheck: rdpClientConGotData failed
+rdpClientConDisconnect:
+rdpRemoveClientConFromDev: removing clientCon 0x5d6e13b8b0e0
+rdpClientConGotConnection:
+rdpClientConGotConnection: g_sck_accept ok new_sck 8
+rdpClientConGetConnection: idle_disconnect_timeout set to non-positive value, idle timer turned off
+rdpAddClientConToDev: adding first clientCon 0x5d6e13b8b0e0
+rdpClientConProcessMsgVersion: version 0 0 0 1
+rdpClientConProcessMsgClientInput: invalidate x 0 y 0 cx 1268 cy 764
+rdpClientConProcessMsgClientInfo:
+  got client info bytes 7192
+  jpeg support 0
+  offscreen support 1
+  offscreen size 5242880
+  offscreen entries 100
+rdpClientConAllocateSharedMemory: shmemfd 18 shmemptr 0x7d24dd62b000 bytes 1937504
+  client can not do multimon
+rdpRRSetRdpOutputs: numCrtcs 1 numOutputs 1 monitorCount 0
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 1268 height 764
+rdpRRConnectOutput:
+  client can not do offscreen to offscreen blits
+  client can do new(color) cursor
+rdpLoadLayout: keylayout 0x00000409 variant  display 10
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpClientConRecv: g_sck_recv failed(returned 0)
+rdpClientConRecvMsg: error
+rdpClientConCheck: rdpClientConGotData failed
+rdpClientConDisconnect:
+rdpRemoveClientConFromDev: removing clientCon 0x5d6e13b8b0e0
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpClientConGotConnection:
+rdpClientConGotConnection: g_sck_accept ok new_sck 8
+rdpClientConGetConnection: idle_disconnect_timeout set to non-positive value, idle timer turned off
+rdpAddClientConToDev: adding first clientCon 0x5d6e13b8b0e0
+rdpClientConProcessMsgVersion: version 0 0 0 1
+rdpClientConProcessMsgClientInput: invalidate x 0 y 0 cx 1268 cy 764
+rdpClientConProcessMsgClientInfo:
+  got client info bytes 7192
+  jpeg support 0
+  offscreen support 1
+  offscreen size 5242880
+  offscreen entries 100
+rdpClientConAllocateSharedMemory: shmemfd 18 shmemptr 0x7d24dd62b000 bytes 1937504
+  client can not do multimon
+rdpRRSetRdpOutputs: numCrtcs 1 numOutputs 1 monitorCount 0
+rdpRRSetRdpOutputs: update output 0 left 0 top 0 width 1268 height 764
+rdpRRConnectOutput:
+  client can not do offscreen to offscreen blits
+  client can do new(color) cursor
+rdpLoadLayout: keylayout 0x00000409 variant  display 10
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat on
+rdpClientConSend: g_tcp_send failed(returned -1)
+rdpClientConSendMsg: error in rdpup_send_msg
+rdpClientConSendPending: rdpClientConSendMsg failed
+rdpClientConDisconnect:
+rdpRemoveClientConFromDev: removing clientCon 0x5d6e13b8b0e0
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off
+rdpInDeferredRepeatCallback:
+rdpkeybChangeKeyboardControl:
+rdpkeybChangeKeyboardControl: autoRepeat off

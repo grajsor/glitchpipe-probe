@@ -1,0 +1,28 @@
+2026-12-31T17:35:58.0538195+00:00 startup phase=on-startup ms=195
+2026-12-31T17:35:58.1106620+00:00 startup phase=before-window ms=252
+2026-12-31T17:35:58.2269510+00:00 startup phase=xaml-done ms=369
+2026-12-31T17:35:58.2618049+00:00 startup phase=window-built ms=403
+2026-12-31T17:35:58.2706297+00:00 startup phase=show-called ms=412
+2026-12-31T17:35:58.3668389+00:00 startup phase=loaded ms=508
+2026-12-31T17:35:58.4156825+00:00 startup phase=show-returned ms=557
+2026-12-31T17:35:58.4348567+00:00 stall priority=Input waited=244 from=MainWindow.InitializeComponent
+2026-12-31T17:35:58.4504667+00:00 startup phase=window-shown ms=592
+2026-12-31T17:35:58.4773015+00:00 startup phase=crash-notice-done ms=619
+2026-12-31T17:35:58.4777036+00:00 startup phase=questions-waited ms=619
+2026-12-31T17:35:58.6010072+00:00 stall priority=Input waited=220 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:35:58.6030387+00:00 stall priority=Input waited=209 from=App.OnStartup
+2026-12-31T17:35:58.6248648+00:00 startup phase=first-terminal ms=767
+2026-12-31T17:35:58.6337095+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:35:58.6510989+00:00 startup phase=restore-built ms=793
+2026-12-31T17:35:58.6570456+00:00 startup phase=restore-connects ms=799
+2026-12-31T17:35:58.6818958+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:35:58.6954322+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:35:58.7087803+00:00 stall priority=Background waited=298 from=App.OnStartup
+2026-12-31T17:35:58.7094341+00:00 stall priority=ContextIdle waited=556 from=MainWindow.InitializeComponent
+2026-12-31T17:35:58.7102446+00:00 stall priority=ContextIdle waited=547 from=MainWindow.InitializeComponent
+2026-12-31T17:35:58.7111243+00:00 stall priority=ContextIdle waited=397 from=MainWindow.BuildStrip
+2026-12-31T17:35:58.7783322+00:00 startup phase=jumplist-done ms=920
+2026-12-31T17:35:58.7784595+00:00 startup phase=first-idle ms=920
+2026-12-31T17:35:59.0910785+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:35:59.1137210+00:00 ui-load uia-calls=2401 uia-ms=23 ui-ms=390 gen2=0
+2026-12-31T17:35:59.1236519+00:00 startup phase=startup-tabs-done ms=1265
