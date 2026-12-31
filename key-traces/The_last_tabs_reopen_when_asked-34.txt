@@ -1,0 +1,48 @@
+2026-12-31T17:40:48.9587742+00:00 startup phase=on-startup ms=288
+2026-12-31T17:40:49.0506328+00:00 startup phase=before-window ms=380
+2026-12-31T17:40:49.2688815+00:00 startup phase=xaml-done ms=598
+2026-12-31T17:40:49.3432194+00:00 startup phase=window-built ms=672
+2026-12-31T17:40:49.3580770+00:00 startup phase=show-called ms=687
+2026-12-31T17:40:49.4909952+00:00 startup phase=loaded ms=820
+2026-12-31T17:40:49.5561977+00:00 startup phase=show-returned ms=885
+2026-12-31T17:40:49.5806671+00:00 stall priority=Input waited=402 from=MainWindow.InitializeComponent
+2026-12-31T17:40:49.5860488+00:00 startup phase=window-shown ms=915
+2026-12-31T17:40:49.6272430+00:00 startup phase=crash-notice-done ms=957
+2026-12-31T17:40:49.6276467+00:00 startup phase=questions-waited ms=957
+2026-12-31T17:40:49.6497280+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:40:49.7296802+00:00 startup phase=startup-tabs-done ms=1059
+2026-12-31T17:40:49.7326358+00:00 stall priority=Input waited=221 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:40:49.7352608+00:00 stall priority=Input waited=207 from=App.OnStartup
+2026-12-31T17:40:49.7723145+00:00 stall priority=Background waited=227 from=App.OnStartup
+2026-12-31T17:40:49.7800324+00:00 stall priority=ContextIdle waited=657 from=MainWindow.InitializeComponent
+2026-12-31T17:40:49.7808225+00:00 stall priority=ContextIdle waited=644 from=MainWindow.InitializeComponent
+2026-12-31T17:40:49.7819385+00:00 stall priority=ContextIdle waited=368 from=MainWindow.BuildStrip
+2026-12-31T17:40:49.8579705+00:00 startup phase=jumplist-done ms=1187
+2026-12-31T17:40:49.8581154+00:00 startup phase=first-idle ms=1187
+2026-12-31T17:40:50.0498440+00:00 ui-load uia-calls=2210 uia-ms=49 ui-ms=314 gen2=0
+key=0x5D hwnd=0x2702B4 time=737859
+2026-12-31T17:40:50.7784330+00:00 startup phase=first-terminal ms=2108
+2026-12-31T17:40:50.7846241+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:40:50.8161041+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:40:50.8402660+00:00 stall priority=Input waited=380 from=App.Main
+2026-12-31T17:40:50.8405803+00:00 stall priority=Input waited=378 from=App.Main
+2026-12-31T17:40:50.8409227+00:00 stall priority=Input waited=375 from=App.Main
+2026-12-31T17:40:50.8410942+00:00 stall priority=Input waited=376 from=App.Main
+2026-12-31T17:40:50.8412374+00:00 stall priority=Inactive waited=375 from=App.Main
+2026-12-31T17:40:50.8460070+00:00 stall priority=Inactive waited=367 from=Overlay.Close
+2026-12-31T17:40:50.8532278+00:00 stall priority=Input waited=228 from=SessionView.set_IsActive
+2026-12-31T17:40:50.8545617+00:00 stall priority=Background waited=392 from=App.Main
+2026-12-31T17:40:50.8552032+00:00 stall priority=ContextIdle waited=394 from=App.Main
+2026-12-31T17:40:50.8557758+00:00 stall priority=ContextIdle waited=382 from=App.Main
+2026-12-31T17:40:50.8559017+00:00 stall priority=ContextIdle waited=341 from=SessionView.InitializeComponent
+2026-12-31T17:40:51.0491132+00:00 ui-load uia-calls=3287 uia-ms=79 ui-ms=454 gen2=0
+2026-12-31T17:40:51.3243073+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:40:51.5877586+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x2702B4 time=739281
+2026-12-31T17:40:51.7729685+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x2702B4
+2026-12-31T17:40:51.7737382+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x2702B4
+2026-12-31T17:40:51.8812057+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:40:52.0180093+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:40:52.0237172+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:40:52.0556849+00:00 ui-load uia-calls=2739 uia-ms=70 ui-ms=440 gen2=0
+2026-12-31T17:40:52.3287121+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1

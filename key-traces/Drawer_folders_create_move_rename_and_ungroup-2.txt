@@ -1,0 +1,79 @@
+2026-12-31T17:35:30.0182906+00:00 startup phase=on-startup ms=226
+2026-12-31T17:35:30.1185895+00:00 startup phase=before-window ms=327
+2026-12-31T17:35:30.3387974+00:00 startup phase=xaml-done ms=547
+2026-12-31T17:35:30.4133724+00:00 startup phase=window-built ms=621
+2026-12-31T17:35:30.4264587+00:00 startup phase=show-called ms=634
+2026-12-31T17:35:30.5606104+00:00 startup phase=loaded ms=769
+2026-12-31T17:35:30.6191085+00:00 startup phase=show-returned ms=827
+2026-12-31T17:35:30.6395633+00:00 stall priority=Input waited=372 from=MainWindow.InitializeComponent
+2026-12-31T17:35:30.6674246+00:00 startup phase=window-shown ms=875
+2026-12-31T17:35:30.7188338+00:00 startup phase=crash-notice-done ms=927
+2026-12-31T17:35:30.7192881+00:00 startup phase=questions-waited ms=927
+2026-12-31T17:35:30.7427290+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:35:30.8403041+00:00 startup phase=startup-tabs-done ms=1048
+2026-12-31T17:35:30.8541570+00:00 stall priority=Input waited=274 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:35:30.8576143+00:00 stall priority=Input waited=265 from=App.OnStartup
+2026-12-31T17:35:30.8810501+00:00 stall priority=Background waited=270 from=App.OnStartup
+2026-12-31T17:35:30.8872397+00:00 stall priority=ContextIdle waited=683 from=MainWindow.InitializeComponent
+2026-12-31T17:35:30.8889156+00:00 stall priority=ContextIdle waited=665 from=MainWindow.InitializeComponent
+2026-12-31T17:35:30.8899584+00:00 stall priority=ContextIdle waited=406 from=MainWindow.BuildStrip
+2026-12-31T17:35:30.9515196+00:00 startup phase=jumplist-done ms=1159
+2026-12-31T17:35:30.9516337+00:00 startup phase=first-idle ms=1160
+2026-12-31T17:35:31.1177435+00:00 ui-load uia-calls=2201 uia-ms=41 ui-ms=319 gen2=0
+key=0x5D hwnd=0x70224 time=419062
+2026-12-31T17:35:32.0003641+00:00 stall priority=Input waited=319 from=App.Main
+2026-12-31T17:35:32.0008658+00:00 stall priority=Input waited=317 from=App.Main
+2026-12-31T17:35:32.0015074+00:00 stall priority=Input waited=315 from=App.Main
+2026-12-31T17:35:32.0017287+00:00 stall priority=Input waited=315 from=App.Main
+2026-12-31T17:35:32.0022382+00:00 stall priority=Inactive waited=316 from=App.Main
+2026-12-31T17:35:32.0071186+00:00 stall priority=Inactive waited=307 from=Overlay.Close
+2026-12-31T17:35:32.0302455+00:00 stall priority=Background waited=348 from=App.Main
+2026-12-31T17:35:32.0410212+00:00 stall priority=ContextIdle waited=360 from=App.Main
+2026-12-31T17:35:32.0427022+00:00 stall priority=ContextIdle waited=350 from=App.Main
+2026-12-31T17:35:32.0429064+00:00 stall priority=ContextIdle waited=319 from=SessionView.InitializeComponent
+2026-12-31T17:35:32.1241575+00:00 ui-load uia-calls=6207 uia-ms=123 ui-ms=508 gen2=0
+2026-12-31T17:35:32.5602177+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x0D hwnd=0x70224 time=420265
+2026-12-31T17:35:33.1277928+00:00 ui-load uia-calls=6415 uia-ms=140 ui-ms=421 gen2=0
+key=0x0D hwnd=0x70224 time=421046
+2026-12-31T17:35:34.1172074+00:00 ui-load uia-calls=10360 uia-ms=183 ui-ms=224 gen2=0
+key=0x0D hwnd=0x70224 time=421921
+key=0x1B hwnd=0x70224 time=422171
+key=0x5D hwnd=0x70224 time=422515
+2026-12-31T17:35:35.1306413+00:00 ui-load uia-calls=8997 uia-ms=159 ui-ms=222 gen2=0
+key=0x5D hwnd=0x70224 time=423234
+2026-12-31T17:35:36.1281556+00:00 ui-load uia-calls=7477 uia-ms=186 ui-ms=423 gen2=0
+key=0x71 hwnd=0x70224 time=423656
+key=0x0D hwnd=0x70224 time=423765
+key=0x5D hwnd=0x70224 time=424328
+key=0x0D hwnd=0x70224 time=424500
+2026-12-31T17:35:37.1262386+00:00 ui-load uia-calls=8029 uia-ms=142 ui-ms=211 gen2=0
+key=0x5D hwnd=0x70224 time=425218
+2026-12-31T17:35:38.1163569+00:00 ui-load uia-calls=10271 uia-ms=176 ui-ms=269 gen2=0
+key=0x5D hwnd=0x70224 time=425890
+2026-12-31T17:35:38.6437059+00:00 startup phase=first-terminal ms=8852
+2026-12-31T17:35:38.6546335+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:35:38.6778273+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:35:38.7179146+00:00 stall priority=Input waited=258 from=App.Main
+2026-12-31T17:35:38.7183345+00:00 stall priority=Input waited=256 from=App.Main
+2026-12-31T17:35:38.7187292+00:00 stall priority=Input waited=256 from=App.Main
+2026-12-31T17:35:38.7192024+00:00 stall priority=Input waited=256 from=App.Main
+2026-12-31T17:35:38.7206541+00:00 stall priority=Inactive waited=258 from=App.Main
+2026-12-31T17:35:38.7231742+00:00 stall priority=Inactive waited=251 from=Overlay.Close
+2026-12-31T17:35:38.7324559+00:00 stall priority=Background waited=272 from=App.Main
+2026-12-31T17:35:38.7335126+00:00 stall priority=ContextIdle waited=273 from=App.Main
+2026-12-31T17:35:38.7347511+00:00 stall priority=ContextIdle waited=250 from=SessionView.InitializeComponent
+2026-12-31T17:35:39.1171652+00:00 ui-load uia-calls=3837 uia-ms=73 ui-ms=321 gen2=0
+2026-12-31T17:35:40.1182333+00:00 ui-load uia-calls=35 uia-ms=1 ui-ms=2 gen2=0
+2026-12-31T17:35:40.5030105+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:35:40.9515953+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x70224 time=428609
+2026-12-31T17:35:41.1100633+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x70224
+2026-12-31T17:35:41.1107395+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x70224
+2026-12-31T17:35:41.1245363+00:00 ui-load uia-calls=3506 uia-ms=67 ui-ms=246 gen2=0
+key=0x1B hwnd=0x70224 time=429250
+2026-12-31T17:35:41.7558425+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x70224
+2026-12-31T17:35:41.7580473+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:35:41.7631217+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x70224
+2026-12-31T17:35:42.0056114+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:35:42.1162481+00:00 ui-load uia-calls=7980 uia-ms=188 ui-ms=390 gen2=0
