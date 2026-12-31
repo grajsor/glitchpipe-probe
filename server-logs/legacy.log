@@ -1,0 +1,55 @@
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2224 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2224.
+debug1: Forked child 1401.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 57012 on 127.0.0.1 port 2224 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 57012
+debug1: child_close: enter
+debug1: child_reap: preauth child 1401 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
+debug1: Received SIGHUP; waiting for children
+Received SIGHUP; restarting.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2224 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2224.
+debug1: Forked child 1526.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 52062 on 127.0.0.1 port 2224 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 52062
+debug1: child_close: enter
+debug1: child_reap: preauth child 1526 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
+debug1: Forked child 2430.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 43008 on 127.0.0.1 port 2224 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 965
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-rsa [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: (no match) [preauth]
+Unable to negotiate with 127.0.0.1 port 43008: no matching key exchange method found. Their offer: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,kex-strict-c-v00@openssh.com [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: Killing privsep child 2431
+debug1: audit_event: unhandled event 12
+debug1: child_close: enter
+debug1: child_reap: preauth child 2430 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
