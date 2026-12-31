@@ -1,0 +1,219 @@
+2026-12-31T17:37:23.4416210+00:00 startup phase=on-startup ms=177
+2026-12-31T17:37:23.5018372+00:00 startup phase=before-window ms=238
+2026-12-31T17:37:23.6508639+00:00 startup phase=xaml-done ms=387
+2026-12-31T17:37:23.7017082+00:00 startup phase=window-built ms=438
+2026-12-31T17:37:23.7133598+00:00 startup phase=show-called ms=449
+2026-12-31T17:37:23.8255973+00:00 startup phase=loaded ms=561
+2026-12-31T17:37:23.8753287+00:00 startup phase=show-returned ms=611
+2026-12-31T17:37:23.8908956+00:00 stall priority=Input waited=285 from=MainWindow.InitializeComponent
+2026-12-31T17:37:23.9069537+00:00 startup phase=window-shown ms=643
+2026-12-31T17:37:23.9570280+00:00 startup phase=crash-notice-done ms=693
+2026-12-31T17:37:23.9573445+00:00 startup phase=questions-waited ms=693
+2026-12-31T17:37:24.0976348+00:00 stall priority=Input waited=256 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:37:24.0993017+00:00 stall priority=Input waited=246 from=App.OnStartup
+2026-12-31T17:37:24.1296328+00:00 startup phase=first-terminal ms=865
+2026-12-31T17:37:24.2717327+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:24.2812985+00:00 startup phase=restore-built ms=1017
+2026-12-31T17:37:24.2934246+00:00 startup phase=restore-connects ms=1029
+2026-12-31T17:37:24.3207234+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:37:24.3410308+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:37:24.3503270+00:00 focus terminal caller=FocusTerminalByItself active=False card=False front=1 own=1
+2026-12-31T17:37:24.3504867+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:37:24.3514459+00:00 focus terminal caller=FocusTerminalByItself active=False card=False front=1 own=1
+2026-12-31T17:37:24.3517134+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:37:24.3811199+00:00 stall priority=Background waited=514 from=App.OnStartup
+2026-12-31T17:37:24.3828403+00:00 stall priority=ContextIdle waited=823 from=MainWindow.InitializeComponent
+2026-12-31T17:37:24.3840776+00:00 stall priority=ContextIdle waited=811 from=MainWindow.InitializeComponent
+2026-12-31T17:37:24.3852892+00:00 stall priority=ContextIdle waited=624 from=MainWindow.BuildStrip
+2026-12-31T17:37:24.3859274+00:00 stall priority=ApplicationIdle waited=337 from=MainWindow.MoveNext
+2026-12-31T17:37:24.4913516+00:00 startup phase=jumplist-done ms=1227
+2026-12-31T17:37:24.4915103+00:00 startup phase=first-idle ms=1227
+2026-12-31T17:37:24.5023825+00:00 ui-load uia-calls=133 uia-ms=3 ui-ms=534 gen2=0
+2026-12-31T17:37:24.8422986+00:00 focus terminal caller=FocusTerminalByItself active=False card=False front=1 own=1
+2026-12-31T17:37:24.8492535+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:37:25.3012335+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:37:25.5003391+00:00 ui-load uia-calls=9954 uia-ms=136 ui-ms=372 gen2=1
+2026-12-31T17:37:25.5090501+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:25.8971596+00:00 stall priority=Input waited=401 from=App.Main
+2026-12-31T17:37:25.8978428+00:00 stall priority=Input waited=399 from=App.Main
+2026-12-31T17:37:25.8983277+00:00 stall priority=Input waited=398 from=App.Main
+2026-12-31T17:37:25.8986324+00:00 stall priority=Input waited=399 from=App.Main
+2026-12-31T17:37:25.8994649+00:00 stall priority=Inactive waited=397 from=App.Main
+2026-12-31T17:37:25.9047857+00:00 stall priority=Inactive waited=397 from=Overlay.Close
+2026-12-31T17:37:25.9242435+00:00 stall priority=Background waited=426 from=App.Main
+2026-12-31T17:37:25.9248835+00:00 stall priority=Background waited=317 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9250514+00:00 stall priority=Background waited=317 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9252575+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9254320+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9255281+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9257959+00:00 stall priority=Background waited=317 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9259915+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9260988+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9262180+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9263257+00:00 stall priority=Background waited=315 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9264275+00:00 stall priority=Background waited=313 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9268180+00:00 stall priority=Background waited=313 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9270794+00:00 stall priority=Background waited=313 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9272407+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9275240+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9278645+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9280587+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9282608+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9284037+00:00 stall priority=Background waited=311 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9287740+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9290861+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9293104+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9295766+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9297434+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9299092+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9302773+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9306316+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9307754+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9310509+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9320329+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9331067+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9332746+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9340436+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9344970+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9360339+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9361361+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9362768+00:00 stall priority=Background waited=309 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9364428+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9365805+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9366643+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9368612+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9370105+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9371523+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9373465+00:00 stall priority=Background waited=305 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9374810+00:00 stall priority=Background waited=305 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9375700+00:00 stall priority=Background waited=305 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9377733+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9380558+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9382401+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9386579+00:00 stall priority=Background waited=307 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9389082+00:00 stall priority=Background waited=305 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9559730+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9565574+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9567985+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9570044+00:00 stall priority=Background waited=321 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9576406+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9583584+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9585829+00:00 stall priority=Background waited=321 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9591397+00:00 stall priority=Background waited=321 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9601948+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9619209+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9623484+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9624995+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9627091+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9628852+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9630445+00:00 stall priority=Background waited=323 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9641654+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9643397+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9649895+00:00 stall priority=Background waited=324 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9656078+00:00 stall priority=Background waited=325 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9676085+00:00 stall priority=Background waited=327 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9685721+00:00 stall priority=Background waited=327 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9693093+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9697262+00:00 stall priority=Background waited=329 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9699973+00:00 stall priority=Background waited=327 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9711565+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9713202+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9715068+00:00 stall priority=Background waited=329 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9721890+00:00 stall priority=Background waited=329 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9727341+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9729441+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9731803+00:00 stall priority=Background waited=328 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9752518+00:00 stall priority=Background waited=330 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9777261+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9781431+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9783648+00:00 stall priority=Background waited=331 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9787471+00:00 stall priority=Background waited=331 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9800109+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9806877+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9814625+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9817508+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9823280+00:00 stall priority=Background waited=333 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9828105+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9834310+00:00 stall priority=Background waited=335 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9844440+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9846719+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9850156+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9851930+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9855642+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9859291+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9863215+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9866538+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9869685+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9875270+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9878919+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9886125+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9887568+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9889683+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9893012+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9896866+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9900441+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9903446+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9906084+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9909804+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9914648+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9923453+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9926234+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9929918+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9933282+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9935968+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9941705+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9946602+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9949314+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9956439+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9962386+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9966510+00:00 stall priority=Background waited=332 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9970154+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9975249+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9984796+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9986851+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9990140+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:25.9997052+00:00 stall priority=Background waited=334 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0085597+00:00 stall priority=Background waited=344 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0088161+00:00 stall priority=Background waited=344 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0089943+00:00 stall priority=Background waited=342 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0091690+00:00 stall priority=Background waited=342 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0093680+00:00 stall priority=Background waited=342 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0095432+00:00 stall priority=Background waited=342 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0097173+00:00 stall priority=Background waited=342 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0098806+00:00 stall priority=Background waited=341 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0100117+00:00 stall priority=Background waited=341 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0105236+00:00 stall priority=Background waited=343 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0123912+00:00 stall priority=Background waited=343 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0126633+00:00 stall priority=Background waited=345 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0141932+00:00 stall priority=Background waited=343 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0147030+00:00 stall priority=Background waited=345 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0159203+00:00 stall priority=Background waited=345 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0164405+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0171651+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0184526+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0195112+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0200377+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0204650+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0208221+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0224730+00:00 stall priority=Background waited=351 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0245063+00:00 stall priority=Background waited=353 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0265096+00:00 stall priority=Background waited=353 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0285251+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:37:26.0291976+00:00 stall priority=Background waited=337 from=ModalDialog.ShowOver
+2026-12-31T17:37:26.0318907+00:00 stall priority=Background waited=334 from=ModalDialog.ShowOver
+2026-12-31T17:37:26.0322970+00:00 stall priority=Background waited=312 from=ModalDialog.ShowOver
+2026-12-31T17:37:26.0543566+00:00 stall priority=ContextIdle waited=558 from=App.Main
+2026-12-31T17:37:26.0551657+00:00 stall priority=ContextIdle waited=536 from=SettingsPage.InitializeComponent
+2026-12-31T17:37:26.0556227+00:00 stall priority=ContextIdle waited=526 from=SettingsPage.InitializeComponent
+2026-12-31T17:37:26.5076130+00:00 ui-load uia-calls=11421 uia-ms=126 ui-ms=562 gen2=1
+2026-12-31T17:37:27.5068571+00:00 ui-load uia-calls=19692 uia-ms=214 ui-ms=234 gen2=2
+2026-12-31T17:37:28.0663586+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:28.0793202+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:28.4602478+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:37:28.5041560+00:00 ui-load uia-calls=16845 uia-ms=203 ui-ms=270 gen2=2
+2026-12-31T17:37:28.6004009+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:29.5043207+00:00 ui-load uia-calls=16448 uia-ms=202 ui-ms=347 gen2=2
+2026-12-31T17:37:30.5043848+00:00 ui-load uia-calls=17645 uia-ms=208 ui-ms=249 gen2=2
+2026-12-31T17:37:31.4999394+00:00 ui-load uia-calls=15358 uia-ms=218 ui-ms=250 gen2=2
+2026-12-31T17:37:31.5854713+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:37:31.6062260+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1

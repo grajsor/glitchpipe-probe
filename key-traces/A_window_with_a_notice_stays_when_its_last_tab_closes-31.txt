@@ -1,0 +1,56 @@
+2026-12-31T17:38:30.4507956+00:00 startup phase=on-startup ms=185
+2026-12-31T17:38:30.5329331+00:00 startup phase=before-window ms=267
+2026-12-31T17:38:30.6860519+00:00 startup phase=xaml-done ms=420
+2026-12-31T17:38:30.7385961+00:00 startup phase=window-built ms=472
+2026-12-31T17:38:30.7501355+00:00 startup phase=show-called ms=484
+2026-12-31T17:38:30.8637669+00:00 startup phase=loaded ms=598
+2026-12-31T17:38:30.9153270+00:00 startup phase=show-returned ms=649
+2026-12-31T17:38:30.9363640+00:00 stall priority=Input waited=304 from=MainWindow.InitializeComponent
+2026-12-31T17:38:30.9403635+00:00 startup phase=window-shown ms=674
+2026-12-31T17:38:31.0123222+00:00 focus queue focus=0x28004E input=0x0 active=0x28004E foreground=0x28004E popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:31.0213781+00:00 focus question-open setfocus=ok focus=0x2B00A4 input=0x20002 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:31.0240288+00:00 startup phase=crash-notice-done ms=758
+2026-12-31T17:38:31.0244209+00:00 startup phase=questions-waited ms=758
+2026-12-31T17:38:31.0417988+00:00 focus question-callback waited=20 focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:31.0433022+00:00 stall priority=ContextIdle waited=455 from=MainWindow.InitializeComponent
+2026-12-31T17:38:31.0439892+00:00 stall priority=ContextIdle waited=446 from=MainWindow.InitializeComponent
+2026-12-31T17:38:31.0452219+00:00 stall priority=ContextIdle waited=248 from=MainWindow.BuildStrip
+2026-12-31T17:38:31.0458430+00:00 focus question-idle focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:31.1028547+00:00 startup phase=jumplist-done ms=837
+2026-12-31T17:38:31.1029668+00:00 startup phase=first-idle ms=837
+2026-12-31T17:38:31.2320190+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x28004E time=581218
+2026-12-31T17:38:31.5452718+00:00 ui-load uia-calls=1938 uia-ms=31 ui-ms=395 gen2=0
+2026-12-31T17:38:31.6016510+00:00 startup phase=first-terminal ms=1335
+2026-12-31T17:38:31.6239846+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:38:31.6428825+00:00 stall priority=Input waited=222 from=App.Main
+2026-12-31T17:38:31.6431611+00:00 stall priority=Input waited=220 from=App.Main
+2026-12-31T17:38:31.6432550+00:00 stall priority=Input waited=220 from=App.Main
+2026-12-31T17:38:31.6433374+00:00 stall priority=Input waited=220 from=App.Main
+2026-12-31T17:38:31.6434157+00:00 stall priority=Inactive waited=218 from=App.Main
+2026-12-31T17:38:31.6472813+00:00 stall priority=Inactive waited=214 from=Overlay.Close
+2026-12-31T17:38:31.6545600+00:00 stall priority=Background waited=232 from=App.Main
+2026-12-31T17:38:31.6563084+00:00 stall priority=ContextIdle waited=235 from=App.Main
+2026-12-31T17:38:31.6571378+00:00 stall priority=ContextIdle waited=227 from=App.Main
+2026-12-31T17:38:31.6573570+00:00 stall priority=ContextIdle waited=203 from=SessionView.InitializeComponent
+key=0x11 hwnd=0x28004E time=582031
+2026-12-31T17:38:32.1810157+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x28004E
+key=0x10 hwnd=0x28004E time=582031
+2026-12-31T17:38:32.1817643+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x28004E
+key=0x4E hwnd=0x28004E time=582031
+2026-12-31T17:38:32.1820765+00:00 filter keydown key=0x4E decision=other-window scrolled=0->0 hwnd=0x28004E
+2026-12-31T17:38:32.2363928+00:00 filter keyup key=0x4E decision=other-window scrolled=0->0 hwnd=0x28004E
+2026-12-31T17:38:32.2375857+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x28004E
+2026-12-31T17:38:32.2382047+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x28004E
+chord-marker 36
+2026-12-31T17:38:32.2477980+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:38:32.3473817+00:00 focus queue focus=0x28004E input=0x0 active=0x28004E foreground=0x28004E popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.3580787+00:00 focus question-open setfocus=ok focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.3602333+00:00 focus question-callback waited=2 focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.3652664+00:00 focus question-idle focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.4409484+00:00 focus queue focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.4467429+00:00 focus question-open setfocus=ok focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.4818030+00:00 focus question-callback waited=36 focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.4828566+00:00 focus question-idle focus=0x2B00A4 input=0x0 active=0x2B00A4 foreground=0x2B00A4 popup=0x2B00A4 main=0x28004E cancel=False
+2026-12-31T17:38:32.5369690+00:00 ui-load uia-calls=5148 uia-ms=83 ui-ms=364 gen2=0
+2026-12-31T17:38:33.5335431+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=0
