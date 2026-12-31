@@ -1,0 +1,30 @@
+2026-12-31T17:11:10.6806765+00:00 startup phase=on-startup ms=140
+2026-12-31T17:11:10.7252460+00:00 startup phase=before-window ms=184
+2026-12-31T17:11:10.8291871+00:00 startup phase=xaml-done ms=288
+2026-12-31T17:11:10.8618151+00:00 startup phase=window-built ms=321
+2026-12-31T17:11:10.8705019+00:00 startup phase=show-called ms=330
+2026-12-31T17:11:10.9458138+00:00 startup phase=loaded ms=405
+2026-12-31T17:11:10.9866232+00:00 startup phase=show-returned ms=446
+2026-12-31T17:11:11.0046032+00:00 stall priority=Input waited=206 from=MainWindow.InitializeComponent
+2026-12-31T17:11:11.0095174+00:00 startup phase=window-shown ms=469
+2026-12-31T17:11:11.0426985+00:00 startup phase=crash-notice-done ms=502
+2026-12-31T17:11:11.0429434+00:00 startup phase=questions-waited ms=502
+2026-12-31T17:11:11.0563092+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:11:11.0906266+00:00 startup phase=startup-tabs-done ms=550
+2026-12-31T17:11:11.1156414+00:00 stall priority=ContextIdle waited=347 from=MainWindow.InitializeComponent
+2026-12-31T17:11:11.1160909+00:00 stall priority=ContextIdle waited=340 from=MainWindow.InitializeComponent
+2026-12-31T17:11:11.1166233+00:00 stall priority=ContextIdle waited=213 from=MainWindow.BuildStrip
+2026-12-31T17:11:11.1609433+00:00 startup phase=jumplist-done ms=620
+2026-12-31T17:11:11.1610137+00:00 startup phase=first-idle ms=620
+key=0x5D hwnd=0x150172 time=469546
+2026-12-31T17:11:11.4879337+00:00 startup phase=first-terminal ms=947
+2026-12-31T17:11:11.4926333+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:11:11.7254155+00:00 ui-load uia-calls=3724 uia-ms=31 ui-ms=336 gen2=0
+2026-12-31T17:11:12.7244703+00:00 ui-load uia-calls=43 uia-ms=0 ui-ms=1 gen2=0
+2026-12-31T17:11:13.7257537+00:00 ui-load uia-calls=424 uia-ms=5 ui-ms=14 gen2=0
+key=0x1B hwnd=0x60238 time=472093
+2026-12-31T17:11:13.8733505+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x60238
+2026-12-31T17:11:13.8749315+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x60238
+2026-12-31T17:11:13.8805290+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:11:14.0316767+00:00 ssh-connect sshtest@127.0.0.1:59442
+2026-12-31T17:11:14.3161208+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
