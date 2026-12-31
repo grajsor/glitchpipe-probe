@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="489a884e-5888-4502-9160-f0c149c7937d" name="runneradmin@runnervm8z2it 2026-12-31 14:10:07" runUser="runnervm8z2it\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-31T14:10:07.8681233+00:00" queuing="2026-12-31T14:10:07.8681235+00:00" start="2026-12-31T14:09:47.4853203+00:00" finish="2026-12-31T14:16:36.1766278+00:00" />
+  <TestSettings name="default" id="7aebbd94-0546-486b-9372-039803eed865">
+    <Deployment runDeploymentRoot="runneradmin_runnervm8z2it_2026-12-31_14_10_07" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e24efb99-1d19-4978-b571-8b73ec91a2e8" testId="1479377d-e9da-8a8f-879d-aeb13153cf5d" testName="Connected_tab_programs_paste_and_close" computerName="runnervm8z2it" duration="00:00:29.7310146" startTime="2026-12-31T14:13:32.5739539+00:00" endTime="2026-12-31T14:14:02.3048832+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e24efb99-1d19-4978-b571-8b73ec91a2e8">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+tmux gone after 102 ms&#xD;
+Ctrl+C on sleep → prompt: 94 ms&#xD;
+terminal starts 49 DIP below the window top (header 48)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="80ecc1c6-275c-4c2c-a215-6ea9da18e491" testId="16161534-ea8a-8c00-a48e-bb10a095c3b3" testName="A_failed_startup_tab_opens_no_dialog" computerName="runnervm8z2it" duration="00:00:05.0529283" startTime="2026-12-31T14:11:12.7640092+00:00" endTime="2026-12-31T14:11:17.8170323+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80ecc1c6-275c-4c2c-a215-6ea9da18e491" />
+    <UnitTestResult executionId="ca91bbb4-24e9-4f29-804f-f80e4fa9a3e1" testId="145a4e49-7ac4-8531-bb5c-f7849820544b" testName="An_osc8_link_says_where_it_goes" computerName="runnervm8z2it" duration="00:00:10.0422025" startTime="2026-12-31T14:14:50.7881183+00:00" endTime="2026-12-31T14:15:00.8306732+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca91bbb4-24e9-4f29-804f-f80e4fa9a3e1">
+      <Output>
+        <StdOut>real pointer (960, 540), window (320, 96, 1600, 936)&#xD;
+real pointer (960, 540), window (976, 96, 2256, 936)</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="46f8175a-9e81-4ca7-8a60-f0b4f44833fa" testId="17da4629-f27f-8d78-a089-18ac864010b1" testName="The_last_tabs_reopen_when_asked" computerName="runnervm8z2it" duration="00:00:27.1233999" startTime="2026-12-31T14:15:49.9688908+00:00" endTime="2026-12-31T14:16:17.0922542+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46f8175a-9e81-4ca7-8a60-f0b4f44833fa" />
+    <UnitTestResult executionId="516c4fbc-29f4-4e23-b1d5-6084446b7dc5" testId="180341fd-cdbc-8bda-9bb2-d95944699e3d" testName="The_form_advanced_proxy_and_cancel" computerName="runnervm8z2it" duration="00:00:25.7984950" startTime="2026-12-31T14:11:17.8208014+00:00" endTime="2026-12-31T14:11:43.6192765+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="516c4fbc-29f4-4e23-b1d5-6084446b7dc5" />
+    <UnitTestResult executionId="0a975f1c-7759-427f-bf0b-a4ad243970fb" testId="14673837-cb3f-80d2-a5ff-58418ca46632" testName="A_jump_chain_is_made_of_saved_sessions" computerName="runnervm8z2it" duration="00:00:08.4836034" startTime="2026-12-31T14:11:51.3979587+00:00" endTime="2026-12-31T14:11:59.8816280+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a975f1c-7759-427f-bf0b-a4ad243970fb" />
+    <UnitTestResult executionId="c1c1d933-5796-4fe5-88e0-16ebdf8bf345" testId="1b7eb6eb-f278-893f-9fde-e7ee2779a0ed" testName="F3_views_a_file_in_the_file_tab" computerName="runnervm8z2it" duration="00:00:22.4952895" startTime="2026-12-31T14:15:15.4464822+00:00" endTime="2026-12-31T14:15:37.9416789+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1c1d933-5796-4fe5-88e0-16ebdf8bf345" />
+    <UnitTestResult executionId="530ecba6-8c1b-44e3-97a8-c1c8c0d634c7" testId="1d952514-618e-85d2-bb3c-ffa50220475c" testName="Startup_sessions_connect_in_their_own_tabs" computerName="runnervm8z2it" duration="00:00:03.8074454" startTime="2026-12-31T14:13:07.6342344+00:00" endTime="2026-12-31T14:13:11.4418665+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="530ecba6-8c1b-44e3-97a8-c1c8c0d634c7">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+focused before the terminal check: 'Text Area'</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a66c2d84-693e-407f-9152-31fbda8583ee" testId="187ee82c-60b4-8dbb-83bd-255db80d03d7" testName="Closing_during_a_copy_asks" computerName="runnervm8z2it" duration="00:00:09.9987503" startTime="2026-12-31T14:11:02.7627282+00:00" endTime="2026-12-31T14:11:12.7615691+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a66c2d84-693e-407f-9152-31fbda8583ee" />
+    <UnitTestResult executionId="8f0d2b76-e25c-442d-87a2-0a3fb0902242" testId="1ab6f1f8-a74c-8971-be8a-1d16af8b23d1" testName="Command_line_errors_end_their_tabs_without_dialogs" computerName="runnervm8z2it" duration="00:00:01.9536760" startTime="2026-12-31T14:15:48.0116442+00:00" endTime="2026-12-31T14:15:49.9656457+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f0d2b76-e25c-442d-87a2-0a3fb0902242" />
+    <UnitTestResult executionId="06f9bbbc-a693-40c5-a4a4-e5b85e528590" testId="1d90e83c-905b-8e67-9d29-da6cac6dfc9d" testName="The_click_drift_setting_decides_when_a_move_is_a_drag" computerName="runnervm8z2it" duration="00:00:10.7871380" startTime="2026-12-31T14:14:02.3062886+00:00" endTime="2026-12-31T14:14:13.0935141+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06f9bbbc-a693-40c5-a4a4-e5b85e528590" />
+    <UnitTestResult executionId="0ba46790-68e4-4660-ab88-354f803b85c7" testId="10afda79-d007-8065-bf66-a89cb3da91df" testName="Two_thousand_saved_sessions_open_and_filter" computerName="runnervm8z2it" duration="00:00:19.3375107" startTime="2026-12-31T14:09:48.3864918+00:00" endTime="2026-12-31T14:10:07.7624750+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ba46790-68e4-4660-ab88-354f803b85c7" />
+    <UnitTestResult executionId="dd9df043-0fff-440c-8c35-b1129f6ad9ad" testId="14c91c9e-6a0a-8c80-9721-1d7542ec18b7" testName="Agent_forwarding_needs_the_global_switch" computerName="runnervm8z2it" duration="00:00:08.2658259" startTime="2026-12-31T14:11:59.8843291+00:00" endTime="2026-12-31T14:12:08.1503688+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd9df043-0fff-440c-8c35-b1129f6ad9ad" />
+    <UnitTestResult executionId="a51b1be5-e086-419c-a8e7-d4a29284fd63" testId="1e567020-3e3e-87b1-adc5-92100c661183" testName="A_chord_reaches_the_app_without_os_input" computerName="runnervm8z2it" duration="00:00:37.6844288" startTime="2026-12-31T14:14:13.0947321+00:00" endTime="2026-12-31T14:14:50.7789244+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a51b1be5-e086-419c-a8e7-d4a29284fd63" />
+    <UnitTestResult executionId="793f5dd5-11c1-48b9-ac9a-5c7974020dd5" testId="1ff401de-8893-8b60-925b-fb2fce7e62c3" testName="Rdp_settings_and_credentials_follow_the_form" computerName="runnervm8z2it" duration="00:00:16.9953719" startTime="2026-12-31T14:12:27.7846192+00:00" endTime="2026-12-31T14:12:44.7799874+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="793f5dd5-11c1-48b9-ac9a-5c7974020dd5" />
+    <UnitTestResult executionId="611c927a-fb27-43ec-9dce-f27e2dbe1ddc" testId="1cbaa130-72e2-87ac-8e0a-0f29f4ad6fd1" testName="Saved_sessions_round_trip_edit_and_delete" computerName="runnervm8z2it" duration="00:00:07.7732168" startTime="2026-12-31T14:11:43.6216043+00:00" endTime="2026-12-31T14:11:51.3948945+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="611c927a-fb27-43ec-9dce-f27e2dbe1ddc" />
+    <UnitTestResult executionId="62f98bb6-01a9-473c-851c-0afaaa634874" testId="1671ef03-ddd8-8d49-98e9-f6bf1f7cbb57" testName="Keywords_are_coloured_in_the_output" computerName="runnervm8z2it" duration="00:00:06.6572592" startTime="2026-12-31T14:13:25.9152817+00:00" endTime="2026-12-31T14:13:32.5725804+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62f98bb6-01a9-473c-851c-0afaaa634874" />
+    <UnitTestResult executionId="dc431954-aa3c-4c0a-9a37-6ebc1198694d" testId="150ad7a3-a115-8ce6-b415-e6193ce4a439" testName="Rdp_a_resize_while_connecting_is_fitted_once_connected" computerName="runnervm8z2it" duration="00:00:07.1274000" startTime="2026-12-31T14:12:20.6522783+00:00" endTime="2026-12-31T14:12:27.7803542+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc431954-aa3c-4c0a-9a37-6ebc1198694d">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+connect (1268, 764), fitted 988x624, trace:
+14:12:22.938 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+14:12:23.023 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+14:12:23.025 connect 1268x764 clipboard=on
+14:12:23.081 authentication level 2
+14:12:23.718 size-changed 988x625 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+14:12:23.972 warning-displayed
+14:12:24.157 warning-dismissed
+14:12:24.372 connected
+14:12:24.705 fit 988x624 dip=988x625 control=1268x764 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+14:12:24.712 resize in-place 988x624
+14:12:27.403 logon assumed
+14:12:27.712 fit 988x624 dip=988x625 control=1268x764 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+14:12:27.713 resize control-stale 988x624
+14:12:27.714 resize in-place 988x624</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e68d9a38-c48f-44f7-a8c1-b8f36ca3c010" testId="181c0a91-1079-818a-bc18-c6e03c7cc03c" testName="A_background_rdp_tab_waits_until_shown" computerName="runnervm8z2it" duration="00:00:12.4964527" startTime="2026-12-31T14:12:08.1530084+00:00" endTime="2026-12-31T14:12:20.6495376+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e68d9a38-c48f-44f7-a8c1-b8f36ca3c010" />
+    <UnitTestResult executionId="849afde8-1382-4135-ae39-56f0dd38a060" testId="1f77a28e-2f91-84e6-aa52-3696d61e3578" testName="The_tab_menu_acts_on_the_active_tab" computerName="runnervm8z2it" duration="00:00:06.8921989" startTime="2026-12-31T14:12:56.9574458+00:00" endTime="2026-12-31T14:13:03.8498999+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="849afde8-1382-4135-ae39-56f0dd38a060" />
+    <UnitTestResult executionId="5365950f-7a21-493b-b6c5-01f0bdefd569" testId="1fbb0617-59f9-86f3-b888-d2509926c456" testName="A_new_tab_opens_the_drawer_as_a_launcher" computerName="runnervm8z2it" duration="00:00:10.3727719" startTime="2026-12-31T14:10:25.7811636+00:00" endTime="2026-12-31T14:10:36.1539873+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5365950f-7a21-493b-b6c5-01f0bdefd569" />
+    <UnitTestResult executionId="e4c09aef-cec1-474b-849f-b465c1ff39fa" testId="1b3361d1-491e-82ad-b4bd-128f7eed76e3" testName="Duplicate_opens_a_second_shell_on_the_same_connection" computerName="runnervm8z2it" duration="00:00:03.7772370" startTime="2026-12-31T14:13:03.8519594+00:00" endTime="2026-12-31T14:13:07.6293811+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4c09aef-cec1-474b-849f-b465c1ff39fa" />
+    <UnitTestResult executionId="c42ecfbe-742b-4e71-bd90-8aa899cc92b7" testId="158ae15f-b821-849a-a41e-7db44d90ece9" testName="A_session_logs_its_output_to_a_file" computerName="runnervm8z2it" duration="00:00:12.9769644" startTime="2026-12-31T14:15:02.4684076+00:00" endTime="2026-12-31T14:15:15.4454325+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c42ecfbe-742b-4e71-bd90-8aa899cc92b7" />
+    <UnitTestResult executionId="e22079c3-f133-4334-8216-3d226caf67e2" testId="131958e6-cacc-8f83-930d-1c73708bb4f8" testName="Old_logs_are_removed_at_start" computerName="runnervm8z2it" duration="00:00:01.6338510" startTime="2026-12-31T14:15:00.8324085+00:00" endTime="2026-12-31T14:15:02.4664575+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e22079c3-f133-4334-8216-3d226caf67e2" />
+    <UnitTestResult executionId="ce18714a-8208-4241-84a7-2a036a9c773b" testId="1b12e4f3-80e2-8b02-951b-df6b34d7bd3a" testName="Drawer_folders_create_move_rename_and_ungroup" computerName="runnervm8z2it" duration="00:00:17.9391068" startTime="2026-12-31T14:10:07.8365984+00:00" endTime="2026-12-31T14:10:25.7762922+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce18714a-8208-4241-84a7-2a036a9c773b" />
+    <UnitTestResult executionId="12b02d5e-824d-4da4-9780-59b04fd4604c" testId="1001e994-8947-8f0d-9c14-c56b6af4344e" testName="A_live_terminal_tab_moves_to_a_second_window" computerName="runnervm8z2it" duration="00:00:10.0621074" startTime="2026-12-31T14:15:37.9466189+00:00" endTime="2026-12-31T14:15:48.0093923+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12b02d5e-824d-4da4-9780-59b04fd4604c">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+app pid 5380</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f6112965-bc49-4ddb-9afb-b056abc995f6" testId="1364bbe9-b518-87e5-bc84-90f94d62c78d" testName="A_saved_layout_opens_its_sessions_in_their_places" computerName="runnervm8z2it" duration="00:00:17.1611501" startTime="2026-12-31T14:16:17.0982273+00:00" endTime="2026-12-31T14:16:34.2594497+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6112965-bc49-4ddb-9afb-b056abc995f6" />
+    <UnitTestResult executionId="ee134fd8-264e-4613-808e-402c428451c0" testId="1fe5212f-fc76-8749-b047-d53c8d5e70f9" testName="An_rdp_tab_asks_its_jump_hosts_first" computerName="runnervm8z2it" duration="00:00:12.1684668" startTime="2026-12-31T14:12:44.7866872+00:00" endTime="2026-12-31T14:12:56.9552354+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee134fd8-264e-4613-808e-402c428451c0" />
+    <UnitTestResult executionId="f32e7d52-4bdf-43ff-bec5-061408e393b5" testId="195623b5-4180-8584-afd5-2b1560885830" testName="Import_a_whole_profile" computerName="runnervm8z2it" duration="00:00:26.5846327" startTime="2026-12-31T14:10:36.1739380+00:00" endTime="2026-12-31T14:11:02.7586063+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f32e7d52-4bdf-43ff-bec5-061408e393b5" />
+    <UnitTestResult executionId="a7082595-5a0d-432e-b38a-b713e8277dde" testId="192eea15-e983-8504-80ce-78d6656f73ea" testName="A_tab_question_hangs_under_its_pill_and_names_it" computerName="runnervm8z2it" duration="00:00:14.4699140" startTime="2026-12-31T14:13:11.4433659+00:00" endTime="2026-12-31T14:13:25.9133454+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7082595-5a0d-432e-b38a-b713e8277dde" />
+    <UnitTestResult executionId="9dcc91cb-f604-42c4-81a7-295e095ab7b2" testId="1635cb76-7c2d-8128-80d3-9e210a699d78" testName="A_real_double_click_on_the_caption_maximizes_and_restores" computerName="runnervm8z2it" duration="00:00:01.7756496" startTime="2026-12-31T14:16:34.2620578+00:00" endTime="2026-12-31T14:16:36.0658645+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9dcc91cb-f604-42c4-81a7-295e095ab7b2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="The_last_tabs_reopen_when_asked" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="17da4629-f27f-8d78-a089-18ac864010b1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="46f8175a-9e81-4ca7-8a60-f0b4f44833fa" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="The_last_tabs_reopen_when_asked" />
+    </UnitTest>
+    <UnitTest name="Rdp_settings_and_credentials_follow_the_form" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1ff401de-8893-8b60-925b-fb2fce7e62c3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="793f5dd5-11c1-48b9-ac9a-5c7974020dd5" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Rdp_settings_and_credentials_follow_the_form" />
+    </UnitTest>
+    <UnitTest name="The_tab_menu_acts_on_the_active_tab" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1f77a28e-2f91-84e6-aa52-3696d61e3578">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="849afde8-1382-4135-ae39-56f0dd38a060" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="The_tab_menu_acts_on_the_active_tab" />
+    </UnitTest>
+    <UnitTest name="A_failed_startup_tab_opens_no_dialog" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="16161534-ea8a-8c00-a48e-bb10a095c3b3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="80ecc1c6-275c-4c2c-a215-6ea9da18e491" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_failed_startup_tab_opens_no_dialog" />
+    </UnitTest>
+    <UnitTest name="F3_views_a_file_in_the_file_tab" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1b7eb6eb-f278-893f-9fde-e7ee2779a0ed">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="c1c1d933-5796-4fe5-88e0-16ebdf8bf345" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="F3_views_a_file_in_the_file_tab" />
+    </UnitTest>
+    <UnitTest name="The_click_drift_setting_decides_when_a_move_is_a_drag" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1d90e83c-905b-8e67-9d29-da6cac6dfc9d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="06f9bbbc-a693-40c5-a4a4-e5b85e528590" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="The_click_drift_setting_decides_when_a_move_is_a_drag" />
+    </UnitTest>
+    <UnitTest name="Duplicate_opens_a_second_shell_on_the_same_connection" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1b3361d1-491e-82ad-b4bd-128f7eed76e3">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="e4c09aef-cec1-474b-849f-b465c1ff39fa" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Duplicate_opens_a_second_shell_on_the_same_connection" />
+    </UnitTest>
+    <UnitTest name="An_osc8_link_says_where_it_goes" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="145a4e49-7ac4-8531-bb5c-f7849820544b">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="ca91bbb4-24e9-4f29-804f-f80e4fa9a3e1" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="An_osc8_link_says_where_it_goes" />
+    </UnitTest>
+    <UnitTest name="Import_a_whole_profile" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="195623b5-4180-8584-afd5-2b1560885830">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="f32e7d52-4bdf-43ff-bec5-061408e393b5" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Import_a_whole_profile" />
+    </UnitTest>
+    <UnitTest name="A_chord_reaches_the_app_without_os_input" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1e567020-3e3e-87b1-adc5-92100c661183">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="a51b1be5-e086-419c-a8e7-d4a29284fd63" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_chord_reaches_the_app_without_os_input" />
+    </UnitTest>
+    <UnitTest name="An_rdp_tab_asks_its_jump_hosts_first" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1fe5212f-fc76-8749-b047-d53c8d5e70f9">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="ee134fd8-264e-4613-808e-402c428451c0" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="An_rdp_tab_asks_its_jump_hosts_first" />
+    </UnitTest>
+    <UnitTest name="A_tab_question_hangs_under_its_pill_and_names_it" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="192eea15-e983-8504-80ce-78d6656f73ea">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="a7082595-5a0d-432e-b38a-b713e8277dde" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_tab_question_hangs_under_its_pill_and_names_it" />
+    </UnitTest>
+    <UnitTest name="A_saved_layout_opens_its_sessions_in_their_places" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1364bbe9-b518-87e5-bc84-90f94d62c78d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="f6112965-bc49-4ddb-9afb-b056abc995f6" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_saved_layout_opens_its_sessions_in_their_places" />
+    </UnitTest>
+    <UnitTest name="Command_line_errors_end_their_tabs_without_dialogs" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1ab6f1f8-a74c-8971-be8a-1d16af8b23d1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="8f0d2b76-e25c-442d-87a2-0a3fb0902242" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Command_line_errors_end_their_tabs_without_dialogs" />
+    </UnitTest>
+    <UnitTest name="Saved_sessions_round_trip_edit_and_delete" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1cbaa130-72e2-87ac-8e0a-0f29f4ad6fd1">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="611c927a-fb27-43ec-9dce-f27e2dbe1ddc" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Saved_sessions_round_trip_edit_and_delete" />
+    </UnitTest>
+    <UnitTest name="A_background_rdp_tab_waits_until_shown" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="181c0a91-1079-818a-bc18-c6e03c7cc03c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="e68d9a38-c48f-44f7-a8c1-b8f36ca3c010" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_background_rdp_tab_waits_until_shown" />
+    </UnitTest>
+    <UnitTest name="A_new_tab_opens_the_drawer_as_a_launcher" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1fbb0617-59f9-86f3-b888-d2509926c456">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="5365950f-7a21-493b-b6c5-01f0bdefd569" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_new_tab_opens_the_drawer_as_a_launcher" />
+    </UnitTest>
+    <UnitTest name="Startup_sessions_connect_in_their_own_tabs" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1d952514-618e-85d2-bb3c-ffa50220475c">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="530ecba6-8c1b-44e3-97a8-c1c8c0d634c7" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Startup_sessions_connect_in_their_own_tabs" />
+    </UnitTest>
+    <UnitTest name="Connected_tab_programs_paste_and_close" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1479377d-e9da-8a8f-879d-aeb13153cf5d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="e24efb99-1d19-4978-b571-8b73ec91a2e8" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Connected_tab_programs_paste_and_close" />
+    </UnitTest>
+    <UnitTest name="Keywords_are_coloured_in_the_output" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1671ef03-ddd8-8d49-98e9-f6bf1f7cbb57">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="62f98bb6-01a9-473c-851c-0afaaa634874" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Keywords_are_coloured_in_the_output" />
+    </UnitTest>
+    <UnitTest name="Two_thousand_saved_sessions_open_and_filter" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="10afda79-d007-8065-bf66-a89cb3da91df">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="0ba46790-68e4-4660-ab88-354f803b85c7" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Two_thousand_saved_sessions_open_and_filter" />
+    </UnitTest>
+    <UnitTest name="A_session_logs_its_output_to_a_file" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="158ae15f-b821-849a-a41e-7db44d90ece9">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="c42ecfbe-742b-4e71-bd90-8aa899cc92b7" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_session_logs_its_output_to_a_file" />
+    </UnitTest>
+    <UnitTest name="A_real_double_click_on_the_caption_maximizes_and_restores" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1635cb76-7c2d-8128-80d3-9e210a699d78">
+      <TestCategory>
+        <TestCategoryItem TestCategory="RealInput" />
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="9dcc91cb-f604-42c4-81a7-295e095ab7b2" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_real_double_click_on_the_caption_maximizes_and_restores" />
+    </UnitTest>
+    <UnitTest name="Old_logs_are_removed_at_start" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="131958e6-cacc-8f83-930d-1c73708bb4f8">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="e22079c3-f133-4334-8216-3d226caf67e2" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Old_logs_are_removed_at_start" />
+    </UnitTest>
+    <UnitTest name="Drawer_folders_create_move_rename_and_ungroup" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1b12e4f3-80e2-8b02-951b-df6b34d7bd3a">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="ce18714a-8208-4241-84a7-2a036a9c773b" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Drawer_folders_create_move_rename_and_ungroup" />
+    </UnitTest>
+    <UnitTest name="Rdp_a_resize_while_connecting_is_fitted_once_connected" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="150ad7a3-a115-8ce6-b415-e6193ce4a439">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="dc431954-aa3c-4c0a-9a37-6ebc1198694d" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Rdp_a_resize_while_connecting_is_fitted_once_connected" />
+    </UnitTest>
+    <UnitTest name="A_live_terminal_tab_moves_to_a_second_window" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1001e994-8947-8f0d-9c14-c56b6af4344e">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="12b02d5e-824d-4da4-9780-59b04fd4604c" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_live_terminal_tab_moves_to_a_second_window" />
+    </UnitTest>
+    <UnitTest name="Closing_during_a_copy_asks" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="187ee82c-60b4-8dbb-83bd-255db80d03d7">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+        <TestCategoryItem TestCategory="Release" />
+      </TestCategory>
+      <Execution id="a66c2d84-693e-407f-9152-31fbda8583ee" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Closing_during_a_copy_asks" />
+    </UnitTest>
+    <UnitTest name="The_form_advanced_proxy_and_cancel" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="180341fd-cdbc-8bda-9bb2-d95944699e3d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="516c4fbc-29f4-4e23-b1d5-6084446b7dc5" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="The_form_advanced_proxy_and_cancel" />
+    </UnitTest>
+    <UnitTest name="A_jump_chain_is_made_of_saved_sessions" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="14673837-cb3f-80d2-a5ff-58418ca46632">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="0a975f1c-7759-427f-bf0b-a4ad243970fb" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_jump_chain_is_made_of_saved_sessions" />
+    </UnitTest>
+    <UnitTest name="Agent_forwarding_needs_the_global_switch" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="14c91c9e-6a0a-8c80-9721-1d7542ec18b7">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="dd9df043-0fff-440c-8c35-b1129f6ad9ad" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="Agent_forwarding_needs_the_global_switch" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1479377d-e9da-8a8f-879d-aeb13153cf5d" executionId="e24efb99-1d19-4978-b571-8b73ec91a2e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="16161534-ea8a-8c00-a48e-bb10a095c3b3" executionId="80ecc1c6-275c-4c2c-a215-6ea9da18e491" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="145a4e49-7ac4-8531-bb5c-f7849820544b" executionId="ca91bbb4-24e9-4f29-804f-f80e4fa9a3e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17da4629-f27f-8d78-a089-18ac864010b1" executionId="46f8175a-9e81-4ca7-8a60-f0b4f44833fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="180341fd-cdbc-8bda-9bb2-d95944699e3d" executionId="516c4fbc-29f4-4e23-b1d5-6084446b7dc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14673837-cb3f-80d2-a5ff-58418ca46632" executionId="0a975f1c-7759-427f-bf0b-a4ad243970fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b7eb6eb-f278-893f-9fde-e7ee2779a0ed" executionId="c1c1d933-5796-4fe5-88e0-16ebdf8bf345" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d952514-618e-85d2-bb3c-ffa50220475c" executionId="530ecba6-8c1b-44e3-97a8-c1c8c0d634c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="187ee82c-60b4-8dbb-83bd-255db80d03d7" executionId="a66c2d84-693e-407f-9152-31fbda8583ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ab6f1f8-a74c-8971-be8a-1d16af8b23d1" executionId="8f0d2b76-e25c-442d-87a2-0a3fb0902242" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d90e83c-905b-8e67-9d29-da6cac6dfc9d" executionId="06f9bbbc-a693-40c5-a4a4-e5b85e528590" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10afda79-d007-8065-bf66-a89cb3da91df" executionId="0ba46790-68e4-4660-ab88-354f803b85c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14c91c9e-6a0a-8c80-9721-1d7542ec18b7" executionId="dd9df043-0fff-440c-8c35-b1129f6ad9ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e567020-3e3e-87b1-adc5-92100c661183" executionId="a51b1be5-e086-419c-a8e7-d4a29284fd63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ff401de-8893-8b60-925b-fb2fce7e62c3" executionId="793f5dd5-11c1-48b9-ac9a-5c7974020dd5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cbaa130-72e2-87ac-8e0a-0f29f4ad6fd1" executionId="611c927a-fb27-43ec-9dce-f27e2dbe1ddc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1671ef03-ddd8-8d49-98e9-f6bf1f7cbb57" executionId="62f98bb6-01a9-473c-851c-0afaaa634874" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="150ad7a3-a115-8ce6-b415-e6193ce4a439" executionId="dc431954-aa3c-4c0a-9a37-6ebc1198694d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="181c0a91-1079-818a-bc18-c6e03c7cc03c" executionId="e68d9a38-c48f-44f7-a8c1-b8f36ca3c010" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f77a28e-2f91-84e6-aa52-3696d61e3578" executionId="849afde8-1382-4135-ae39-56f0dd38a060" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fbb0617-59f9-86f3-b888-d2509926c456" executionId="5365950f-7a21-493b-b6c5-01f0bdefd569" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b3361d1-491e-82ad-b4bd-128f7eed76e3" executionId="e4c09aef-cec1-474b-849f-b465c1ff39fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="158ae15f-b821-849a-a41e-7db44d90ece9" executionId="c42ecfbe-742b-4e71-bd90-8aa899cc92b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="131958e6-cacc-8f83-930d-1c73708bb4f8" executionId="e22079c3-f133-4334-8216-3d226caf67e2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b12e4f3-80e2-8b02-951b-df6b34d7bd3a" executionId="ce18714a-8208-4241-84a7-2a036a9c773b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1001e994-8947-8f0d-9c14-c56b6af4344e" executionId="12b02d5e-824d-4da4-9780-59b04fd4604c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1364bbe9-b518-87e5-bc84-90f94d62c78d" executionId="f6112965-bc49-4ddb-9afb-b056abc995f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fe5212f-fc76-8749-b047-d53c8d5e70f9" executionId="ee134fd8-264e-4613-808e-402c428451c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="195623b5-4180-8584-afd5-2b1560885830" executionId="f32e7d52-4bdf-43ff-bec5-061408e393b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="192eea15-e983-8504-80ce-78d6656f73ea" executionId="a7082595-5a0d-432e-b38a-b713e8277dde" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1635cb76-7c2d-8128-80d3-9e210a699d78" executionId="9dcc91cb-f604-42c4-81a7-295e095ab7b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="31" executed="31" passed="31" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <RunInfos>
+      <RunInfo computerName="runnervm8z2it" outcome="Warning" timestamp="2026-12-31T14:16:36.1584291+00:00">
+        <Text>Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
