@@ -1,0 +1,41 @@
+processor: INTEL(R) XEON(R) PLATINUM 8573C
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+linux first: 30 s
+sshnet: ok in 0 s
+build: ok in 74 s
+publish: ok in 30 s
+GlitchPipe.exe: 78413570 bytes
+build: ready in 134 s
+  wsl-import: ok in 8 s
+  up: ok in 17 s
+  linux: ready in 26 s
+linux: exit code 0
+setup, linux first: 134 s
+rights: Mandatory Label\Medium Mandatory Level:(NW)
+part 2 of 6: 32 of 189 window tests
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+windows: 31 tests, 31 passed, 0 FAILED, 0 skipped, 347 s, exit code 0
+  slowest:
+    00:00:29.986 A_chord_reaches_the_app_without_os_input
+    00:00:26.157 Connected_tab_programs_paste_and_close
+    00:00:23.322 The_last_tabs_reopen_when_asked
+    00:00:20.859 The_form_advanced_proxy_and_cancel
+    00:00:19.933 Import_a_whole_profile
+picture after: 1920 x 1080, in after-windows.png
+
+steps:
+  code: success
+  logs: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  rights: success
+  setup: success
+  split: success
+  windows: success
