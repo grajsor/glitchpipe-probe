@@ -1,0 +1,59 @@
+Test run for C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+  Passed A_folder_sorts_its_sessions_on_demand [6 s]
+  Passed A_new_session_goes_to_the_bottom [4 s]
+  Passed Drawer_drags_sessions_between_folders [4 s]
+  Passed Export_and_import_a_file_with_its_passwords [25 s]
+  Passed The_file_tab_keys_arrows_and_sftp_refusal [15 s]
+  Passed A_big_folder_stays_usable [8 s]
+  Passed A_failed_connect_keeps_the_dialog_and_cancel_removes_the_tab [2 s]
+  Passed An_ended_tab_keeps_its_terminal_and_offers_reconnect [7 s]
+  Passed The_forwards_card_adds_removes_and_opens [8 s]
+  Passed Saved_forwards_are_listed_and_saved_exactly [5 s]
+  Passed The_save_offer_saves_only_after_a_login [3 s]
+  Passed A_2fa_prompt_waits_and_times_out_in_the_terminal [4 s]
+  Passed The_agent_logs_in_without_a_key_file_or_password [20 s]
+  Passed New_key_opens_again_after_settings_closed_over_it [2 s]
+  Passed Install_public_key_switches_a_password_session_to_its_key [4 s]
+  Passed Rdp_reconnect_tries_once [7 s]
+  Passed An_rdp_tab_asks_every_hop_of_its_jump_chain [3 s]
+  Passed Closing_while_an_rdp_tunnel_opens_leaves_nothing_behind [3 s]
+  Passed Rdp_a_remote_log_off_closes_the_tab_quietly [6 s]
+  Passed Duplicate_falls_back_and_keeps_the_note [7 s]
+  Passed Startup_makes_the_right_most_tab_active [15 s]
+  Passed A_question_waits_behind_a_modal_dialog [4 s]
+  Passed Connected_tab_paste_box_scrolling_and_cursor [34 s]
+  Passed Hovering_a_link_underlines_it_and_shows_the_hand [3 s]
+  Passed Find_keys_work_from_any_control_in_the_bar [2 s]
+  Passed Closing_a_window_closes_its_tabs_and_exit_asks_once [6 s]
+  Passed A_window_with_a_notice_stays_when_its_last_tab_closes [3 s]
+  Failed A_live_rdp_tab_moves_to_a_second_window [18 s]
+  Error Message:
+   Test method Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window threw exception:
+System.TimeoutException: timed out after 10 s waiting for a posted move reaches the remote pointer after the move
+  Stack Trace:
+     at Ssh.Tests.AppDriver.WaitLoopAsync[T](Func`1 probe, TimeSpan timeout, String what)
+   at Ssh.Tests.AppDriver.WaitAsync(Func`1 condition, TimeSpan timeout, String what)
+   at Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window()
+   at Ssh.Tests.AcceptanceTests.A_live_rdp_tab_moves_to_a_second_window()
+   at Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.Execution.TestMethodInfo.ExecuteInternalAsync(Object[] arguments, CancellationTokenSource timeoutTokenSource, TestInvocationState invocationState)
+
+  Standard Output Messages:
+ 
+ 
+ TestContext Messages:
+ app pid 2512
+
+
+  Passed The_window_comes_back_where_it_was [2 s]
+  Passed A_second_start_opens_its_session_in_the_running_window [4 s]
+  Passed A_start_deletes_an_old_unpacked_copy_of_the_app [2 s]
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+  Passed A_renamed_session_leaves_the_jump_list [2 s]
+Results File: C:\Users\runneradmin\probe-results\windows\windows.trx
+
+Total tests: 32
+     Passed: 31
+     Failed: 1
+ Total time: 4.2653 Minutes
+Test Run Failed.

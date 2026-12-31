@@ -1,0 +1,75 @@
+2026-12-31T17:14:53.8555241+00:00 startup phase=on-startup ms=183
+2026-12-31T17:14:53.9127642+00:00 startup phase=before-window ms=240
+2026-12-31T17:14:54.0630639+00:00 startup phase=xaml-done ms=391
+2026-12-31T17:14:54.1147822+00:00 startup phase=window-built ms=443
+2026-12-31T17:14:54.1265270+00:00 startup phase=show-called ms=454
+2026-12-31T17:14:54.2363766+00:00 startup phase=loaded ms=564
+2026-12-31T17:14:54.2847565+00:00 startup phase=show-returned ms=612
+2026-12-31T17:14:54.3209702+00:00 stall priority=Input waited=308 from=MainWindow.InitializeComponent
+2026-12-31T17:14:54.3301440+00:00 startup phase=window-shown ms=658
+2026-12-31T17:14:54.3803920+00:00 startup phase=crash-notice-done ms=708
+2026-12-31T17:14:54.3807087+00:00 startup phase=questions-waited ms=708
+2026-12-31T17:14:54.4006945+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:14:54.4510210+00:00 startup phase=startup-tabs-done ms=779
+2026-12-31T17:14:54.4547878+00:00 stall priority=Input waited=202 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:14:54.4827399+00:00 stall priority=ContextIdle waited=512 from=MainWindow.InitializeComponent
+2026-12-31T17:14:54.4833300+00:00 stall priority=ContextIdle waited=500 from=MainWindow.InitializeComponent
+2026-12-31T17:14:54.4840524+00:00 stall priority=ContextIdle waited=314 from=MainWindow.BuildStrip
+2026-12-31T17:14:54.5371112+00:00 startup phase=jumplist-done ms=865
+2026-12-31T17:14:54.5372365+00:00 startup phase=first-idle ms=865
+key=0x5D hwnd=0x2C009C time=611718
+2026-12-31T17:14:54.9116078+00:00 ui-load uia-calls=3934 uia-ms=48 ui-ms=271 gen2=0
+2026-12-31T17:14:55.0333729+00:00 startup phase=first-terminal ms=1361
+2026-12-31T17:14:55.0395543+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:14:55.0601379+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:14:55.0802715+00:00 stall priority=Input waited=223 from=App.Main
+2026-12-31T17:14:55.0807026+00:00 stall priority=Input waited=221 from=App.Main
+2026-12-31T17:14:55.0810202+00:00 stall priority=Input waited=221 from=App.Main
+2026-12-31T17:14:55.0818033+00:00 stall priority=Input waited=221 from=App.Main
+2026-12-31T17:14:55.0819230+00:00 stall priority=Inactive waited=221 from=App.Main
+2026-12-31T17:14:55.0899062+00:00 stall priority=Inactive waited=222 from=Overlay.Close
+2026-12-31T17:14:55.0953652+00:00 stall priority=Background waited=238 from=App.Main
+2026-12-31T17:14:55.0958250+00:00 stall priority=ContextIdle waited=239 from=App.Main
+2026-12-31T17:14:55.0962681+00:00 stall priority=ContextIdle waited=232 from=App.Main
+2026-12-31T17:14:55.0964189+00:00 stall priority=ContextIdle waited=204 from=SessionView.InitializeComponent
+2026-12-31T17:14:55.4549460+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:14:55.6417565+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x2C009C time=612703
+2026-12-31T17:14:55.7804340+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x2C009C
+2026-12-31T17:14:55.7809354+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x2C009C
+2026-12-31T17:14:55.8448617+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:14:55.9102868+00:00 ui-load uia-calls=3185 uia-ms=41 ui-ms=382 gen2=0
+2026-12-31T17:14:56.3856897+00:00 stall priority=Input waited=550 from=App.Main
+2026-12-31T17:14:56.3862629+00:00 stall priority=Input waited=550 from=App.Main
+2026-12-31T17:14:56.3866659+00:00 stall priority=Input waited=550 from=App.Main
+2026-12-31T17:14:56.3870019+00:00 stall priority=Input waited=550 from=App.Main
+2026-12-31T17:14:56.3873017+00:00 stall priority=Inactive waited=548 from=App.Main
+2026-12-31T17:14:56.3935334+00:00 stall priority=Inactive waited=550 from=Overlay.Close
+2026-12-31T17:14:56.3984258+00:00 stall priority=Input waited=511 from=SessionView.set_IsActive
+2026-12-31T17:14:56.3990257+00:00 stall priority=Background waited=561 from=App.Main
+2026-12-31T17:14:56.3993848+00:00 stall priority=ContextIdle waited=563 from=App.Main
+2026-12-31T17:14:56.4001421+00:00 stall priority=ContextIdle waited=551 from=SessionView.InitializeComponent
+2026-12-31T17:14:56.9196072+00:00 ui-load uia-calls=4712 uia-ms=61 ui-ms=613 gen2=1
+2026-12-31T17:14:57.9155242+00:00 ui-load uia-calls=4646 uia-ms=73 ui-ms=171 gen2=1
+2026-12-31T17:14:58.2769938+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:14:58.3407994+00:00 stall priority=Background waited=224 from=App.Main
+2026-12-31T17:14:58.3493924+00:00 stall priority=ContextIdle waited=234 from=App.Main
+2026-12-31T17:14:58.9097708+00:00 ui-load uia-calls=6035 uia-ms=85 ui-ms=296 gen2=1
+2026-12-31T17:14:59.9255938+00:00 ui-load uia-calls=3258 uia-ms=41 ui-ms=84 gen2=1
+2026-12-31T17:15:00.6997422+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:15:00.8144152+00:00 stall priority=Inactive waited=351 from=App.Main
+2026-12-31T17:15:00.8147524+00:00 stall priority=Background waited=345 from=App.Main
+2026-12-31T17:15:00.8151303+00:00 stall priority=ContextIdle waited=335 from=App.Main
+2026-12-31T17:15:00.9103495+00:00 ui-load uia-calls=2244 uia-ms=30 ui-ms=171 gen2=2
+chord-marker 37
+2026-12-31T17:15:01.9187865+00:00 ui-load uia-calls=4634 uia-ms=59 ui-ms=65 gen2=2
+2026-12-31T17:15:02.9112172+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=2 gen2=2
+2026-12-31T17:15:03.9253777+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:04.9095768+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:05.9106916+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:06.9103567+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:07.9115554+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=2 gen2=2
+2026-12-31T17:15:08.9149155+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:09.9213056+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:10.9109735+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
+2026-12-31T17:15:11.9251177+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=2
