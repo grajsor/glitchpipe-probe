@@ -1,0 +1,29 @@
+2026-12-31T17:49:27.8738608+00:00 startup phase=on-startup ms=146
+2026-12-31T17:49:27.9197421+00:00 startup phase=before-window ms=192
+2026-12-31T17:49:28.0478920+00:00 startup phase=xaml-done ms=320
+2026-12-31T17:49:28.0929553+00:00 startup phase=window-built ms=365
+2026-12-31T17:49:28.1022586+00:00 startup phase=show-called ms=375
+2026-12-31T17:49:28.1860454+00:00 startup phase=loaded ms=458
+2026-12-31T17:49:28.2276961+00:00 startup phase=show-returned ms=500
+2026-12-31T17:49:28.2421996+00:00 stall priority=Input waited=231 from=MainWindow.InitializeComponent
+2026-12-31T17:49:28.2472751+00:00 startup phase=window-shown ms=520
+2026-12-31T17:49:28.2916420+00:00 startup phase=crash-notice-done ms=564
+2026-12-31T17:49:28.2919002+00:00 startup phase=questions-waited ms=564
+2026-12-31T17:49:28.3065463+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:49:28.3516125+00:00 startup phase=startup-tabs-done ms=624
+2026-12-31T17:49:28.3826434+00:00 stall priority=ContextIdle waited=408 from=MainWindow.InitializeComponent
+2026-12-31T17:49:28.3832125+00:00 stall priority=ContextIdle waited=400 from=MainWindow.InitializeComponent
+2026-12-31T17:49:28.3838846+00:00 stall priority=ContextIdle waited=246 from=MainWindow.BuildStrip
+2026-12-31T17:49:28.4336285+00:00 startup phase=jumplist-done ms=706
+2026-12-31T17:49:28.4338018+00:00 startup phase=first-idle ms=706
+key=0x5D hwnd=0xC0336 time=894125
+2026-12-31T17:49:28.7937875+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:49:28.9188657+00:00 ui-load uia-calls=6544 uia-ms=52 ui-ms=357 gen2=0
+2026-12-31T17:49:29.2419334+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:49:29.8119944+00:00 focus queue focus=0xC0336 input=0x0 active=0xC0336 foreground=0xC0336 popup=0x1902B6 main=0xC0336 cancel=False
+2026-12-31T17:49:29.8201168+00:00 focus question-open setfocus=ok focus=0x1902B6 input=0x0 active=0x1902B6 foreground=0x1902B6 popup=0x1902B6 main=0xC0336 cancel=True
+2026-12-31T17:49:29.8250335+00:00 focus question-callback waited=6 focus=0x1902B6 input=0x0 active=0x1902B6 foreground=0x1902B6 popup=0x1902B6 main=0xC0336 cancel=True
+2026-12-31T17:49:29.8272597+00:00 focus question-idle focus=0x1902B6 input=0x0 active=0x1902B6 foreground=0x1902B6 popup=0x1902B6 main=0xC0336 cancel=True
+2026-12-31T17:49:29.9198229+00:00 ui-load uia-calls=10772 uia-ms=87 ui-ms=277 gen2=0
+2026-12-31T17:49:30.2635079+00:00 stall priority=Input waited=301 from=SessionView.ShowRdpSurface
+2026-12-31T17:49:30.2642196+00:00 stall priority=ContextIdle waited=313 from=RdpView.InitializeComponent
