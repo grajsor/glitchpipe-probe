@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f7b30b43-12c9-4b82-88e2-6f8f98d815af" name="runneradmin@runnervm8z2it 2026-12-31 17:08:06" runUser="runnervm8z2it\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-31T17:08:06.3440157+00:00" queuing="2026-12-31T17:08:06.3440159+00:00" start="2026-12-31T17:07:14.3750596+00:00" finish="2026-12-31T17:08:06.3516992+00:00" />
+  <TestSettings name="default" id="13be12a0-8958-4469-8b70-ea8ad0af0a2b">
+    <Deployment runDeploymentRoot="runneradmin_runnervm8z2it_2026-12-31_17_08_06" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="251f66eb-cb7b-4da8-9bb7-0a9d17f5a431" testId="1fb5bf36-c800-8f9e-a520-f48789b8bdc7" testName="A_lost_connection_retries_then_waits_for_r" computerName="runnervm8z2it" duration="00:00:51.3220363" startTime="2026-12-31T17:07:14.8652749+00:00" endTime="2026-12-31T17:08:06.2316610+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="251f66eb-cb7b-4da8-9bb7-0a9d17f5a431">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+down.sh: stopped kbd (pid 1242)
+down.sh: stopped kdc (pid 1182)
+down.sh: stopped kerberos (pid 1302)
+down.sh: stopped legacy (pid 1272)
+down.sh: stopped modern (pid 1209)
+down.sh: stopped xrdp-sesman (pid 1377)
+down.sh: stopped xrdp (pid 1472)</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="A_lost_connection_retries_then_waits_for_r" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1fb5bf36-c800-8f9e-a520-f48789b8bdc7">
+      <TestCategory>
+        <TestCategoryItem TestCategory="Acceptance" />
+      </TestCategory>
+      <Execution id="251f66eb-cb7b-4da8-9bb7-0a9d17f5a431" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.AcceptanceTests" name="A_lost_connection_retries_then_waits_for_r" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1fb5bf36-c800-8f9e-a520-f48789b8bdc7" executionId="251f66eb-cb7b-4da8-9bb7-0a9d17f5a431" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <RunInfos>
+      <RunInfo computerName="runnervm8z2it" outcome="Warning" timestamp="2026-12-31T17:08:06.3220887+00:00">
+        <Text>Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
