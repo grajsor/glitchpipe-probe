@@ -1,0 +1,39 @@
+2026-12-31T17:06:44.1368343+00:00 startup phase=on-startup ms=193
+2026-12-31T17:06:44.2056735+00:00 startup phase=before-window ms=262
+2026-12-31T17:06:44.3181335+00:00 startup phase=xaml-done ms=375
+2026-12-31T17:06:44.3534202+00:00 startup phase=window-built ms=410
+2026-12-31T17:06:44.3627038+00:00 startup phase=show-called ms=419
+2026-12-31T17:06:44.4422933+00:00 startup phase=loaded ms=499
+2026-12-31T17:06:44.4734044+00:00 startup phase=show-returned ms=530
+2026-12-31T17:06:44.4890860+00:00 stall priority=Input waited=210 from=MainWindow.InitializeComponent
+2026-12-31T17:06:44.4935422+00:00 startup phase=window-shown ms=550
+2026-12-31T17:06:44.5049019+00:00 startup phase=crash-notice-done ms=561
+2026-12-31T17:06:44.5052033+00:00 startup phase=questions-waited ms=562
+2026-12-31T17:06:44.9139902+00:00 window-saved C:\Users\runneradmin\AppData\Local\Temp\ssh-acceptance\1356\fadca805515d43549545de22c08fc590\window.json
+2026-12-31T17:06:45.0496806+00:00 stall priority=Input waited=598 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:06:45.0516756+00:00 stall priority=Input waited=598 from=App.OnStartup
+2026-12-31T17:06:45.0518393+00:00 stall priority=Input waited=556 from=MainWindow.ShowBuildAge
+2026-12-31T17:06:45.0770637+00:00 startup phase=first-terminal ms=1134
+2026-12-31T17:06:45.0853925+00:00 startup phase=restore-connects ms=1142
+2026-12-31T17:06:45.1070854+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=0 own=1
+2026-12-31T17:06:45.1226224+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:06:45.1330299+00:00 stall priority=Background waited=667 from=App.OnStartup
+2026-12-31T17:06:45.1334230+00:00 stall priority=Background waited=215 from=WindowPlacement.Put
+2026-12-31T17:06:45.1339450+00:00 stall priority=ContextIdle waited=889 from=MainWindow.InitializeComponent
+2026-12-31T17:06:45.1349441+00:00 stall priority=ContextIdle waited=881 from=MainWindow.InitializeComponent
+2026-12-31T17:06:45.1356565+00:00 stall priority=ContextIdle waited=737 from=MainWindow.BuildStrip
+2026-12-31T17:06:45.1980270+00:00 ui-load uia-calls=29 uia-ms=0 ui-ms=633 gen2=0
+2026-12-31T17:06:45.7373565+00:00 startup phase=jumplist-done ms=1794
+2026-12-31T17:06:45.7374740+00:00 startup phase=first-idle ms=1794
+2026-12-31T17:06:45.7385175+00:00 stall priority=Input waited=283 from=Session.MoveNext
+2026-12-31T17:06:45.7473420+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=0 own=1
+2026-12-31T17:06:45.7574373+00:00 startup phase=startup-tabs-done ms=1814
+2026-12-31T17:06:46.1992041+00:00 ui-load uia-calls=20 uia-ms=0 ui-ms=620 gen2=0
+2026-12-31T17:06:46.7610805+00:00 stall priority=Input waited=761 from=(framework)
+2026-12-31T17:06:46.8475972+00:00 focus queue focus=0x2602FE input=0x0 active=0x2802CA foreground=0x40078 popup=0x19030E main=0x2802CA cancel=False
+2026-12-31T17:06:46.8503276+00:00 focus question-open skipped=not-foreground focus=0x2602FE input=0x0 active=0x2802CA foreground=0x40078 popup=0x19030E main=0x2802CA cancel=False
+2026-12-31T17:06:46.8529187+00:00 focus question-callback waited=2 focus=0x2602FE input=0x0 active=0x2802CA foreground=0x40078 popup=0x19030E main=0x2802CA cancel=False
+2026-12-31T17:06:46.8580660+00:00 focus question setfocus=ok focus=0x19030E input=0x0 active=0x19030E foreground=0x40078 popup=0x19030E main=0x2802CA cancel=False
+2026-12-31T17:06:46.8607037+00:00 focus question-idle focus=0x19030E input=0x0 active=0x19030E foreground=0x40078 popup=0x19030E main=0x2802CA cancel=False
+2026-12-31T17:06:47.1929323+00:00 ui-load uia-calls=2343 uia-ms=17 ui-ms=1028 gen2=0
+2026-12-31T17:06:47.6848327+00:00 window-saved C:\Users\runneradmin\AppData\Local\Temp\ssh-acceptance\1356\fadca805515d43549545de22c08fc590\window.json
