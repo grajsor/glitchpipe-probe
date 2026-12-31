@@ -1,0 +1,39 @@
+processor: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 1 s
+build: ok in 95 s
+publish: ok in 30 s
+GlitchPipe.exe: 78413532 bytes
+build: ready in 130 s
+  wsl-import: ok in 7 s
+  up: ok in 16 s
+  linux: ready in 24 s
+linux: exit code 0
+setup, both at once: 130 s
+rights: Mandatory Label\High Mandatory Level:(NW)
+part 6 of 6: 31 of 189 window tests
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+windows: 31 tests, 31 passed, 0 FAILED, 0 skipped, 285 s, exit code 0
+  slowest:
+    00:00:21.378 Connected_tab_colours_double_clicks_and_paste_size
+    00:00:20.682 Tabs_split_into_groups_and_join_again
+    00:00:19.440 Drawer_row_menu_keyboard_names_and_filter
+    00:00:15.746 Drawer_drags_land_where_they_are_dropped
+    00:00:15.333 A_flood_stays_bounded_and_ctrl_c_is_prompt
+picture after: 1920 x 1080, in after-windows.png
+no restart tests in this part
+
+steps:
+  code: success
+  logs: success
+  restart: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  rights: success
+  setup: success
+  split: success
+  windows: success

@@ -1,0 +1,818 @@
+2026-12-31T17:12:45.7497378+00:00 startup phase=on-startup ms=203
+2026-12-31T17:12:45.8105045+00:00 startup phase=before-window ms=264
+2026-12-31T17:12:45.9957220+00:00 startup phase=xaml-done ms=449
+2026-12-31T17:12:46.0637864+00:00 startup phase=window-built ms=517
+2026-12-31T17:12:46.0781143+00:00 startup phase=show-called ms=531
+2026-12-31T17:12:46.2104440+00:00 startup phase=loaded ms=664
+2026-12-31T17:12:46.2725896+00:00 startup phase=show-returned ms=726
+2026-12-31T17:12:46.2994940+00:00 stall priority=Input waited=370 from=MainWindow.InitializeComponent
+2026-12-31T17:12:46.3071345+00:00 startup phase=window-shown ms=760
+2026-12-31T17:12:46.3638617+00:00 startup phase=crash-notice-done ms=817
+2026-12-31T17:12:46.3642447+00:00 startup phase=questions-waited ms=817
+2026-12-31T17:12:46.3878242+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:12:46.4699316+00:00 startup phase=startup-tabs-done ms=923
+2026-12-31T17:12:46.4782823+00:00 stall priority=Input waited=246 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:12:46.4815325+00:00 stall priority=Input waited=236 from=App.OnStartup
+2026-12-31T17:12:46.5067340+00:00 stall priority=Background waited=244 from=App.OnStartup
+2026-12-31T17:12:46.5127494+00:00 stall priority=ContextIdle waited=637 from=MainWindow.InitializeComponent
+2026-12-31T17:12:46.5134136+00:00 stall priority=ContextIdle waited=623 from=MainWindow.InitializeComponent
+2026-12-31T17:12:46.5144093+00:00 stall priority=ContextIdle waited=380 from=MainWindow.BuildStrip
+2026-12-31T17:12:46.5764552+00:00 startup phase=jumplist-done ms=1030
+2026-12-31T17:12:46.5765626+00:00 startup phase=first-idle ms=1030
+2026-12-31T17:12:46.8094096+00:00 ui-load uia-calls=2906 uia-ms=53 ui-ms=324 gen2=0
+key=0x5D hwnd=0x1A0198 time=442734
+2026-12-31T17:12:47.2999396+00:00 startup phase=first-terminal ms=1753
+2026-12-31T17:12:47.3092979+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:12:47.3330582+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:12:47.3517872+00:00 stall priority=Input waited=304 from=App.Main
+2026-12-31T17:12:47.3528379+00:00 stall priority=Input waited=301 from=App.Main
+2026-12-31T17:12:47.3530422+00:00 stall priority=Input waited=301 from=App.Main
+2026-12-31T17:12:47.3531952+00:00 stall priority=Input waited=301 from=App.Main
+2026-12-31T17:12:47.3576604+00:00 stall priority=Inactive waited=305 from=App.Main
+2026-12-31T17:12:47.3614820+00:00 stall priority=Inactive waited=297 from=Overlay.Close
+2026-12-31T17:12:47.3706606+00:00 stall priority=Background waited=321 from=App.Main
+2026-12-31T17:12:47.3713080+00:00 stall priority=ContextIdle waited=323 from=App.Main
+2026-12-31T17:12:47.3718835+00:00 stall priority=ContextIdle waited=315 from=App.Main
+2026-12-31T17:12:47.3721067+00:00 stall priority=ContextIdle waited=278 from=SessionView.InitializeComponent
+2026-12-31T17:12:47.8092424+00:00 ui-load uia-calls=3772 uia-ms=90 ui-ms=388 gen2=0
+2026-12-31T17:12:48.1498443+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:12:48.4397601+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x1A0198 time=444375
+2026-12-31T17:12:48.6149759+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:48.6157965+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:48.7079605+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:48.8188663+00:00 ui-load uia-calls=4034 uia-ms=99 ui-ms=393 gen2=0
+2026-12-31T17:12:48.8326973+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:12:48.8390009+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:12:49.1127063+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:12:49.4636603+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x1A0198 time=445406
+2026-12-31T17:12:49.6433087+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:49.6433743+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:49.6438800+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:49.6439603+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:49.7874503+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:49.8100006+00:00 ui-load uia-calls=6138 uia-ms=132 ui-ms=407 gen2=1
+2026-12-31T17:12:49.8952370+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:12:49.9001931+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:12:50.1861048+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+key=0x11 hwnd=0x902E2 time=446093
+2026-12-31T17:12:50.3400260+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3402184+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3414168+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3429690+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x902E2 time=446093
+2026-12-31T17:12:50.3445300+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3445768+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3446279+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3448382+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x12 hwnd=0x902E2 time=446093
+2026-12-31T17:12:50.3450953+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3451350+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3451829+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3453841+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x27 hwnd=0x902E2 time=446093
+2026-12-31T17:12:50.3480043+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3480557+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3481140+00:00 filter syskeydown key=0x27 decision=pass-app-key scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3603576+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:50.3649127+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3651135+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3652107+00:00 filter syskeyup key=0x27 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3656248+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3657480+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3658294+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3661311+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3662389+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3663191+00:00 filter keyup key=0x10 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3666078+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3666957+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:50.3667539+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x902E2
+chord-marker 4
+2026-12-31T17:12:50.8130470+00:00 ui-load uia-calls=8038 uia-ms=137 ui-ms=375 gen2=2
+2026-12-31T17:12:51.8127925+00:00 ui-load uia-calls=12784 uia-ms=192 ui-ms=196 gen2=2
+key=0x11 hwnd=0x902E2 time=447609
+2026-12-31T17:12:51.8518525+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8521162+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8522975+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8528177+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x12 hwnd=0x902E2 time=447609
+2026-12-31T17:12:51.8533163+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8533579+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8534116+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8536028+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x25 hwnd=0x902E2 time=447609
+2026-12-31T17:12:51.8538853+00:00 filter syskeydown key=0x25 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8539240+00:00 filter syskeydown key=0x25 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8539785+00:00 filter syskeydown key=0x25 decision=pass-app-key scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8568392+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:51.8616533+00:00 filter syskeyup key=0x25 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8617239+00:00 filter syskeyup key=0x25 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8617754+00:00 filter syskeyup key=0x25 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8620236+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8620785+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8621162+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8623376+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8623892+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:51.8624746+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x902E2
+chord-marker 5
+2026-12-31T17:12:52.0947572+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0948803+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0949429+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0974558+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0975725+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0976201+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0979197+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0980451+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0981121+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0982964+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0983855+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0984504+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0987281+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0988326+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0989011+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0991270+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0994792+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0995618+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.0998975+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1000899+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1001796+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1005450+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1007045+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1007990+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1011063+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1012558+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1014133+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1016711+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1017442+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1017982+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1019656+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1021809+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1022562+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1024094+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1025187+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1026937+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1029891+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1032137+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1033975+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1036053+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1038194+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1039020+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1041006+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1041940+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1042630+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1044245+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1045117+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1045810+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1047333+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1048962+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1049689+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1051352+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1052234+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1054187+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1055847+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1058689+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1059592+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1299144+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1300897+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1301396+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x1C015A
+key=0x11 hwnd=0x1C015A time=447921
+2026-12-31T17:12:52.1636632+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1637591+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1638623+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1643088+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x12 hwnd=0x1C015A time=447921
+2026-12-31T17:12:52.1647182+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1647791+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1648158+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1649916+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x27 hwnd=0x1C015A time=447921
+2026-12-31T17:12:52.1652678+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1653264+00:00 filter syskeydown key=0x27 decision=pass-app-key scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1653629+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1676976+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:52.1721283+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1722382+00:00 filter syskeyup key=0x27 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1722914+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1725299+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1725864+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1726246+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1728356+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1728840+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.1729205+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+chord-marker 6
+2026-12-31T17:12:52.3231194+00:00 keyboard-group b from=press
+2026-12-31T17:12:52.3237028+00:00 focus terminal caller=FilterTerminalMessage active=True card=False front=1 own=1
+2026-12-31T17:12:52.5641077+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5642670+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5643381+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5647882+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5649019+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5649701+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5652575+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5653957+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5655288+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5657292+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5658950+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5660084+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5663374+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5664435+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5665479+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5667228+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5668346+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5669085+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5670741+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5673108+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5673925+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5678155+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5679287+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5679893+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5681375+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5682248+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5682853+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5685183+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5685880+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5686414+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5687922+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5688735+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5690741+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5693049+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5694944+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5696387+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5698566+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5700289+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5701049+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5702859+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5704590+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5705513+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5707177+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5708076+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5709554+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5712533+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5714173+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5714966+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5716564+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5717709+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5718770+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5720363+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5721033+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.5721619+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6052344+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6054408+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6056780+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x1C015A
+key=0x11 hwnd=0x1C015A time=448390
+2026-12-31T17:12:52.6393847+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6395608+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6396579+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6401168+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x1C015A time=448390
+2026-12-31T17:12:52.6406353+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6407128+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6407649+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6410766+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x54 hwnd=0x1C015A time=448390
+2026-12-31T17:12:52.6414336+00:00 filter keydown key=0x54 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6415158+00:00 filter keydown key=0x54 decision=pass-app-key scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6415658+00:00 filter keydown key=0x54 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6434970+00:00 drawer-place Group desired=Infinity group=0,0,635,796 bounds=0,0,300,796
+2026-12-31T17:12:52.6664301+00:00 filter keyup key=0x54 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6665106+00:00 filter keyup key=0x54 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6665563+00:00 filter keyup key=0x54 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6669613+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6670425+00:00 filter keyup key=0x10 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6670821+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6675030+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6675987+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6676423+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+chord-marker 7
+key=0x1B hwnd=0x1C015A time=448453
+2026-12-31T17:12:52.6922365+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6928233+00:00 filter keydown key=0x1B decision=to-popup scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6929378+00:00 filter keydown key=0x1B decision=handled-elsewhere scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6930248+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6930953+00:00 filter keyup key=0x1B decision=to-popup scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.6931455+00:00 filter keyup key=0x1B decision=handled-elsewhere scrolled=0->0 hwnd=0x1C015A
+key=0x1B hwnd=0x200132 time=448453
+2026-12-31T17:12:52.6932603+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.6933150+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.6933710+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.6939764+00:00 wpf key=Escape decision=pass scrolled=0->0
+2026-12-31T17:12:52.7030595+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:52.7080872+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.7082115+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.7082579+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.7085919+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.7086666+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.7087063+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x200132
+2026-12-31T17:12:52.8100287+00:00 ui-load uia-calls=8322 uia-ms=121 ui-ms=183 gen2=2
+key=0x11 hwnd=0x1C015A time=448656
+2026-12-31T17:12:52.9055639+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9057810+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9059383+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9062901+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x12 hwnd=0x1C015A time=448656
+2026-12-31T17:12:52.9066188+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9066766+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9067136+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9068999+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x27 hwnd=0x1C015A time=448671
+2026-12-31T17:12:52.9071810+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9072395+00:00 filter syskeydown key=0x27 decision=pass-app-key scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9072759+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9094476+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:52.9146926+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9147981+00:00 filter syskeyup key=0x27 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9148705+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9152112+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9152812+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9153317+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9156423+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9157144+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:52.9157644+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+chord-marker 8
+2026-12-31T17:12:53.0556370+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:53.0603382+00:00 drawer-place Group desired=Infinity group=0,0,635,796 bounds=0,0,300,796
+key=0x1B hwnd=0x1C015A time=449000
+2026-12-31T17:12:53.2346731+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.2347457+00:00 filter keydown key=0x1B decision=to-popup scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.2348426+00:00 filter keydown key=0x1B decision=handled-elsewhere scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.2349009+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.2349467+00:00 filter keyup key=0x1B decision=to-popup scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.2350329+00:00 filter keyup key=0x1B decision=handled-elsewhere scrolled=0->0 hwnd=0x1C015A
+key=0x1B hwnd=0x210132 time=449000
+2026-12-31T17:12:53.2353007+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2353638+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2354013+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2357881+00:00 wpf key=Escape decision=pass scrolled=0->0
+2026-12-31T17:12:53.2405854+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:53.2459518+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2460653+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2461103+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2463877+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2464497+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+2026-12-31T17:12:53.2465211+00:00 filter char char=0x1B decision=other-window scrolled=0->0 hwnd=0x210132
+key=0x11 hwnd=0x1C015A time=449218
+2026-12-31T17:12:53.4615374+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4617805+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4619415+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4624337+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x12 hwnd=0x1C015A time=449218
+2026-12-31T17:12:53.4629885+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4630932+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4631641+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4635022+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x27 hwnd=0x1C015A time=449218
+2026-12-31T17:12:53.4639734+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4640457+00:00 filter syskeydown key=0x27 decision=pass-app-key scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4640848+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4662477+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:53.4714645+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4715435+00:00 filter syskeyup key=0x27 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4715954+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4718426+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4718994+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4719378+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4721555+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4722079+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:12:53.4722459+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+chord-marker 9
+2026-12-31T17:12:53.6757356+00:00 drawer-place Group desired=Infinity group=641,0,635,796 bounds=641,0,300,796
+key=0x1B hwnd=0x1A0198 time=449484
+2026-12-31T17:12:53.7223089+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.7223729+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.7224127+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.7239430+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:53.7277431+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.7278334+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.7278779+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:53.8151199+00:00 ui-load uia-calls=9382 uia-ms=150 ui-ms=335 gen2=2
+2026-12-31T17:12:54.2918352+00:00 drawer-place Window desired=Infinity group=641,0,635,796 bounds=0,0,300,796
+2026-12-31T17:12:54.4532319+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:54.8086628+00:00 ui-load uia-calls=6993 uia-ms=114 ui-ms=197 gen2=2
+2026-12-31T17:12:54.9253098+00:00 stall priority=Input waited=482 from=App.Main
+2026-12-31T17:12:54.9260018+00:00 stall priority=Input waited=482 from=App.Main
+2026-12-31T17:12:54.9265287+00:00 stall priority=Input waited=480 from=App.Main
+2026-12-31T17:12:54.9267624+00:00 stall priority=Input waited=480 from=App.Main
+2026-12-31T17:12:54.9272656+00:00 stall priority=Inactive waited=482 from=App.Main
+2026-12-31T17:12:54.9320151+00:00 stall priority=Inactive waited=481 from=Overlay.Close
+2026-12-31T17:12:54.9572204+00:00 stall priority=Background waited=515 from=App.Main
+2026-12-31T17:12:54.9584056+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9585820+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9587594+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9589498+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9592401+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9594359+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9596073+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9597745+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9599506+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9602670+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9604529+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9606822+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9608850+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9610921+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9612274+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9613190+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9613966+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9615926+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9619811+00:00 stall priority=Background waited=349 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9622267+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9623703+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9626337+00:00 stall priority=Background waited=347 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9632108+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9633742+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9634756+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9636155+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9639625+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9641521+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9644722+00:00 stall priority=Background waited=348 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9648062+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9649918+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9652688+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9656696+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9658214+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9659050+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9660277+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9664588+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9669255+00:00 stall priority=Background waited=351 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9670586+00:00 stall priority=Background waited=351 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9673055+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9675459+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9676699+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9677541+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9678295+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9681223+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9683116+00:00 stall priority=Background waited=350 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9688658+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9690825+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9692985+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9697823+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9701212+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9707673+00:00 stall priority=Background waited=352 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9709808+00:00 stall priority=Background waited=354 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9711401+00:00 stall priority=Background waited=354 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9717048+00:00 stall priority=Background waited=354 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9720470+00:00 stall priority=Background waited=354 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9722686+00:00 stall priority=Background waited=353 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9725698+00:00 stall priority=Background waited=353 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9727478+00:00 stall priority=Background waited=353 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9731233+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9741339+00:00 stall priority=Background waited=354 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9749875+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9752675+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9754450+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9756354+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9759567+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9760907+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9762662+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9765052+00:00 stall priority=Background waited=355 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9766582+00:00 stall priority=Background waited=357 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9768168+00:00 stall priority=Background waited=357 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9770077+00:00 stall priority=Background waited=357 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9772352+00:00 stall priority=Background waited=357 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9775149+00:00 stall priority=Background waited=357 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9776485+00:00 stall priority=Background waited=356 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9778819+00:00 stall priority=Background waited=356 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9780581+00:00 stall priority=Background waited=356 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9781806+00:00 stall priority=Background waited=356 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9786599+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9787852+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9791919+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9793538+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9795259+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9796546+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9798409+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9800154+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9802527+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9804831+00:00 stall priority=Background waited=358 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9806913+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9808268+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9812109+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9813522+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9815792+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9818554+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9819823+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9822110+00:00 stall priority=Background waited=359 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9826034+00:00 stall priority=Background waited=359 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9828475+00:00 stall priority=Background waited=361 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9831389+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9832646+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9835353+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9837763+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9839120+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9840411+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9843429+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9845275+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9846493+00:00 stall priority=Background waited=360 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9848607+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9850371+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9852132+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9854196+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9859636+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9861053+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9862266+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9863994+00:00 stall priority=Background waited=362 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9868819+00:00 stall priority=Background waited=364 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9871148+00:00 stall priority=Background waited=364 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9873827+00:00 stall priority=Background waited=364 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9875824+00:00 stall priority=Background waited=364 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9877248+00:00 stall priority=Background waited=364 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9880143+00:00 stall priority=Background waited=363 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9883117+00:00 stall priority=Background waited=363 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9885745+00:00 stall priority=Background waited=363 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9892478+00:00 stall priority=Background waited=365 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9894423+00:00 stall priority=Background waited=365 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9898421+00:00 stall priority=Background waited=365 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9900334+00:00 stall priority=Background waited=365 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9902919+00:00 stall priority=Background waited=365 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9909761+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9932991+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9939870+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9941220+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9942317+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9943176+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9943930+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9945701+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9947243+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9949232+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9951143+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9953975+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9955794+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9956992+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9958154+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9959003+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9959755+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9960476+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9961816+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9963019+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9964189+00:00 stall priority=Background waited=366 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9965871+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9967281+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9968244+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9969018+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9970487+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9971812+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9972630+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9974466+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9976092+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9978231+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9979191+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9981933+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9984550+00:00 stall priority=Background waited=368 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9987883+00:00 stall priority=Background waited=370 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9988969+00:00 stall priority=Background waited=370 from=ModalDialog.TakeOwner
+2026-12-31T17:12:54.9991183+00:00 stall priority=Background waited=370 from=ModalDialog.TakeOwner
+2026-12-31T17:12:55.0248661+00:00 stall priority=Background waited=396 from=ModalDialog.TakeOwner
+2026-12-31T17:12:55.0251896+00:00 stall priority=Background waited=396 from=ModalDialog.TakeOwner
+2026-12-31T17:12:55.0254503+00:00 stall priority=Background waited=396 from=ModalDialog.TakeOwner
+2026-12-31T17:12:55.0256131+00:00 stall priority=Background waited=350 from=ModalDialog.ShowOver
+2026-12-31T17:12:55.0273241+00:00 stall priority=Background waited=346 from=ModalDialog.ShowOver
+2026-12-31T17:12:55.0275416+00:00 stall priority=Background waited=313 from=ModalDialog.ShowOver
+2026-12-31T17:12:55.0569781+00:00 stall priority=ContextIdle waited=615 from=App.Main
+2026-12-31T17:12:55.0580618+00:00 stall priority=ContextIdle waited=594 from=SettingsPage.InitializeComponent
+2026-12-31T17:12:55.0785554+00:00 stall priority=ContextIdle waited=597 from=SettingsPage.InitializeComponent
+key=0x1B hwnd=0x80324 time=451406
+2026-12-31T17:12:55.6417235+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6417808+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6418179+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6686945+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:55.6730698+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6732541+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6733141+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:55.6969062+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:55.8095838+00:00 ui-load uia-calls=9728 uia-ms=155 ui-ms=772 gen2=2
+2026-12-31T17:12:55.9779772+00:00 drawer-place Plus desired=Infinity group=641,0,635,796 bounds=709,0,300,796
+key=0x1B hwnd=0x1A0198 time=451843
+2026-12-31T17:12:56.0873346+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.0873854+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.0874210+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.0890587+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:56.0931312+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.0932422+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.0932861+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.2924458+00:00 drawer-place Window desired=Infinity group=641,0,635,796 bounds=0,0,300,796
+key=0x1B hwnd=0x1A0198 time=452406
+2026-12-31T17:12:56.6409779+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.6410450+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.6410847+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.6429319+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:56.6473785+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.6475162+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.6476115+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:56.8166505+00:00 ui-load uia-calls=10706 uia-ms=171 ui-ms=307 gen2=2
+2026-12-31T17:12:57.2382113+00:00 drawer-place Window desired=Infinity group=641,0,635,796 bounds=0,0,300,796
+2026-12-31T17:12:57.3728180+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:57.8086547+00:00 ui-load uia-calls=10526 uia-ms=180 ui-ms=334 gen2=2
+key=0x1B hwnd=0x80324 time=453812
+2026-12-31T17:12:58.0575391+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.0576001+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.0576372+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.0893668+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:58.0934088+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.0935353+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.0935871+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x80324
+2026-12-31T17:12:58.1060186+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:58.3529360+00:00 drawer-place Window desired=Infinity group=641,0,635,796 bounds=0,0,300,796
+key=0x1B hwnd=0x1A0198 time=454187
+2026-12-31T17:12:58.4220131+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.4220748+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.4221171+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.4241483+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:58.4279579+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.4280698+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.4281166+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:12:58.8085325+00:00 ui-load uia-calls=11430 uia-ms=148 ui-ms=260 gen2=2
+2026-12-31T17:12:59.2611470+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2613374+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2614271+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2637671+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2638899+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2639628+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2647109+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2648330+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2649191+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2658042+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2659923+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2661448+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2668874+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2670285+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2671178+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2678931+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2683247+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2688017+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2692021+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2694138+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2697495+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2703819+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2705577+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2706396+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2715208+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2716776+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2717586+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2725240+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2726937+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2730204+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2736038+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2738100+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2741482+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2747585+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2749825+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2756365+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2758995+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2764126+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2767621+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2770491+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2772433+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2778522+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2781767+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2791981+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2792854+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2795213+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2796917+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2797728+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2805579+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2810582+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2813699+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2941645+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2942697+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.2943179+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:12:59.3237197+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:59.4547056+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:59.6971534+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:12:59.8122175+00:00 ui-load uia-calls=9401 uia-ms=151 ui-ms=368 gen2=3
+2026-12-31T17:13:00.2336292+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:00.3547398+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+key=0x11 hwnd=0x902E2 time=456234
+2026-12-31T17:13:00.4729720+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4730686+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4732102+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4735033+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x902E2 time=456234
+2026-12-31T17:13:00.4738068+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4738444+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4738967+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4740734+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x57 hwnd=0x902E2 time=456234
+2026-12-31T17:13:00.4742807+00:00 filter keydown key=0x57 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4743192+00:00 filter keydown key=0x57 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4743730+00:00 filter keydown key=0x57 decision=pass-app-key scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4870944+00:00 focus queue focus=0x902E2 input=0x20002 active=0x1A0198 foreground=0x1A0198 popup=0x2C0132 main=0x1A0198 cancel=False
+2026-12-31T17:13:00.4970289+00:00 focus question-open setfocus=ok focus=0x2C0132 input=0x20000 active=0x2C0132 foreground=0x2C0132 popup=0x2C0132 main=0x1A0198 cancel=False
+2026-12-31T17:13:00.4982656+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4983877+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4984427+00:00 filter keyup key=0x57 decision=to-popup scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4984998+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4985387+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4985781+00:00 filter keyup key=0x10 decision=to-popup scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4986264+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4986653+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x902E2
+2026-12-31T17:13:00.4987045+00:00 filter keyup key=0x11 decision=to-popup scrolled=0->0 hwnd=0x902E2
+chord-marker 10
+2026-12-31T17:13:00.4989477+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4989990+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4990379+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4992135+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4992887+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4993373+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4994625+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4995116+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.4995499+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2C0132
+2026-12-31T17:13:00.5056659+00:00 focus question-callback waited=8 focus=0x2C0132 input=0x0 active=0x2C0132 foreground=0x2C0132 popup=0x2C0132 main=0x1A0198 cancel=False
+2026-12-31T17:13:00.5086176+00:00 focus question-idle focus=0x2C0132 input=0x0 active=0x2C0132 foreground=0x2C0132 popup=0x2C0132 main=0x1A0198 cancel=False
+2026-12-31T17:13:00.7456803+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:00.7495806+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:00.7730421+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:00.8198998+00:00 ui-load uia-calls=9134 uia-ms=148 ui-ms=375 gen2=3
+key=0x11 hwnd=0x1C015A time=456812
+2026-12-31T17:13:01.0517277+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0518529+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0522258+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x1C015A time=456812
+2026-12-31T17:13:01.0525769+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0526358+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0527633+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x12 hwnd=0x1C015A time=456812
+2026-12-31T17:13:01.0529313+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0529800+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0530767+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x27 hwnd=0x1C015A time=456812
+2026-12-31T17:13:01.0532348+00:00 filter syskeydown key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0532856+00:00 filter syskeydown key=0x27 decision=pass-app-key scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0562443+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:01.0611314+00:00 filter syskeyup key=0x27 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0612653+00:00 filter syskeyup key=0x27 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0615244+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0616730+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0618990+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0619966+00:00 filter keyup key=0x10 decision=pass scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0622125+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1C015A
+2026-12-31T17:13:01.0623078+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x1C015A
+chord-marker 11
+2026-12-31T17:13:01.2337400+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:01.8097961+00:00 ui-load uia-calls=12866 uia-ms=167 ui-ms=224 gen2=3
+2026-12-31T17:13:01.8798686+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x1A0198 time=457796
+2026-12-31T17:13:02.0359805+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.0360431+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.0364361+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.0365254+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.1042067+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:02.1835624+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:13:02.1878103+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:13:02.4596496+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+key=0x5D hwnd=0x1A0198 time=458531
+2026-12-31T17:13:02.7659985+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.7660546+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.7660908+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.7665000+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.7665893+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.7666285+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x1A0198
+2026-12-31T17:13:02.8185765+00:00 ui-load uia-calls=6839 uia-ms=103 ui-ms=344 gen2=3
+2026-12-31T17:13:02.9125537+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:03.0394347+00:00 focus terminal caller=AdoptSharedShell active=True card=False front=1 own=1
+2026-12-31T17:13:03.0535236+00:00 focus terminal caller=AdoptSharedShell active=True card=False front=1 own=1
+2026-12-31T17:13:03.8183426+00:00 ui-load uia-calls=9064 uia-ms=137 ui-ms=410 gen2=3
+2026-12-31T17:13:03.9841730+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:04.8176766+00:00 ui-load uia-calls=10167 uia-ms=141 ui-ms=306 gen2=3
+2026-12-31T17:13:05.0596109+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:05.8102337+00:00 ui-load uia-calls=12743 uia-ms=155 ui-ms=199 gen2=3
+key=0x11 hwnd=0x2F0132 time=461671
+2026-12-31T17:13:05.9130454+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9132594+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9133859+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9135751+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9138628+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x2F0132 time=461671
+2026-12-31T17:13:05.9141530+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9141908+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9142282+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9142754+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9143779+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x12 hwnd=0x2F0132 time=461671
+2026-12-31T17:13:05.9145280+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9145624+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9145954+00:00 filter keydown key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9146402+00:00 filter keydown key=0x12 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9147271+00:00 wpf key=LeftAlt decision=pass scrolled=0->0
+key=0x25 hwnd=0x2F0132 time=461671
+2026-12-31T17:13:05.9148831+00:00 filter syskeydown key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9149310+00:00 filter syskeydown key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9149813+00:00 filter syskeydown key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9150334+00:00 filter syskeydown key=0x25 decision=pass-app-key scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9178303+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:13:05.9218814+00:00 filter syskeyup key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9219940+00:00 filter syskeyup key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9220583+00:00 filter syskeyup key=0x25 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9221128+00:00 filter syskeyup key=0x25 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9222878+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9223614+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9224186+00:00 filter keyup key=0x12 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9224703+00:00 filter keyup key=0x12 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9226253+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9226963+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9227494+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9245704+00:00 filter keyup key=0x10 decision=pass scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9247233+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9247765+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9248109+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2F0132
+2026-12-31T17:13:05.9248440+00:00 filter keyup key=0x11 decision=pass scrolled=0->0 hwnd=0x2F0132
+chord-marker 12
