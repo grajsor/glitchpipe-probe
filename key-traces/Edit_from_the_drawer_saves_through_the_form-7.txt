@@ -1,0 +1,112 @@
+2026-12-31T17:05:29.3162565+00:00 startup phase=on-startup ms=217
+2026-12-31T17:05:29.3967662+00:00 startup phase=before-window ms=298
+2026-12-31T17:05:29.5861574+00:00 startup phase=xaml-done ms=487
+2026-12-31T17:05:29.6555064+00:00 startup phase=window-built ms=557
+2026-12-31T17:05:29.6697281+00:00 startup phase=show-called ms=571
+2026-12-31T17:05:29.7989461+00:00 startup phase=loaded ms=700
+2026-12-31T17:05:29.8606464+00:00 startup phase=show-returned ms=762
+2026-12-31T17:05:29.8887435+00:00 stall priority=Input waited=369 from=MainWindow.InitializeComponent
+2026-12-31T17:05:29.8958325+00:00 startup phase=window-shown ms=797
+2026-12-31T17:05:29.9288686+00:00 startup phase=crash-notice-done ms=830
+2026-12-31T17:05:29.9292959+00:00 startup phase=questions-waited ms=830
+2026-12-31T17:05:30.2029518+00:00 startup phase=startup-tabs-done ms=1104
+2026-12-31T17:05:30.2099185+00:00 stall priority=Input waited=391 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:05:30.2117709+00:00 stall priority=Input waited=379 from=App.OnStartup
+2026-12-31T17:05:30.2120108+00:00 stall priority=Input waited=313 from=MainWindow.ShowBuildAge
+2026-12-31T17:05:30.2476315+00:00 stall priority=Background waited=397 from=App.OnStartup
+2026-12-31T17:05:30.2649331+00:00 stall priority=ContextIdle waited=798 from=MainWindow.InitializeComponent
+2026-12-31T17:05:30.2658202+00:00 stall priority=ContextIdle waited=787 from=MainWindow.InitializeComponent
+2026-12-31T17:05:30.2668302+00:00 stall priority=ContextIdle waited=544 from=MainWindow.BuildStrip
+2026-12-31T17:05:30.3281789+00:00 startup phase=jumplist-done ms=1229
+2026-12-31T17:05:30.3282972+00:00 startup phase=first-idle ms=1229
+2026-12-31T17:05:30.3957500+00:00 ui-load uia-calls=950 uia-ms=18 ui-ms=440 gen2=0
+2026-12-31T17:05:30.7271016+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=438953
+2026-12-31T17:05:31.4071182+00:00 ui-load uia-calls=6498 uia-ms=159 ui-ms=468 gen2=0
+2026-12-31T17:05:31.9195185+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x1B hwnd=0xA0322 time=440109
+2026-12-31T17:05:32.1907779+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=440359
+2026-12-31T17:05:32.3966441+00:00 ui-load uia-calls=5838 uia-ms=137 ui-ms=389 gen2=0
+2026-12-31T17:05:32.6342074+00:00 startup phase=first-terminal ms=3535
+2026-12-31T17:05:32.6411771+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:05:32.6803703+00:00 ssh-connect root@nas2.lan:2200
+2026-12-31T17:05:32.7016449+00:00 stall priority=Input waited=295 from=App.Main
+2026-12-31T17:05:32.7033724+00:00 stall priority=Input waited=295 from=App.Main
+2026-12-31T17:05:32.7036505+00:00 stall priority=Input waited=293 from=App.Main
+2026-12-31T17:05:32.7038275+00:00 stall priority=Input waited=293 from=App.Main
+2026-12-31T17:05:32.7039645+00:00 stall priority=Inactive waited=293 from=App.Main
+2026-12-31T17:05:32.7069255+00:00 stall priority=Inactive waited=288 from=Overlay.Close
+2026-12-31T17:05:32.7136932+00:00 stall priority=Input waited=200 from=SessionView.set_IsActive
+2026-12-31T17:05:32.7154431+00:00 stall priority=Background waited=307 from=App.Main
+2026-12-31T17:05:32.7179042+00:00 stall priority=ContextIdle waited=311 from=App.Main
+2026-12-31T17:05:32.7184570+00:00 stall priority=ContextIdle waited=283 from=SessionView.InitializeComponent
+2026-12-31T17:05:32.8365117+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:05:33.0801153+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=441296
+2026-12-31T17:05:33.2481522+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:33.2488615+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:33.3508732+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:33.3958501+00:00 ui-load uia-calls=4292 uia-ms=112 ui-ms=498 gen2=0
+2026-12-31T17:05:33.4824061+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:05:33.4874976+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:05:34.3565752+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:05:34.4077982+00:00 ui-load uia-calls=1250 uia-ms=30 ui-ms=215 gen2=0
+2026-12-31T17:05:35.0054439+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=443203
+2026-12-31T17:05:35.1507488+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.1507956+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.1513659+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.1514236+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.4071085+00:00 ui-load uia-calls=5563 uia-ms=143 ui-ms=385 gen2=0
+key=0x1B hwnd=0xA0322 time=443937
+2026-12-31T17:05:35.8921825+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.8922780+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.8946023+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:35.8989799+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:35.8991325+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:36.1575294+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:36.3955429+00:00 ui-load uia-calls=9696 uia-ms=181 ui-ms=338 gen2=0
+2026-12-31T17:05:37.4059112+00:00 ui-load uia-calls=8211 uia-ms=175 ui-ms=437 gen2=0
+2026-12-31T17:05:37.4655467+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:37.4776960+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:38.1872197+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=446390
+2026-12-31T17:05:38.3382908+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:38.3383400+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:38.3389087+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:38.3389626+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:38.3949655+00:00 ui-load uia-calls=9239 uia-ms=188 ui-ms=369 gen2=1
+2026-12-31T17:05:39.4074203+00:00 ui-load uia-calls=10350 uia-ms=212 ui-ms=313 gen2=1
+key=0x5D hwnd=0xA0322 time=447468
+2026-12-31T17:05:39.4242512+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:39.4242980+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:39.4248932+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:39.4249469+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+key=0x5D hwnd=0xA0322 time=448281
+2026-12-31T17:05:40.2333553+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.2334031+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.2339173+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.2339681+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.4077206+00:00 ui-load uia-calls=7527 uia-ms=204 ui-ms=353 gen2=1
+key=0x1B hwnd=0xA0322 time=448625
+2026-12-31T17:05:40.5783581+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.5784106+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.5804889+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:40.5854837+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.5856339+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0xA0322
+2026-12-31T17:05:40.9518781+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:41.2083542+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:05:41.4066027+00:00 ui-load uia-calls=10456 uia-ms=173 ui-ms=360 gen2=1
+2026-12-31T17:05:41.6771161+00:00 focus queue focus=0x903B0 input=0x20002 active=0xA0322 foreground=0xA0322 popup=0xD03B4 main=0xA0322 cancel=False
+2026-12-31T17:05:41.6890091+00:00 focus question-open setfocus=ok focus=0xD03B4 input=0x20000 active=0xD03B4 foreground=0xD03B4 popup=0xD03B4 main=0xA0322 cancel=False
+2026-12-31T17:05:41.6963461+00:00 focus question-callback waited=7 focus=0xD03B4 input=0x0 active=0xD03B4 foreground=0xD03B4 popup=0xD03B4 main=0xA0322 cancel=False
+2026-12-31T17:05:41.6991376+00:00 focus question-idle focus=0xD03B4 input=0x0 active=0xD03B4 foreground=0xD03B4 popup=0xD03B4 main=0xA0322 cancel=False
+2026-12-31T17:05:42.0730247+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0xA0322 time=450390
+2026-12-31T17:05:42.3948525+00:00 ui-load uia-calls=9707 uia-ms=159 ui-ms=328 gen2=1
+2026-12-31T17:05:42.6445165+00:00 stall priority=ContextIdle waited=206 from=App.Main
+2026-12-31T17:05:43.1583907+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:05:43.3957320+00:00 ui-load uia-calls=6698 uia-ms=130 ui-ms=569 gen2=1
+2026-12-31T17:05:44.2078819+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:05:44.3985195+00:00 ui-load uia-calls=9171 uia-ms=169 ui-ms=358 gen2=1
