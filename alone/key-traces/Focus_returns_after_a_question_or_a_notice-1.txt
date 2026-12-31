@@ -1,0 +1,129 @@
+2026-12-31T15:33:40.4203251+00:00 startup phase=on-startup ms=2604
+2026-12-31T15:33:40.4838996+00:00 startup phase=before-window ms=2667
+2026-12-31T15:33:40.7822858+00:00 startup phase=xaml-done ms=2966
+2026-12-31T15:33:40.8568838+00:00 startup phase=window-built ms=3040
+2026-12-31T15:33:40.8720219+00:00 startup phase=show-called ms=3055
+2026-12-31T15:33:41.0134075+00:00 startup phase=loaded ms=3197
+2026-12-31T15:33:41.0985494+00:00 startup phase=show-returned ms=3282
+2026-12-31T15:33:41.1186722+00:00 stall priority=Input waited=408 from=MainWindow.InitializeComponent
+2026-12-31T15:33:41.1300525+00:00 startup phase=window-shown ms=3313
+2026-12-31T15:33:41.1869634+00:00 startup phase=crash-notice-done ms=3370
+2026-12-31T15:33:41.1873696+00:00 startup phase=questions-waited ms=3371
+2026-12-31T15:33:41.2099149+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T15:33:41.3175560+00:00 startup phase=startup-tabs-done ms=3501
+2026-12-31T15:33:41.3355675+00:00 stall priority=Input waited=297 from=MainWindow.<.ctor>b__574_15
+2026-12-31T15:33:41.3379347+00:00 stall priority=Input waited=290 from=App.OnStartup
+2026-12-31T15:33:41.3383464+00:00 stall priority=Input waited=207 from=MainWindow.ShowBuildAge
+2026-12-31T15:33:41.3660519+00:00 stall priority=Background waited=277 from=App.OnStartup
+2026-12-31T15:33:41.3794765+00:00 stall priority=ContextIdle waited=833 from=MainWindow.InitializeComponent
+2026-12-31T15:33:41.3803243+00:00 stall priority=ContextIdle waited=819 from=MainWindow.InitializeComponent
+2026-12-31T15:33:41.3814875+00:00 stall priority=ContextIdle waited=454 from=MainWindow.BuildStrip
+2026-12-31T15:33:41.4433127+00:00 startup phase=jumplist-done ms=3627
+2026-12-31T15:33:41.4434057+00:00 startup phase=first-idle ms=3627
+2026-12-31T15:33:41.4820982+00:00 ui-load uia-calls=466 uia-ms=12 ui-ms=304 gen2=0
+key=0x5D hwnd=0x10284 time=421968
+2026-12-31T15:33:42.3111791+00:00 startup phase=first-terminal ms=4494
+2026-12-31T15:33:42.3233606+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:33:42.3578284+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:33:42.3801991+00:00 stall priority=Input waited=356 from=App.Main
+2026-12-31T15:33:42.3804418+00:00 stall priority=Input waited=352 from=App.Main
+2026-12-31T15:33:42.3806025+00:00 stall priority=Input waited=351 from=App.Main
+2026-12-31T15:33:42.3807906+00:00 stall priority=Input waited=351 from=App.Main
+2026-12-31T15:33:42.3809924+00:00 stall priority=Inactive waited=351 from=App.Main
+2026-12-31T15:33:42.3855475+00:00 stall priority=Inactive waited=340 from=Overlay.Close
+2026-12-31T15:33:42.3920345+00:00 stall priority=Input waited=214 from=SessionView.set_IsActive
+2026-12-31T15:33:42.3948994+00:00 stall priority=Background waited=369 from=App.Main
+2026-12-31T15:33:42.3954793+00:00 stall priority=ContextIdle waited=369 from=App.Main
+2026-12-31T15:33:42.3959603+00:00 stall priority=ContextIdle waited=357 from=App.Main
+2026-12-31T15:33:42.3961476+00:00 stall priority=ContextIdle waited=318 from=SessionView.InitializeComponent
+2026-12-31T15:33:42.4816204+00:00 ui-load uia-calls=4462 uia-ms=106 ui-ms=448 gen2=0
+2026-12-31T15:33:43.3126588+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+key=0x11 hwnd=0x102B8 time=423531
+2026-12-31T15:33:43.4281161+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.4298272+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x102B8 time=423531
+2026-12-31T15:33:43.4318310+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.4321317+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x57 hwnd=0x102B8 time=423531
+2026-12-31T15:33:43.4328404+00:00 filter keydown key=0x57 decision=pass-app-key scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.4497944+00:00 focus queue focus=0x102B8 input=0x20002 active=0x10284 foreground=0x10284 popup=0x102C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.4623110+00:00 focus question-open setfocus=ok focus=0x102C6 input=0x20000 active=0x102C6 foreground=0x102C6 popup=0x102C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.4640939+00:00 filter keyup key=0x57 decision=to-popup scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.4643902+00:00 filter keyup key=0x10 decision=to-popup scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.4646580+00:00 filter keyup key=0x11 decision=to-popup scrolled=0->0 hwnd=0x102B8
+chord-marker 1
+2026-12-31T15:33:43.4651336+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x102C6
+2026-12-31T15:33:43.4661788+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x102C6
+2026-12-31T15:33:43.4665464+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x102C6
+2026-12-31T15:33:43.4809314+00:00 focus question-callback waited=17 focus=0x102C6 input=0x0 active=0x102C6 foreground=0x102C6 popup=0x102C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.4863399+00:00 focus question-idle focus=0x102C6 input=0x0 active=0x102C6 foreground=0x102C6 popup=0x102C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.4962219+00:00 ui-load uia-calls=133 uia-ms=3 ui-ms=101 gen2=0
+2026-12-31T15:33:43.6483194+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+key=0x11 hwnd=0x102B8 time=423765
+2026-12-31T15:33:43.6676056+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.6679212+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x102B8 time=423765
+2026-12-31T15:33:43.6682035+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.6683659+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x57 hwnd=0x102B8 time=423765
+2026-12-31T15:33:43.6685922+00:00 filter keydown key=0x57 decision=pass-app-key scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.6967287+00:00 focus queue focus=0x102B8 input=0x20002 active=0x10284 foreground=0x10284 popup=0x202C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.7055912+00:00 focus question-open setfocus=ok focus=0x202C6 input=0x20002 active=0x202C6 foreground=0x202C6 popup=0x202C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.7062337+00:00 filter keyup key=0x57 decision=to-popup scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.7063246+00:00 filter keyup key=0x10 decision=to-popup scrolled=0->0 hwnd=0x102B8
+2026-12-31T15:33:43.7063702+00:00 filter keyup key=0x11 decision=to-popup scrolled=0->0 hwnd=0x102B8
+chord-marker 2
+2026-12-31T15:33:43.7065611+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x202C6
+2026-12-31T15:33:43.7067988+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x202C6
+2026-12-31T15:33:43.7069573+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x202C6
+2026-12-31T15:33:43.7208138+00:00 focus question-callback waited=15 focus=0x202C6 input=0x0 active=0x202C6 foreground=0x202C6 popup=0x202C6 main=0x10284 cancel=False
+2026-12-31T15:33:43.7227160+00:00 focus question-idle focus=0x202C6 input=0x0 active=0x202C6 foreground=0x202C6 popup=0x202C6 main=0x10284 cancel=False
+key=0x1B hwnd=0x202C6 time=423953
+2026-12-31T15:33:43.8480117+00:00 filter keydown key=0x1B decision=other-window scrolled=0->0 hwnd=0x202C6
+2026-12-31T15:33:43.8562028+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:33:43.8604731+00:00 filter keyup key=0x1B decision=other-window scrolled=0->0 hwnd=0x202C6
+2026-12-31T15:33:43.8839917+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:33:44.1828909+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x10284 time=424515
+2026-12-31T15:33:44.4194268+00:00 filter keydown key=0x5D decision=other-window scrolled=0->0 hwnd=0x10284
+2026-12-31T15:33:44.4199309+00:00 filter keyup key=0x5D decision=other-window scrolled=0->0 hwnd=0x10284
+2026-12-31T15:33:44.4824780+00:00 ui-load uia-calls=6422 uia-ms=113 ui-ms=298 gen2=0
+2026-12-31T15:33:44.5274720+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:33:44.6356086+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T15:33:44.6399476+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T15:33:44.8979462+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+key=0x11 hwnd=0x1802C0 time=425093
+2026-12-31T15:33:45.0023119+00:00 filter keydown key=0x11 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0024133+00:00 filter keydown key=0x11 decision=pass scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0028256+00:00 wpf key=LeftCtrl decision=pass scrolled=0->0
+key=0x10 hwnd=0x1802C0 time=425109
+2026-12-31T15:33:45.0034334+00:00 filter keydown key=0x10 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0035323+00:00 filter keydown key=0x10 decision=pass scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0039505+00:00 wpf key=LeftShift decision=pass scrolled=0->0
+key=0x57 hwnd=0x1802C0 time=425109
+2026-12-31T15:33:45.0043293+00:00 filter keydown key=0x57 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0043937+00:00 filter keydown key=0x57 decision=pass-app-key scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0225108+00:00 focus queue focus=0x1802C0 input=0x20002 active=0x10284 foreground=0x10284 popup=0x2C02CA main=0x10284 cancel=False
+2026-12-31T15:33:45.0308084+00:00 focus question-open setfocus=ok focus=0x2C02CA input=0x20000 active=0x2C02CA foreground=0x2C02CA popup=0x2C02CA main=0x10284 cancel=False
+2026-12-31T15:33:45.0315467+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0316670+00:00 filter keyup key=0x57 decision=to-popup scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0317188+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0317507+00:00 filter keyup key=0x10 decision=to-popup scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0317824+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x1802C0
+2026-12-31T15:33:45.0318095+00:00 filter keyup key=0x11 decision=to-popup scrolled=0->0 hwnd=0x1802C0
+chord-marker 3
+2026-12-31T15:33:45.0320398+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0320764+00:00 filter keyup key=0x57 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0323198+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0323651+00:00 filter keyup key=0x10 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0325061+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0325362+00:00 filter keyup key=0x11 decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.0363522+00:00 focus question-callback waited=6 focus=0x2C02CA input=0x0 active=0x2C02CA foreground=0x2C02CA popup=0x2C02CA main=0x10284 cancel=False
+2026-12-31T15:33:45.0404482+00:00 focus question-idle focus=0x2C02CA input=0x0 active=0x2C02CA foreground=0x2C02CA popup=0x2C02CA main=0x10284 cancel=False
+key=0x0D hwnd=0x2C02CA time=425296
+2026-12-31T15:33:45.2035898+00:00 filter keydown key=0x0D decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.2036400+00:00 filter keydown key=0x0D decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.2638469+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:33:45.2682389+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T15:33:45.2725280+00:00 filter keyup key=0x0D decision=other-window scrolled=0->0 hwnd=0x2C02CA
+2026-12-31T15:33:45.2904845+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1

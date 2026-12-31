@@ -1,0 +1,35 @@
+2026-12-31T15:33:45.6679410+00:00 startup phase=on-startup ms=254
+2026-12-31T15:33:45.7312217+00:00 startup phase=before-window ms=317
+2026-12-31T15:33:45.9457243+00:00 startup phase=xaml-done ms=532
+2026-12-31T15:33:46.0248655+00:00 startup phase=window-built ms=611
+2026-12-31T15:33:46.0384647+00:00 startup phase=show-called ms=624
+2026-12-31T15:33:46.1807735+00:00 startup phase=loaded ms=767
+2026-12-31T15:33:46.2438679+00:00 startup phase=show-returned ms=830
+2026-12-31T15:33:46.2777739+00:00 stall priority=Input waited=409 from=MainWindow.InitializeComponent
+2026-12-31T15:33:46.2827222+00:00 startup phase=window-shown ms=869
+2026-12-31T15:33:46.3432036+00:00 focus queue focus=0x302C4 input=0x0 active=0x302C4 foreground=0x302C4 popup=0x30288 main=0x302C4 cancel=False
+2026-12-31T15:33:46.3551571+00:00 focus question-open setfocus=ok focus=0x30288 input=0x20002 active=0x30288 foreground=0x30288 popup=0x30288 main=0x302C4 cancel=False
+2026-12-31T15:33:46.3756519+00:00 startup phase=crash-notice-done ms=962
+2026-12-31T15:33:46.4002457+00:00 stall priority=Input waited=200 from=MainWindow.<.ctor>b__574_15
+2026-12-31T15:33:46.4026505+00:00 focus question-callback waited=48 focus=0x30288 input=0x0 active=0x30288 foreground=0x30288 popup=0x30288 main=0x302C4 cancel=False
+2026-12-31T15:33:46.4037504+00:00 stall priority=ContextIdle waited=600 from=MainWindow.InitializeComponent
+2026-12-31T15:33:46.4043718+00:00 stall priority=ContextIdle waited=585 from=MainWindow.InitializeComponent
+2026-12-31T15:33:46.4051342+00:00 stall priority=ContextIdle waited=304 from=MainWindow.BuildStrip
+2026-12-31T15:33:46.4055751+00:00 focus question-idle focus=0x30288 input=0x0 active=0x30288 foreground=0x30288 popup=0x30288 main=0x302C4 cancel=False
+2026-12-31T15:33:46.5135675+00:00 startup phase=questions-waited ms=1099
+2026-12-31T15:33:46.5376711+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T15:33:46.6069778+00:00 startup phase=startup-tabs-done ms=1193
+2026-12-31T15:33:46.7243626+00:00 startup phase=jumplist-done ms=1310
+2026-12-31T15:33:46.7245172+00:00 startup phase=first-idle ms=1310
+2026-12-31T15:33:46.7299610+00:00 ui-load uia-calls=739 uia-ms=15 ui-ms=343 gen2=0
+key=0x5D hwnd=0x302C4 time=427375
+key=0x28 hwnd=0x302C4 time=427703
+2026-12-31T15:33:47.7312779+00:00 ui-load uia-calls=8995 uia-ms=190 ui-ms=246 gen2=0
+key=0x5D hwnd=0x302C4 time=428000
+2026-12-31T15:33:48.6406772+00:00 stall priority=Input waited=274 from=App.Main
+2026-12-31T15:33:48.6410819+00:00 stall priority=Input waited=272 from=Overlay.Close
+2026-12-31T15:33:48.6415566+00:00 stall priority=Inactive waited=270 from=Overlay.Close
+2026-12-31T15:33:48.6913467+00:00 stall priority=Background waited=328 from=App.Main
+2026-12-31T15:33:48.7034030+00:00 stall priority=ContextIdle waited=341 from=App.Main
+2026-12-31T15:33:48.7039759+00:00 stall priority=ContextIdle waited=312 from=SessionView.InitializeComponent
+2026-12-31T15:33:48.7042831+00:00 stall priority=ContextIdle waited=246 from=SessionView.InitializeComponent
