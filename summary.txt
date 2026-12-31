@@ -1,0 +1,28 @@
+processor: AMD EPYC 7763 64-Core Processor
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 1 s
+build: ok in 109 s
+publish: ok in 34 s
+GlitchPipe.exe: 78413485 bytes
+build: ready in 146 s
+  wsl-import: ok in 9 s
+  up: ok in 16 s
+  linux: ready in 26 s
+linux: exit code 0
+setup, both at once: 146 s
+
+ssh: 142 tests, 142 passed, 0 FAILED, 0 skipped, 241 s, exit code 0
+  slowest:
+    00:00:15.837 A_program_that_stops_reading_keeps_its_tab
+    00:00:15.638 A_cut_copy_leaves_no_whole_file
+    00:00:14.451 A_cut_upload_continues_where_it_stopped
+    00:00:11.230 A_stopped_queue_is_empty
+    00:00:10.453 Moving_and_deleting
+
+steps:
+  code: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  setup: success
+  ssh: success
