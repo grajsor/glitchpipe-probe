@@ -1,0 +1,61 @@
+processor: Intel(R) Xeon(R) 6973P-C
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 70 s
+build: ok in 88 s
+publish: ok in 22 s
+GlitchPipe.exe: 78413614 bytes
+build: ready in 180 s
+  wsl-install: ok in 31 s
+  wsl-setup: ok in 75 s
+  up: ok in 41 s
+  linux: ready in 148 s
+linux: exit code 0
+setup, both at once: 180 s
+
+=== drag-medium-1, screen 0: 1920 x 1080, 32 bit; Mandatory Label\Medium Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+drag-medium-1: 1 tests, 0 passed, 1 FAILED, 0 skipped, 78 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:15.720 Files_drag_between_the_panes
+  drag-medium-1: dotnet test ended with 1
+
+=== drag-high-1, screen 0: 1920 x 1080, 32 bit; Mandatory Label\High Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+drag-high-1: 1 tests, 1 passed, 0 FAILED, 0 skipped, 24 s, exit code 0
+  slowest:
+    00:00:22.362 Files_drag_between_the_panes
+
+=== drag-medium-2, screen 0: 1920 x 1080, 32 bit; Mandatory Label\Medium Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+drag-medium-2: 1 tests, 0 passed, 1 FAILED, 0 skipped, 72 s, exit code 1
+  Failed Files_drag_between_the_panes: Test method Ssh.Tests.AcceptanceTests.Files_drag_between_the_panes threw exception: / System.TimeoutException: timed out after 60 s waiting for the dragged server files arrive
+  slowest:
+    00:01:10.389 Files_drag_between_the_panes
+  drag-medium-2: dotnet test ended with 1
+
+=== drag-high-2, screen 0: 1920 x 1080, 32 bit; Mandatory Label\High Mandatory Level:(NW)
+  window: explorer (high) ''
+  window: WindowsTerminal (high) 'C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent'
+  window: wslsettings (high) 'Welcome to Windows Subsystem for Linux'
+
+drag-high-2: 1 tests, 1 passed, 0 FAILED, 0 skipped, 22 s, exit code 0
+  slowest:
+    00:00:20.763 Files_drag_between_the_panes
+
+steps:
+  code: success
+  d1_high: success
+  d1_medium: failure
+  d2_high: success
+  d2_medium: failure
+  setup: success
