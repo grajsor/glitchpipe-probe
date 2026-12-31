@@ -1,15 +1,8 @@
-# The third look at GitHub's free Windows machines. Replaces
-# .github/workflows/probe.yml in the throwaway repository. No secret; the only
-# action is GitHub's own cache.
-#
-# causes: why two window tests always fail there. Both run four ways: as
-#         administrator and as an ordinary user, with GitHub's own windows on
-#         the desktop and without them.
-# cold:   Linux and the build at the same time, and what they made put aside.
-# warm:   the same with those things ready, as a second run would have them.
-#
-# A green run means only that the probe got to its end. The answers are in the
-# branches results-causes1 and -2, results-cold, results-warm1 and -2.
+# The fourth look at GitHub's free Windows machines, a small one: does the drag
+# test pass once the app has the same rights as Explorer there, and does the
+# focus test fail again after the tests that came before it in the second probe?
+# No secret, nobody else's actions. The answers are in the branches
+# results-drag, results-focus-medium and results-focus-high.
 name: probe
 
 on:
@@ -445,57 +438,31 @@ env:
         }
     }
 
-    function Invoke-Experiment([string]$Name, [switch]$OrdinaryUser) {
+    # build.ps1 marks the exe Medium, an ordinary user's rights; all else there runs High.
+    function Invoke-Experiment([string]$Name, [string]$Rights, [string[]]$Tests) {
         $folder = Join-Path $results $Name
         New-Item -ItemType Directory -Force "$folder\key-traces" | Out-Null
+        Set-Location $code
+        icacls GlitchPipe.exe /setintegritylevel $Rights | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "icacls could not set $Rights" }
         Say ''
-        Say "=== $Name, screen $([Probe.Native]::SetMode(1920, 1080)): $([Probe.Native]::Mode())"
+        Say "=== $Name, screen $([Probe.Native]::SetMode(1920, 1080)): $([Probe.Native]::Mode()); $((icacls GlitchPipe.exe) -match 'Mandatory' | ForEach-Object Trim)"
         Show-Windows
-        $filter = 'TestCategory=Acceptance&(Name=Files_drag_between_the_panes|Name=Focus_returns_after_a_question_or_a_notice)'
-        $work = @"
-    Set-WindowTestEnvironment
-    `$env:SSH_KEY_TRACE_DIR = '$folder\key-traces'
-    `$env:SSH_DRAG_TRACE = '$folder\drag.txt'
-    Say "rights of the tests: `$([Probe.Native]::Rights(`$PID))"
-    try { Invoke-Tests '$Name' '$filter' } catch { Say "  `$(`$_.Exception.Message)" }
-    "@
+        Set-WindowTestEnvironment
+        $env:SSH_KEY_TRACE_DIR = "$folder\key-traces"
+        $env:SSH_DRAG_TRACE = "$folder\drag.txt"
         $watcher = Start-Watcher $folder
-        try {
-            if (-not $OrdinaryUser) { Invoke-Expression $work; return }
-            # Windows' task scheduler gives the same user without the administrator's rights.
-            $file = Join-Path $env:USERPROFILE "$Name.ps1"
-            $done = Join-Path $folder 'done.txt'
-            $kept = foreach ($variable in 'PATH', 'TEMP', 'TMP', 'DOTNET_NOLOGO', 'DOTNET_CLI_TELEMETRY_OPTOUT') {
-                "`$env:$variable = '" + [Environment]::GetEnvironmentVariable($variable).Replace("'", "''") + "'"
-            }
-            [IO.File]::WriteAllText($file, "try {`n" + ($kept -join "`n") + "`n. '$file.helpers.ps1'`n$work`n}`ncatch { `$_ | Out-File '$folder\task-error.txt' }`nfinally { 'done' | Out-File '$done' }`n")
-            [IO.File]::WriteAllText("$file.helpers.ps1", $env:HELPERS)
-            $pwsh = (Get-Process -Id $PID).Path
-            $action = New-ScheduledTaskAction -Execute conhost.exe -Argument "--headless `"$pwsh`" -NoProfile -ExecutionPolicy Bypass -File `"$file`""
-            $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
-            $null = Register-ScheduledTask -TaskName $Name -Action $action -Principal $who -Settings (New-ScheduledTaskSettingsSet -Priority 4) -Force
-            Start-ScheduledTask -TaskName $Name
-            $wait = [Diagnostics.Stopwatch]::StartNew()
-            while (-not (Test-Path $done) -and $wait.Elapsed.TotalMinutes -lt 8) { Start-Sleep 1 }
-            if (-not (Test-Path $done)) { Say "${Name}: NOT DONE after 8 minutes; the task's result is $((Get-ScheduledTaskInfo -TaskName $Name).LastTaskResult)" }
-            if (Test-Path "$folder\task-error.txt") { Say "${Name}: $(Get-Content "$folder\task-error.txt" -Raw)" }
-        }
-        finally {
-            $watcher | Stop-Job -PassThru | Remove-Job -Force
-        }
+        try { Invoke-Tests $Name ('TestCategory=Acceptance&(Name=' + ($Tests -join '|Name=') + ')') }
+        catch { Say "  $($_.Exception.Message)" }
+        finally { $watcher | Stop-Job -PassThru | Remove-Job -Force }
     }
 
 jobs:
-  causes:
-    name: causes, machine ${{ matrix.machine }}
+  drag:
     runs-on: windows-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        machine: [1, 2]
+    timeout-minutes: 60
     env:
-      RESULTS_NAME: causes${{ matrix.machine }}
+      RESULTS_NAME: drag
     steps:
       - name: Get the code
         id: code
@@ -516,67 +483,41 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:SETUP
 
-      - name: As administrator, the desktop as it is
-        id: admin
+      - name: The drag test, app Medium, 1
+        id: d1_medium
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:EXPERIMENT
-          Invoke-Experiment 'admin'
+          Invoke-Experiment 'drag-medium-1' 'Medium' 'Files_drag_between_the_panes'
 
-      - name: As an ordinary user, the desktop as it is
-        id: user
+      - name: The drag test, app High, 1
+        id: d1_high
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:EXPERIMENT
-          Invoke-Experiment 'user' -OrdinaryUser
+          Invoke-Experiment 'drag-high-1' 'High' 'Files_drag_between_the_panes'
 
-      - name: Clear the desktop
-        id: clear
+      - name: The drag test, app Medium, 2
+        id: d2_medium
         continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say ''
-          # "Welcome to WSL" goes; GitHub's own console has to live on, out of the way.
-          Get-Process wslsettings -ErrorAction Ignore | Stop-Process -Force
-          (New-Object -ComObject Shell.Application).MinimizeAll()
-          Start-Sleep 2
-          $front = [Probe.Native]::GetForegroundWindow()
-          Say "desktop cleared; in front: $((Get-Process -Id ([Probe.Native]::ProcessOf($front))).ProcessName) '$([Probe.Native]::Title($front))'"
-          Ask 'picture' { Save-Picture 'cleared' }
-
-      - name: As administrator, the desktop cleared
-        id: admin_clear
-        continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:EXPERIMENT
-          Invoke-Experiment 'admin-clear'
+          Invoke-Experiment 'drag-medium-2' 'Medium' 'Files_drag_between_the_panes'
 
-      - name: As an ordinary user, the desktop cleared
-        id: user_clear
+      - name: The drag test, app High, 2
+        id: d2_high
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:EXPERIMENT
-          Invoke-Experiment 'user-clear' -OrdinaryUser
-
-      - name: What Windows says of refused calls
-        id: refused
-        if: always()
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say ''
-          Ask 'DCOM events' {
-              Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-DistributedCOM' } -MaxEvents 20 |
-                  ForEach-Object { "$($_.TimeCreated.ToUniversalTime().ToString('HH:mm:ss')) $($_.Id) $(($_.Message -split '\r?\n' | Where-Object { $_ }) -join ' ')" }
-          }
+          Invoke-Experiment 'drag-high-2' 'High' 'Files_drag_between_the_panes'
 
       - name: Publish the results
         if: always()
@@ -587,80 +528,17 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:PUBLISH
 
-  cold:
-    runs-on: windows-latest
-    timeout-minutes: 60
-    env:
-      RESULTS_NAME: cold
-      KEEP_IMAGE: '1'
-    steps:
-      - name: Get the code
-        id: code
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
-          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
-          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
-          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
-          Get-Code
-
-      - name: Linux and the build at once
-        id: setup
-        continue-on-error: true
-        timeout-minutes: 30
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:SETUP
-
-      - name: Our SSH.NET build, put aside
-        id: save_sshnet
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: NuGet's packages, put aside
-        id: save_nuget
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: The ready-made Ubuntu, put aside
-        id: save_ubuntu
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
-
-  warm:
-    name: warm, machine ${{ matrix.machine }}
-    needs: cold
-    if: always()
+  focus:
+    name: focus, app ${{ matrix.rights }}
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        machine: [1, 2]
+        rights: [medium, high]
     env:
-      RESULTS_NAME: warm${{ matrix.machine }}
+      RIGHTS: ${{ matrix.rights }}
+      RESULTS_NAME: focus-${{ matrix.rights }}
     steps:
       - name: Get the code
         id: code
@@ -673,33 +551,6 @@ jobs:
           Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
           Get-Code
 
-      - name: Our SSH.NET build, fetched
-        id: restore_sshnet
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\glitchpipe\external\sshnet\packages
-          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: NuGet's packages, fetched
-        id: restore_nuget
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: ~\.nuget\packages
-          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: The ready-made Ubuntu, fetched
-        id: restore_ubuntu
-        continue-on-error: true
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
-        with:
-          path: C:\wsl-ready
-          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Linux and the build at once
         id: setup
         continue-on-error: true
@@ -708,15 +559,26 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:SETUP
 
-      - name: SSH tests
-        id: ssh
+      - name: The focus test alone
+        id: alone
         continue-on-error: true
-        timeout-minutes: 20
-        env:
-          SSH_FIXTURE_UP: '1'
+        timeout-minutes: 15
         run: |
           Invoke-Expression $env:HELPERS
-          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'alone' $env:RIGHTS 'Focus_returns_after_a_question_or_a_notice'
+
+      - name: After the tests that came before it
+        id: part3
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:EXPERIMENT
+          # The same part of the tests, on the same commit, as in the second probe.
+          $names = @((Invoke-WebRequest "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/results-w3-r1/mine.txt").Content -split '\r?\n' | Where-Object { $_ })
+          if ($names.Count -ne 32 -or $names -notcontains 'Focus_returns_after_a_question_or_a_notice') { throw "not the part expected: $($names.Count) names" }
+          Invoke-Experiment 'part3' $env:RIGHTS $names
 
       - name: Publish the results
         if: always()
