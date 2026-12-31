@@ -1,0 +1,447 @@
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2222 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2222.
+debug1: Forked child 6088.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 49288 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 49288
+debug1: child_close: enter
+debug1: child_reap: preauth child 6088 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
+debug1: Received SIGHUP; waiting for children
+Received SIGHUP; restarting.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2222 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2222.
+debug1: Forked child 6272.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 39316 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 39316
+debug1: child_close: enter
+debug1: child_reap: preauth child 6272 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
+debug1: Forked child 6273.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 39324 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 2775
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 4294967296 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 4294967296 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: userauth-request for user sshtest service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: PAM: initializing for "sshtest" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "127.0.0.1"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user sshtest service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: trying public key file /home/sshtest/.ssh/authorized_keys
+debug1: fd 8 clearing O_NONBLOCK
+debug1: /home/sshtest/.ssh/authorized_keys:1: matching key found: ED25519 SHA256:i+295vPzt7Ha44wyrZcb56tuAhZzRFENIzQMwgwFk0s
+debug1: /home/sshtest/.ssh/authorized_keys:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key ED25519 SHA256:i+295vPzt7Ha44wyrZcb56tuAhZzRFENIzQMwgwFk0s found at /home/sshtest/.ssh/authorized_keys:1
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+debug1: do_pam_account: called
+Accepted publickey for sshtest from 127.0.0.1 port 39324 ssh2: ED25519 SHA256:i+295vPzt7Ha44wyrZcb56tuAhZzRFENIzQMwgwFk0s
+debug1: monitor_child_preauth: user sshtest authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+debug1: child_close: enter (forcing)
+User child is on pid 6301
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1001/1001
+debug1: rekey in after 4294967296 blocks
+debug1: rekey out after 4294967296 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 1 win 1048576 max 65536
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/10
+debug1: server_input_channel_req: channel 0 request env reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req env
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/10 for sshtest from 127.0.0.1 port 39324 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+debug1: server_input_global_request: rtype keepalive@openssh.com want_reply 1
+Connection closed by 127.0.0.1 port 39324
+debug1: channel 0: free: server-session, nchannels 1
+Close session: user sshtest from 127.0.0.1 port 39324 id 0
+debug1: do_cleanup
+debug1: temporarily_use_uid: 1001/1001 (e=1001/1001)
+debug1: session_by_tty: session 0 tty /dev/pts/10
+debug1: session_pty_cleanup2: session 0 release /dev/pts/10
+debug1: restore_uid: (unprivileged)
+Transferred: sent 3984, received 2576 bytes
+syslogin_perform_logout: logout() returned an error
+Closing connection to 127.0.0.1 port 39324
+debug1: PAM: cleanup
+debug1: PAM: closing session
+debug1: PAM: deleting credentials
+debug1: Forked child 6345.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 54632 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 2775
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 4294967296 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 4294967296 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: userauth-request for user sshtest service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: PAM: initializing for "sshtest" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "127.0.0.1"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user sshtest service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: trying public key file /home/sshtest/.ssh/authorized_keys
+debug1: fd 8 clearing O_NONBLOCK
+debug1: /home/sshtest/.ssh/authorized_keys:4: matching key found: ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo
+debug1: /home/sshtest/.ssh/authorized_keys:4: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo found at /home/sshtest/.ssh/authorized_keys:4
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+debug1: do_pam_account: called
+Accepted publickey for sshtest from 127.0.0.1 port 54632 ssh2: ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo
+debug1: monitor_child_preauth: user sshtest authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+debug1: child_close: enter (forcing)
+User child is on pid 6406
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1001/1001
+debug1: rekey in after 4294967296 blocks
+debug1: rekey out after 4294967296 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 1 win 1048576 max 65536
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/10
+debug1: server_input_channel_req: channel 0 request env reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req env
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/10 for sshtest from 127.0.0.1 port 54632 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+debug1: server_input_global_request: rtype keepalive@openssh.com want_reply 1
+mm_reap: child terminated by signal 9
+debug1: do_cleanup
+debug1: PAM: cleanup
+debug1: PAM: closing session
+debug1: PAM: deleting credentials
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: session_pty_cleanup2: session 0 release /dev/pts/10
+syslogin_perform_logout: logout() returned an error
+debug1: audit_event: unhandled event 12
+debug1: Forked child 6444.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 49848 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 2775
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 4294967296 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 4294967296 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: userauth-request for user sshtest service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: PAM: initializing for "sshtest" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "127.0.0.1"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user sshtest service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: trying public key file /home/sshtest/.ssh/authorized_keys
+debug1: fd 8 clearing O_NONBLOCK
+debug1: /home/sshtest/.ssh/authorized_keys:4: matching key found: ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo
+debug1: /home/sshtest/.ssh/authorized_keys:4: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo found at /home/sshtest/.ssh/authorized_keys:4
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+debug1: do_pam_account: called
+Accepted publickey for sshtest from 127.0.0.1 port 49848 ssh2: ED25519 SHA256:qJ3gBInHkys10VK6+S4TFOf3SMTcdu30s34c0TkTrGo
+debug1: monitor_child_preauth: user sshtest authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+debug1: child_close: enter (forcing)
+User child is on pid 6481
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1001/1001
+debug1: rekey in after 4294967296 blocks
+debug1: rekey out after 4294967296 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 1 win 1048576 max 65536
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/10
+debug1: server_input_channel_req: channel 0 request env reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req env
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/10 for sshtest from 127.0.0.1 port 49848 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+debug1: server_input_global_request: rtype keepalive@openssh.com want_reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_close_by_channel: channel 0 child 6482
+debug1: session_close_by_channel: channel 0: has child, ttyfd 11
+debug1: session_by_tty: session 0 tty /dev/pts/10
+debug1: session_pty_cleanup2: session 0 release /dev/pts/10
+syslogin_perform_logout: logout() returned an error
+debug1: session_by_channel: session 0 channel 0
+debug1: session_close_by_channel: channel 0 child 6482
+debug1: session_close_by_channel: channel 0: has child, ttyfd -1
+debug1: Received SIGCHLD.
+debug1: session_by_pid: pid 6482
+debug1: session_exit_message: session 0 channel 0 pid 6482 signal 1
+debug1: session_exit_message: release channel 0
+debug1: session_by_channel: session 0 channel 0
+debug1: session_close_by_channel: channel 0 child 0
+Close session: user sshtest from 127.0.0.1 port 49848 id 0
+debug1: channel 0: free: server-session, nchannels 1
+Received disconnect from 127.0.0.1 port 49848:11: Connection terminated by the client.
+Disconnected from user sshtest 127.0.0.1 port 49848
+debug1: do_cleanup
+debug1: temporarily_use_uid: 1001/1001 (e=1001/1001)
+debug1: restore_uid: (unprivileged)
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: PAM: cleanup
+debug1: PAM: closing session
+debug1: PAM: deleting credentials
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: audit_event: unhandled event 12
+debug1: Forked child 6504.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 49856 on 127.0.0.1 port 2222 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 2775
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 4294967296 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 4294967296 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: userauth-request for user sshtest service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: PAM: initializing for "sshtest" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "127.0.0.1"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user sshtest service ssh-connection method password [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: PAM: password authentication accepted for sshtest
+debug1: do_pam_account: called
+Accepted password for sshtest from 127.0.0.1 port 49856 ssh2
+debug1: monitor_child_preauth: user sshtest authenticated by privileged process
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+debug1: child_close: enter (forcing)
+User child is on pid 6534
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1001/1001
+debug1: rekey in after 4294967296 blocks
+debug1: rekey out after 4294967296 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 1 win 1048576 max 65536
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/10
+debug1: server_input_channel_req: channel 0 request env reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req env
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/10 for sshtest from 127.0.0.1 port 49856 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+debug1: server_input_global_request: rtype keepalive@openssh.com want_reply 1
+debug1: Received SIGCHLD.
+debug1: session_by_pid: pid 6535
+debug1: session_exit_message: session 0 channel 0 pid 6535 exit 0
+debug1: session_exit_message: release channel 0
+debug1: session_by_tty: session 0 tty /dev/pts/10
+debug1: session_pty_cleanup2: session 0 release /dev/pts/10
+syslogin_perform_logout: logout() returned an error
+debug1: session_by_channel: session 0 channel 0
+debug1: session_close_by_channel: channel 0 child 0
+Close session: user sshtest from 127.0.0.1 port 49856 id 0
+debug1: channel 0: free: server-session, nchannels 1
+Received disconnect from 127.0.0.1 port 49856:11: Connection terminated by the client.
+Disconnected from user sshtest 127.0.0.1 port 49856
+debug1: do_cleanup
+debug1: temporarily_use_uid: 1001/1001 (e=1001/1001)
+debug1: restore_uid: (unprivileged)
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: PAM: cleanup
+debug1: PAM: closing session
+debug1: PAM: deleting credentials
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: audit_event: unhandled event 12
