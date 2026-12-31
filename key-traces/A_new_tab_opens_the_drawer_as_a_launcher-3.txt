@@ -1,0 +1,68 @@
+2026-12-31T17:47:49.4073755+00:00 startup phase=on-startup ms=212
+2026-12-31T17:47:49.4689931+00:00 startup phase=before-window ms=273
+2026-12-31T17:47:49.6296974+00:00 startup phase=xaml-done ms=434
+2026-12-31T17:47:49.6802380+00:00 startup phase=window-built ms=485
+2026-12-31T17:47:49.6946951+00:00 startup phase=show-called ms=499
+2026-12-31T17:47:49.8052362+00:00 startup phase=loaded ms=610
+2026-12-31T17:47:49.8559867+00:00 startup phase=show-returned ms=660
+2026-12-31T17:47:49.8760003+00:00 stall priority=Input waited=296 from=MainWindow.InitializeComponent
+2026-12-31T17:47:49.9530902+00:00 startup phase=window-shown ms=757
+2026-12-31T17:47:50.0087591+00:00 startup phase=crash-notice-done ms=813
+2026-12-31T17:47:50.0090869+00:00 startup phase=questions-waited ms=813
+2026-12-31T17:47:50.0293135+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:47:50.0798782+00:00 startup phase=startup-tabs-done ms=884
+2026-12-31T17:47:50.0829786+00:00 stall priority=Input waited=259 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:47:50.0856450+00:00 stall priority=Input waited=252 from=App.OnStartup
+2026-12-31T17:47:50.1057677+00:00 stall priority=Background waited=257 from=App.OnStartup
+2026-12-31T17:47:50.1107731+00:00 stall priority=ContextIdle waited=577 from=MainWindow.InitializeComponent
+2026-12-31T17:47:50.1112983+00:00 stall priority=ContextIdle waited=564 from=MainWindow.InitializeComponent
+2026-12-31T17:47:50.1125196+00:00 stall priority=ContextIdle waited=371 from=MainWindow.BuildStrip
+2026-12-31T17:47:50.4680151+00:00 ui-load uia-calls=24 uia-ms=1 ui-ms=162 gen2=0
+2026-12-31T17:47:50.5137268+00:00 startup phase=jumplist-done ms=1318
+2026-12-31T17:47:50.5138823+00:00 startup phase=first-idle ms=1318
+key=0x0D hwnd=0x80258 time=302640
+2026-12-31T17:47:50.8944306+00:00 startup phase=first-terminal ms=1699
+2026-12-31T17:47:50.9006792+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:47:50.9190985+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:47:50.9733373+00:00 stall priority=Inactive waited=287 from=App.Main
+2026-12-31T17:47:50.9736010+00:00 stall priority=Input waited=291 from=App.Main
+2026-12-31T17:47:50.9737473+00:00 stall priority=Inactive waited=266 from=Overlay.Close
+2026-12-31T17:47:50.9855113+00:00 stall priority=Background waited=275 from=MainWindow.OnDrawerClosed
+2026-12-31T17:47:50.9859734+00:00 stall priority=ContextIdle waited=292 from=SessionDrawer.ShowLayouts
+2026-12-31T17:47:50.9865334+00:00 stall priority=ContextIdle waited=292 from=SessionDrawer.ShowLayouts
+2026-12-31T17:47:50.9870133+00:00 stall priority=ContextIdle waited=212 from=SessionView.InitializeComponent
+2026-12-31T17:47:51.4502026+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:47:51.4689860+00:00 ui-load uia-calls=3913 uia-ms=72 ui-ms=650 gen2=0
+2026-12-31T17:47:51.7342151+00:00 drawer-place Group desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:47:51.8650755+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:47:51.9456339+00:00 drawer-place Group desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:47:52.0043608+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.0057752+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.0063450+00:00 filter char char=printable decision=other-window scrolled=0->0 hwnd=0x80258
+key=0x0D hwnd=0x80258 time=303953
+2026-12-31T17:47:52.0070227+00:00 filter keydown key=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.0090560+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.0091635+00:00 filter keyup key=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.4682933+00:00 ui-load uia-calls=2654 uia-ms=41 ui-ms=373 gen2=0
+key=0x0D hwnd=0x80258 time=304796
+2026-12-31T17:47:52.8417804+00:00 filter keydown key=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.8437802+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:47:52.9023162+00:00 filter char char=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.9024683+00:00 filter keyup key=0x0D decision=other-window scrolled=0->0 hwnd=0x80258
+2026-12-31T17:47:52.9748670+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:47:52.9791114+00:00 startup phase=restore-connects ms=3783
+2026-12-31T17:47:52.9829155+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:47:52.9865613+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:47:53.2570319+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:47:53.3805764+00:00 drawer-place Group desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:47:53.4620880+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:47:53.4675210+00:00 ui-load uia-calls=5713 uia-ms=90 ui-ms=278 gen2=0
+2026-12-31T17:47:53.6646959+00:00 stall priority=Input waited=205 from=Overlay.Close
+2026-12-31T17:47:53.6650176+00:00 stall priority=Inactive waited=203 from=Overlay.Close
+2026-12-31T17:47:53.6694696+00:00 stall priority=Input waited=208 from=SessionView.FocusTerminal
+2026-12-31T17:47:53.6996912+00:00 stall priority=Background waited=243 from=App.Main
+2026-12-31T17:47:53.7207303+00:00 stall priority=ContextIdle waited=264 from=App.Main
+2026-12-31T17:47:53.7212085+00:00 stall priority=ContextIdle waited=255 from=SessionView.InitializeComponent
+2026-12-31T17:47:54.4694947+00:00 ui-load uia-calls=1144 uia-ms=11 ui-ms=247 gen2=0
+2026-12-31T17:47:55.4680928+00:00 ui-load uia-calls=29 uia-ms=0 ui-ms=67 gen2=0
+2026-12-31T17:47:56.4671731+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=1 gen2=0
