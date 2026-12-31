@@ -1,0 +1,48 @@
+2026-12-31T17:04:08.4727877+00:00 startup phase=on-startup ms=2177
+2026-12-31T17:04:08.5341588+00:00 startup phase=before-window ms=2238
+2026-12-31T17:04:08.8732890+00:00 startup phase=xaml-done ms=2577
+2026-12-31T17:04:08.9536176+00:00 startup phase=window-built ms=2657
+2026-12-31T17:04:08.9676702+00:00 startup phase=show-called ms=2671
+2026-12-31T17:04:09.1087802+00:00 startup phase=loaded ms=2813
+2026-12-31T17:04:09.2296745+00:00 startup phase=show-returned ms=2933
+2026-12-31T17:04:09.2479958+00:00 stall priority=Input waited=453 from=MainWindow.InitializeComponent
+2026-12-31T17:04:09.2704528+00:00 startup phase=window-shown ms=2974
+2026-12-31T17:04:09.3207287+00:00 startup phase=crash-notice-done ms=3024
+2026-12-31T17:04:09.3211237+00:00 startup phase=questions-waited ms=3025
+2026-12-31T17:04:09.3441268+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:04:09.5117601+00:00 startup phase=startup-tabs-done ms=3215
+2026-12-31T17:04:09.5273512+00:00 stall priority=Input waited=397 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:04:09.5297770+00:00 stall priority=Input waited=387 from=App.OnStartup
+2026-12-31T17:04:09.5303853+00:00 stall priority=Input waited=258 from=MainWindow.ShowBuildAge
+2026-12-31T17:04:09.5390089+00:00 ui-load uia-calls=2 uia-ms=0 ui-ms=256 gen2=0
+2026-12-31T17:04:09.5702919+00:00 stall priority=Background waited=352 from=App.OnStartup
+2026-12-31T17:04:09.5777106+00:00 stall priority=ContextIdle waited=982 from=MainWindow.InitializeComponent
+2026-12-31T17:04:09.5785889+00:00 stall priority=ContextIdle waited=969 from=MainWindow.InitializeComponent
+2026-12-31T17:04:09.5795019+00:00 stall priority=ContextIdle waited=558 from=MainWindow.BuildStrip
+2026-12-31T17:04:09.6394743+00:00 startup phase=jumplist-done ms=3343
+2026-12-31T17:04:09.6396046+00:00 startup phase=first-idle ms=3343
+key=0x5D hwnd=0x202CA time=426390
+2026-12-31T17:04:10.5455439+00:00 ui-load uia-calls=8714 uia-ms=177 ui-ms=306 gen2=0
+key=0x5D hwnd=0x202CA time=427484
+2026-12-31T17:04:11.5330840+00:00 ui-load uia-calls=9089 uia-ms=170 ui-ms=334 gen2=0
+2026-12-31T17:04:12.5336158+00:00 ui-load uia-calls=8802 uia-ms=186 ui-ms=395 gen2=0
+key=0x12 hwnd=0x202CA time=428500
+key=0x26 hwnd=0x202CA time=428500
+chord-marker 1
+key=0x12 hwnd=0x202CA time=429031
+key=0x26 hwnd=0x202CA time=429031
+chord-marker 2
+key=0x12 hwnd=0x202CA time=429125
+key=0x26 hwnd=0x202CA time=429125
+chord-marker 3
+key=0x12 hwnd=0x202CA time=429203
+key=0x28 hwnd=0x202CA time=429203
+chord-marker 4
+2026-12-31T17:04:13.3798916+00:00 stall priority=Input waited=304 from=App.Main
+2026-12-31T17:04:13.3801629+00:00 stall priority=Input waited=304 from=App.Main
+2026-12-31T17:04:13.3805733+00:00 stall priority=Input waited=273 from=SessionDrawer.UpdateRows
+2026-12-31T17:04:13.3807115+00:00 stall priority=Inactive waited=220 from=App.Main
+2026-12-31T17:04:13.3808912+00:00 stall priority=Background waited=272 from=SessionDrawer.UpdateRows
+2026-12-31T17:04:13.3822043+00:00 stall priority=ContextIdle waited=285 from=SessionDrawer.ShowLayouts
+2026-12-31T17:04:13.3826743+00:00 stall priority=ContextIdle waited=286 from=SessionDrawer.ShowLayouts
+2026-12-31T17:04:13.3828613+00:00 stall priority=ApplicationIdle waited=286 from=JumpListBuilder.RequestRefresh
