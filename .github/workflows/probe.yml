@@ -1,10 +1,15 @@
-# The second look at GitHub's free Windows machines: every window test, split
-# over six machines, and all of that three times at once. Does each test pass
-# there, and every time? Replaces .github/workflows/probe.yml in the throwaway
-# repository. It uses no secret and nobody else's actions.
+# The third look at GitHub's free Windows machines. Replaces
+# .github/workflows/probe.yml in the throwaway repository. No secret; the only
+# action is GitHub's own cache.
 #
-# A green run means only that the probe got to its end. The answer is in the
-# branch results-all, in summary.txt; each machine's own is results-w<part>-r<round>.
+# causes: why two window tests always fail there. Both run four ways: as
+#         administrator and as an ordinary user, with GitHub's own windows on
+#         the desktop and without them.
+# cold:   Linux and the build at the same time, and what they made put aside.
+# warm:   the same with those things ready, as a second run would have them.
+#
+# A green run means only that the probe got to its end. The answers are in the
+# branches results-causes1 and -2, results-cold, results-warm1 and -2.
 name: probe
 
 on:
@@ -24,7 +29,6 @@ env:
   CODE_URL: https://github.com/grajsor/glitchpipe.git
   # One commit for every machine, also when master moves meanwhile.
   CODE_COMMIT: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f
-  PARTS: '6'
   WSL_UTF8: '1'
   DOTNET_NOLOGO: '1'
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -189,6 +193,40 @@ env:
             [DllImport("user32.dll")] static extern IntPtr GetProcessWindowStation();
             [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformationW(IntPtr which, int index, StringBuilder text, int bytes, out int needed);
             [DllImport("kernel32.dll")] public static extern uint WTSGetActiveConsoleSessionId();
+            [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out int process);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowTextW(IntPtr window, StringBuilder text, int length);
+            [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access, bool inherit, int process);
+            [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
+            [DllImport("advapi32.dll")] static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+            [DllImport("advapi32.dll")] static extern bool GetTokenInformation(IntPtr token, int which, IntPtr buffer, int bytes, out int needed);
+            [DllImport("advapi32.dll")] static extern IntPtr GetSidSubAuthority(IntPtr sid, int index);
+            [DllImport("advapi32.dll")] static extern IntPtr GetSidSubAuthorityCount(IntPtr sid);
+
+            public static int ProcessOf(IntPtr window) { int process; GetWindowThreadProcessId(window, out process); return process; }
+
+            public static string Title(IntPtr window) { var text = new StringBuilder(200); GetWindowTextW(window, text, 200); return text.ToString(); }
+
+            // The integrity level: high is an administrator's, medium an ordinary user's.
+            public static string Rights(int id)
+            {
+                IntPtr process = OpenProcess(0x1000, false, id), token;
+                if (process == IntPtr.Zero) return "unknown";
+                try
+                {
+                    if (!OpenProcessToken(process, 8, out token)) return "unknown";
+                    IntPtr buffer = Marshal.AllocHGlobal(256);
+                    try
+                    {
+                        int needed;
+                        if (!GetTokenInformation(token, 25, buffer, 256, out needed)) return "unknown";
+                        IntPtr sid = Marshal.ReadIntPtr(buffer);
+                        int level = Marshal.ReadInt32(GetSidSubAuthority(sid, Marshal.ReadByte(GetSidSubAuthorityCount(sid)) - 1));
+                        return level >= 0x4000 ? "system" : level >= 0x3000 ? "high" : level >= 0x2000 ? "medium" : "low";
+                    }
+                    finally { Marshal.FreeHGlobal(buffer); CloseHandle(token); }
+                }
+                finally { CloseHandle(process); }
+            }
             [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode)] static extern bool WTSQuerySessionInformationW(IntPtr server, int session, int which, out IntPtr buffer, out int bytes);
             [DllImport("wtsapi32.dll")] static extern void WTSFreeMemory(IntPtr memory);
 
@@ -279,22 +317,185 @@ env:
     git config user.email probe@example.invalid
     git add -A
     git commit -q -m "run $env:GITHUB_RUN_ID"
-    git -c "http.extraheader=AUTHORIZATION: basic $login" push -q --force "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
-    if ($LASTEXITCODE -ne 0) { throw "the results could not be pushed ($LASTEXITCODE)" }
+    foreach ($try in 1..5) {
+        git -c "http.extraheader=AUTHORIZATION: basic $login" push -q --force "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" "HEAD:refs/heads/$branch"
+        if ($LASTEXITCODE -eq 0) { break }
+        if ($try -eq 5) { throw "the results could not be pushed ($LASTEXITCODE)" }
+        Start-Sleep -Seconds (Get-Random -Minimum 2 -Maximum 9)
+    }
+
+  # Ubuntu and the test server, in a process of its own beside the build.
+  LINUX: |
+    $began = [Diagnostics.Stopwatch]::StartNew()
+    $image = 'C:\wsl-ready\ubuntu.vhdx'
+    # As TOOLING.md wants it: NAT, and up also while nothing uses it.
+    [IO.File]::WriteAllText("$env:USERPROFILE\.wslconfig",
+        "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nnetworkingMode=nat`nvmIdleTimeout=-1`n")
+    if (Test-Path $image) {
+        Invoke-Timed 'wsl-import' { wsl.exe --import-in-place Ubuntu-26.04 $image }
+    }
+    else {
+        Invoke-Timed 'wsl-install' { wsl.exe --install --distribution Ubuntu-26.04 --no-launch }
+        # An ordinary user with sudo, as on the build laptop, and the packages
+        # up.sh would install, by its own list.
+        $setup = @'
+    set -eux
+    id probe 2>/dev/null || useradd -m -s /bin/bash -u 1000 probe || useradd -m -s /bin/bash probe
+    echo 'probe ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/probe
+    chmod 440 /etc/sudoers.d/probe
+    printf '[boot]\nsystemd=true\n[user]\ndefault=probe\n' >/etc/wsl.conf
+    systemctl mask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service unattended-upgrades.service || true
+    echo 'DPkg::Lock::Timeout "300";' >/etc/apt/apt.conf.d/99probe
+    packages=$(sed -n 's/^for p in \(openssh-server.*\); do$/\1/p' glitchpipe/tests/sshd/up.sh)
+    test -n "$packages"
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -qq
+    apt-get install -y -qq $packages
+    # up.sh switches the packaged sshd off only when it installed it itself.
+    systemctl disable ssh.socket ssh.service || true
+    '@
+        [IO.File]::WriteAllText("$env:USERPROFILE\wsl-setup.sh", $setup.Replace("`r", '') + "`n")
+        Set-Location $env:USERPROFILE
+        Invoke-Timed 'wsl-setup' { wsl.exe --distribution Ubuntu-26.04 -u root -e bash ./wsl-setup.sh }
+        wsl.exe --terminate Ubuntu-26.04
+        if ($env:KEEP_IMAGE -eq '1') {
+            New-Item -ItemType Directory -Force (Split-Path $image) | Out-Null
+            Invoke-Timed 'wsl-export' { wsl.exe --export Ubuntu-26.04 $image --format vhd }
+            Say ('the image: {0:0} MB' -f ((Get-Item $image).Length / 1MB))
+        }
+    }
+    wsl.exe --set-default Ubuntu-26.04
+    if ($LASTEXITCODE -ne 0) { throw "Ubuntu-26.04 is not there ($LASTEXITCODE)" }
+    # One program that stays, so that Ubuntu does too.
+    Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
+    Set-Location $code
+    Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh }
+    Say ('linux: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
+
+  SETUP: |
+    $began = [Diagnostics.Stopwatch]::StartNew()
+    $script = Join-Path $env:USERPROFILE 'linux.ps1'
+    $linuxSummary = Join-Path $results 'linux-summary.txt'
+    [IO.File]::WriteAllText($script, $env:HELPERS + "`n" + '$summary = Join-Path $results ''linux-summary.txt''' + "`n" + $env:LINUX)
+    $linux = Start-Process pwsh -ArgumentList '-NoProfile', '-File', $script -NoNewWindow -PassThru `
+        -RedirectStandardOutput "$results\linux-console.txt" -RedirectStandardError "$results\linux-errors.txt"
+    $null = $linux.Handle # or its exit code is lost
+    try {
+        Build-Code
+        Say ('build: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
+    }
+    finally {
+        if (-not $linux.WaitForExit(900000)) { $linux.Kill($true); Say 'linux: NOT READY after 15 minutes' }
+        if (Test-Path $linuxSummary) { Get-Content $linuxSummary | ForEach-Object { Say "  $_" } }
+        Say "linux: exit code $($linux.ExitCode)"
+        Say ('setup, both at once: {0:0} s' -f $began.Elapsed.TotalSeconds)
+        foreach ($port in 2222, 2223, 2224, 2225, 3390) {
+            $client = [Net.Sockets.TcpClient]::new()
+            try { $open = $client.ConnectAsync('127.0.0.1', $port).Wait(3000) }
+            catch { $open = $false }
+            finally { $client.Dispose() }
+            if (-not $open) { Say "port ${port}: NO ANSWER" }
+        }
+    }
+
+  EXPERIMENT: |
+    function Show-Windows {
+        Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } |
+            ForEach-Object { Say "  window: $($_.ProcessName) ($([Probe.Native]::Rights($_.Id))) '$($_.MainWindowTitle)'" }
+    }
+
+    # What is in front, each program's rights, and a picture every ten seconds.
+    function Start-Watcher([string]$Folder) {
+        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+        Start-ThreadJob -ArgumentList $Folder {
+            param($Folder)
+            $log = Join-Path $Folder 'watch.txt'
+            $last = [IntPtr]::new(-1); $seen = @{}; $round = 0
+            while ($true) {
+                try {
+                    $now = [DateTime]::UtcNow.ToString('HH:mm:ss.fff')
+                    $front = [Probe.Native]::GetForegroundWindow()
+                    if ($front -ne $last) {
+                        $last = $front
+                        $id = [Probe.Native]::ProcessOf($front)
+                        $name = (Get-Process -Id $id -ErrorAction Ignore).ProcessName
+                        Add-Content $log ('{0} front 0x{1:X} {2} ({3}) ''{4}''' -f $now, $front.ToInt64(), $name, [Probe.Native]::Rights($id), [Probe.Native]::Title($front))
+                    }
+                    if ($round % 10 -eq 0) {
+                        foreach ($process in Get-Process GlitchPipe, explorer, testhost, dotnet -ErrorAction Ignore) {
+                            if (-not $seen.ContainsKey($process.Id)) {
+                                $seen[$process.Id] = $true
+                                Add-Content $log "$now process $($process.ProcessName) $($process.Id) ($([Probe.Native]::Rights($process.Id)))"
+                            }
+                        }
+                    }
+                    if ($round % 200 -eq 199) {
+                        $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+                        $bitmap = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
+                        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+                        $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bounds.Size)
+                        $bitmap.Save((Join-Path $Folder "$($now.Replace(':', '-')).jpg"), [Drawing.Imaging.ImageFormat]::Jpeg)
+                        $graphics.Dispose(); $bitmap.Dispose()
+                    }
+                }
+                catch { Add-Content $log "$now watcher: $($_.Exception.Message)" -ErrorAction Ignore }
+                $round++
+                Start-Sleep -Milliseconds 50
+            }
+        }
+    }
+
+    function Invoke-Experiment([string]$Name, [switch]$OrdinaryUser) {
+        $folder = Join-Path $results $Name
+        New-Item -ItemType Directory -Force "$folder\key-traces" | Out-Null
+        Say ''
+        Say "=== $Name, screen $([Probe.Native]::SetMode(1920, 1080)): $([Probe.Native]::Mode())"
+        Show-Windows
+        $filter = 'TestCategory=Acceptance&(Name=Files_drag_between_the_panes|Name=Focus_returns_after_a_question_or_a_notice)'
+        $work = @"
+    Set-WindowTestEnvironment
+    `$env:SSH_KEY_TRACE_DIR = '$folder\key-traces'
+    `$env:SSH_DRAG_TRACE = '$folder\drag.txt'
+    Say "rights of the tests: `$([Probe.Native]::Rights(`$PID))"
+    try { Invoke-Tests '$Name' '$filter' } catch { Say "  `$(`$_.Exception.Message)" }
+    "@
+        $watcher = Start-Watcher $folder
+        try {
+            if (-not $OrdinaryUser) { Invoke-Expression $work; return }
+            # Windows' task scheduler gives the same user without the administrator's rights.
+            $file = Join-Path $env:USERPROFILE "$Name.ps1"
+            $done = Join-Path $folder 'done.txt'
+            $kept = foreach ($variable in 'PATH', 'TEMP', 'TMP', 'DOTNET_NOLOGO', 'DOTNET_CLI_TELEMETRY_OPTOUT') {
+                "`$env:$variable = '" + [Environment]::GetEnvironmentVariable($variable).Replace("'", "''") + "'"
+            }
+            [IO.File]::WriteAllText($file, "try {`n" + ($kept -join "`n") + "`n. '$file.helpers.ps1'`n$work`n}`ncatch { `$_ | Out-File '$folder\task-error.txt' }`nfinally { 'done' | Out-File '$done' }`n")
+            [IO.File]::WriteAllText("$file.helpers.ps1", $env:HELPERS)
+            $pwsh = (Get-Process -Id $PID).Path
+            $action = New-ScheduledTaskAction -Execute conhost.exe -Argument "--headless `"$pwsh`" -NoProfile -ExecutionPolicy Bypass -File `"$file`""
+            $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+            $null = Register-ScheduledTask -TaskName $Name -Action $action -Principal $who -Settings (New-ScheduledTaskSettingsSet -Priority 4) -Force
+            Start-ScheduledTask -TaskName $Name
+            $wait = [Diagnostics.Stopwatch]::StartNew()
+            while (-not (Test-Path $done) -and $wait.Elapsed.TotalMinutes -lt 8) { Start-Sleep 1 }
+            if (-not (Test-Path $done)) { Say "${Name}: NOT DONE after 8 minutes; the task's result is $((Get-ScheduledTaskInfo -TaskName $Name).LastTaskResult)" }
+            if (Test-Path "$folder\task-error.txt") { Say "${Name}: $(Get-Content "$folder\task-error.txt" -Raw)" }
+        }
+        finally {
+            $watcher | Stop-Job -PassThru | Remove-Job -Force
+        }
+    }
 
 jobs:
-  windows:
-    name: part ${{ matrix.part }}, round ${{ matrix.round }}
+  causes:
+    name: causes, machine ${{ matrix.machine }}
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
-        round: [1, 2, 3]
+        machine: [1, 2]
     env:
-      PART: ${{ matrix.part }}
-      RESULTS_NAME: w${{ matrix.part }}-r${{ matrix.round }}
+      RESULTS_NAME: causes${{ matrix.machine }}
     steps:
       - name: Get the code
         id: code
@@ -307,137 +508,75 @@ jobs:
           Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
           Get-Code
 
-      - name: Ubuntu in WSL
-        id: ubuntu
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          Invoke-Expression $env:HELPERS
-          # As TOOLING.md wants it: NAT, and up also while nothing uses it.
-          [IO.File]::WriteAllText("$env:USERPROFILE\.wslconfig",
-              "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nnetworkingMode=nat`nvmIdleTimeout=-1`n")
-          # 26.04: the server's settings name a key exchange that 24.04's sshd does not have.
-          Invoke-Timed 'wsl-install' { wsl.exe --install --distribution Ubuntu-26.04 --no-launch }
-          wsl.exe --set-default Ubuntu-26.04
-          if ($LASTEXITCODE -ne 0) { throw "Ubuntu-26.04 is not there ($LASTEXITCODE)" }
-
-          # An ordinary user with sudo, as on the build laptop: sshd takes keys
-          # from a Windows drive only when they are not root's own.
-          $setup = @'
-          set -eux
-          uname -a
-          id probe 2>/dev/null || useradd -m -s /bin/bash -u 1000 probe || useradd -m -s /bin/bash probe
-          echo 'probe ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/probe
-          chmod 440 /etc/sudoers.d/probe
-          printf '[boot]\nsystemd=true\n[user]\ndefault=probe\n' >/etc/wsl.conf
-          # Ubuntu's own updates would hold apt's lock while up.sh installs.
-          systemctl mask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service unattended-upgrades.service || true
-          echo 'DPkg::Lock::Timeout "300";' >/etc/apt/apt.conf.d/99probe
-          '@
-          [IO.File]::WriteAllText("$env:USERPROFILE\wsl-setup.sh", $setup.Replace("`r", '') + "`n")
-          Set-Location $env:USERPROFILE
-          Invoke-Timed 'wsl-setup' { wsl.exe -u root -e bash ./wsl-setup.sh }
-          wsl.exe --terminate Ubuntu-26.04
-          # One program that stays, so that Ubuntu does too.
-          Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
-          Start-Sleep 5
-          Ask 'wsl' { wsl.exe --list --verbose }
-          Ask 'wsl user' { wsl.exe -e id }
-          Ask 'wsl system' { wsl.exe -e systemctl is-system-running }
-          Ask 'wsl drive' { wsl.exe -e findmnt -no SOURCE,FSTYPE,OPTIONS /mnt/c }
-
-      - name: The test server
-        id: fixture
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          Invoke-Expression $env:HELPERS
-          Set-Location $code
-          Say ''
-          try { Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh } }
-          finally {
-              Ask 'sshd' { wsl.exe -e bash -c '/usr/sbin/sshd -V 2>&1; xrdp --version 2>&1 | head -n 1' }
-              foreach ($port in 2222, 2223, 2224, 2225, 3390) {
-                  $client = [Net.Sockets.TcpClient]::new()
-                  try { $open = $client.ConnectAsync('127.0.0.1', $port).Wait(3000) }
-                  catch { $open = $false }
-                  finally { $client.Dispose() }
-                  Say "port $port from Windows: $(if ($open) { 'answers' } else { 'NO ANSWER' })"
-              }
-          }
-
-      - name: Build
-        id: build
+      - name: Linux and the build at once
+        id: setup
         continue-on-error: true
         timeout-minutes: 30
         run: |
           Invoke-Expression $env:HELPERS
-          Say ''
-          Build-Code
+          Invoke-Expression $env:SETUP
 
-      - name: This machine's part of the tests
-        id: split
+      - name: As administrator, the desktop as it is
+        id: admin
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: |
           Invoke-Expression $env:HELPERS
-          Set-Location $code
-          $lines = @(dotnet test tests\Ssh.Tests\Ssh.Tests.csproj -c Release --no-build --list-tests --filter TestCategory=Acceptance)
-          if ($LASTEXITCODE -ne 0) { throw "the tests could not be listed ($LASTEXITCODE)" }
-          [string[]]$all = @($lines | Where-Object { $_ -match '^    \S' } | ForEach-Object { ($_.Trim() -split '[ (]')[0] } | Select-Object -Unique)
-          if ($all.Count -lt 100) { throw "only $($all.Count) window tests were listed" }
-          [Array]::Sort($all, [StringComparer]::Ordinal)
-          # These stop the test server and start it again: last, as in the nightly.
-          $restart = 'Five_tabs_and_a_server_going_away', 'A_lost_connection_retries_then_waits_for_r',
-              'The_form_connects_refuses_and_asks', 'Reconnect_asks_for_the_proxy_password'
-          $mine = @(for ($i = [int]$env:PART - 1; $i -lt $all.Count; $i += [int]$env:PARTS) { $all[$i] })
-          [IO.File]::WriteAllLines("$results\all-tests.txt", $all)
-          [IO.File]::WriteAllLines("$results\mine.txt", [string[]]@($mine | Where-Object { $_ -notin $restart }))
-          [IO.File]::WriteAllLines("$results\mine-restart.txt", [string[]]@($mine | Where-Object { $_ -in $restart }))
-          Say "part $env:PART of ${env:PARTS}: $($mine.Count) of $($all.Count) window tests"
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'admin'
 
-      - name: Window tests
-        id: windows
+      - name: As an ordinary user, the desktop as it is
+        id: user
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 10
         run: |
           Invoke-Expression $env:HELPERS
-          Set-WindowTestEnvironment
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'user' -OrdinaryUser
+
+      - name: Clear the desktop
+        id: clear
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
           Say ''
-          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          # "Welcome to WSL" goes; GitHub's own console has to live on, out of the way.
+          Get-Process wslsettings -ErrorAction Ignore | Stop-Process -Force
+          (New-Object -ComObject Shell.Application).MinimizeAll()
           Start-Sleep 2
-          Ask 'screen' { [Probe.Native]::Mode() }
-          try { Invoke-Tests 'windows' ('TestCategory=Acceptance&(Name=' + ([IO.File]::ReadAllLines("$results\mine.txt") -join '|Name=') + ')') }
-          finally { Ask 'picture after' { Save-Picture 'after-windows' } }
+          $front = [Probe.Native]::GetForegroundWindow()
+          Say "desktop cleared; in front: $((Get-Process -Id ([Probe.Native]::ProcessOf($front))).ProcessName) '$([Probe.Native]::Title($front))'"
+          Ask 'picture' { Save-Picture 'cleared' }
 
-      - name: Window tests that restart the server
-        id: restart
+      - name: As administrator, the desktop cleared
+        id: admin_clear
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 10
         run: |
           Invoke-Expression $env:HELPERS
-          $names = [IO.File]::ReadAllLines("$results\mine-restart.txt")
-          if ($names.Count -eq 0) { Say 'no restart tests in this part'; exit 0 }
-          Set-WindowTestEnvironment
-          Say ''
-          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
-          Start-Sleep 2
-          Ask 'screen' { [Probe.Native]::Mode() }
-          Invoke-Tests 'restart' ('TestCategory=Acceptance&(Name=' + ($names -join '|Name=') + ')')
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'admin-clear'
 
-      - name: Logs and pictures
-        id: logs
+      - name: As an ordinary user, the desktop cleared
+        id: user_clear
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:EXPERIMENT
+          Invoke-Experiment 'user-clear' -OrdinaryUser
+
+      - name: What Windows says of refused calls
+        id: refused
         if: always()
         continue-on-error: true
-        timeout-minutes: 3
         run: |
           Invoke-Expression $env:HELPERS
-          # Only the logs: the keys and the password in that folder stay here.
-          $logs = Join-Path $results 'server-logs'
-          New-Item -ItemType Directory -Force $logs | Out-Null
-          Copy-Item (Join-Path $code 'tests\sshd\out\*.log') $logs -ErrorAction Continue
-          # The pictures some tests take when they fail.
-          Copy-Item (Join-Path $env:TEMP 'ssh-screen-*.png') $results -ErrorAction Continue
+          Say ''
+          Ask 'DCOM events' {
+              Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-DistributedCOM' } -MaxEvents 20 |
+                  ForEach-Object { "$($_.TimeCreated.ToUniversalTime().ToString('HH:mm:ss')) $($_.Id) $(($_.Message -split '\r?\n' | Where-Object { $_ }) -join ' ')" }
+          }
 
       - name: Publish the results
         if: always()
@@ -448,83 +587,136 @@ jobs:
           Invoke-Expression $env:HELPERS
           Invoke-Expression $env:PUBLISH
 
-  # Every machine's results side by side.
-  all:
-    needs: windows
-    if: always()
+  cold:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
-      RESULTS_NAME: all
+      RESULTS_NAME: cold
+      KEEP_IMAGE: '1'
     steps:
-      - name: Count
-        id: count
+      - name: Get the code
+        id: code
         continue-on-error: true
         run: |
           Invoke-Expression $env:HELPERS
-          $work = Join-Path $env:USERPROFILE 'parts'
-          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
-          $rounds = 1..3
-          $all = @()
-          $seen = @{} # test -> round -> outcome, seconds, message
-          Say "commit $env:CODE_COMMIT"
-          foreach ($round in $rounds) {
-              foreach ($part in 1..[int]$env:PARTS) {
-                  $name = "w$part-r$round"
-                  $folder = Join-Path $work $name
-                  git clone -q --depth 1 --branch "results-$name" $url $folder
-                  if ($LASTEXITCODE -ne 0) { Say "${name}: NO RESULTS"; continue }
-                  # An older run's branch would count as this one's.
-                  if ((git -C $folder log -1 --format=%s) -ne "run $env:GITHUB_RUN_ID") { Say "${name}: NO RESULTS FROM THIS RUN"; continue }
-                  if ($all.Count -eq 0 -and (Test-Path "$folder\all-tests.txt")) { $all = [IO.File]::ReadAllLines("$folder\all-tests.txt") }
-                  $count = 0; $bad = 0; $seconds = 0.0
-                  foreach ($trx in Get-ChildItem $folder -Recurse -Filter *.trx) {
-                      $xml = [xml]::new()
-                      $xml.Load($trx.FullName)
-                      foreach ($result in $xml.SelectNodes("//*[local-name()='UnitTestResult']")) {
-                          $test = ($result.GetAttribute('testName') -split '[ (]')[0]
-                          $took = $result.GetAttribute('duration')
-                          $time = if ($took) { [TimeSpan]::Parse($took, [Globalization.CultureInfo]::InvariantCulture).TotalSeconds } else { 0.0 }
-                          $node = $result.SelectSingleNode(".//*[local-name()='Message']")
-                          $outcome = switch ($result.GetAttribute('outcome')) { 'Passed' { 'passed' } { $_ -in 'NotExecuted', 'Inconclusive' } { 'skipped' } default { 'FAILED' } }
-                          if (-not $seen.ContainsKey($test)) { $seen[$test] = @{} }
-                          $seen[$test][$round] = @{
-                              Outcome = $outcome; Seconds = $time; Where = $name
-                              Message = if ($node) { ($node.InnerText.Trim() -split '\r?\n' | Where-Object { $_ } | Select-Object -First 4) -join ' / ' } else { '' }
-                          }
-                          $count++; $seconds += $time
-                          if ($outcome -eq 'FAILED') { $bad++ }
-                      }
-                  }
-                  Say ('{0}: {1} tests, {2} failed, {3:0} s in tests' -f $name, $count, $bad, $seconds)
-              }
-          }
-          Say ''
-          Say "$($all.Count) window tests in the list"
-          foreach ($round in $rounds) {
-              $outcomes = @($all | ForEach-Object { if ($seen.ContainsKey($_) -and $seen[$_].ContainsKey($round)) { $seen[$_][$round].Outcome } else { 'NOT RUN' } })
-              Say ("round ${round}: " + (($outcomes | Group-Object | Sort-Object Name | ForEach-Object { "$($_.Count) $($_.Name)" }) -join ', '))
-          }
-          Say ''
-          Say 'tests that did not pass in every round:'
-          $steady = 0
-          foreach ($test in $all) {
-              $row = @(foreach ($round in $rounds) { if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round)) { $seen[$test][$round].Outcome } else { 'NOT RUN' } })
-              if (@($row | Where-Object { $_ -ne 'passed' }).Count -eq 0) { $steady++; continue }
-              Say "  ${test}: $($row -join ', ')"
-              foreach ($round in $rounds) {
-                  if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round) -and $seen[$test][$round].Outcome -ne 'passed') {
-                      Say "      $($seen[$test][$round].Where): $($seen[$test][$round].Message)"
-                  }
-              }
-          }
-          Say ''
-          Say "passed in every round: $steady of $($all.Count)"
-          Say ''
-          Say 'slowest, by their slowest round:'
-          $seen.GetEnumerator() | ForEach-Object { [pscustomobject]@{ Test = $_.Key; Seconds = ($_.Value.Values | ForEach-Object { $_.Seconds } | Measure-Object -Maximum).Maximum } } |
-              Sort-Object Seconds -Descending | Select-Object -First 15 | ForEach-Object { Say ('  {0,6:0.0} s  {1}' -f $_.Seconds, $_.Test) }
-          $global:LASTEXITCODE = 0
+          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
+          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
+          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
+          Get-Code
+
+      - name: Linux and the build at once
+        id: setup
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:SETUP
+
+      - name: Our SSH.NET build, put aside
+        id: save_sshnet
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\glitchpipe\external\sshnet\packages
+          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: NuGet's packages, put aside
+        id: save_nuget
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\.nuget\packages
+          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: The ready-made Ubuntu, put aside
+        id: save_ubuntu
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: C:\wsl-ready
+          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
+
+  warm:
+    name: warm, machine ${{ matrix.machine }}
+    needs: cold
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2]
+    env:
+      RESULTS_NAME: warm${{ matrix.machine }}
+    steps:
+      - name: Get the code
+        id: code
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
+          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
+          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
+          Get-Code
+
+      - name: Our SSH.NET build, fetched
+        id: restore_sshnet
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\glitchpipe\external\sshnet\packages
+          key: sshnet-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: NuGet's packages, fetched
+        id: restore_nuget
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ~\.nuget\packages
+          key: nuget-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: The ready-made Ubuntu, fetched
+        id: restore_ubuntu
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: C:\wsl-ready
+          key: ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Linux and the build at once
+        id: setup
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:SETUP
+
+      - name: SSH tests
+        id: ssh
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          SSH_FIXTURE_UP: '1'
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
 
       - name: Publish the results
         if: always()
