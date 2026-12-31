@@ -1,0 +1,25 @@
+processor: AMD EPYC 9V74 80-Core Processor
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 1 s
+build: ok in 90 s
+build: ready in 91 s
+  WSL 1 feature: Enabled
+  wsl-default-1: ok in 0 s
+  wsl-install: ok in 124 s
+  installed: * Ubuntu-26.04    Running         1
+  wsl-setup: FAILED after 70 s: exit code 100
+linux: exit code 1
+setup: 205 s
+port 2222: NO ANSWER
+port 2223: NO ANSWER
+port 2224: NO ANSWER
+port 2225: NO ANSWER
+port 3390: NO ANSWER
+virtual machine processes: none
+
+steps:
+  code: success
+  restore_nuget: success
+  restore_sshnet: success
+  setup: failure
+  ssh: skipped
