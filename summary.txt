@@ -1,0 +1,28 @@
+processor: AMD EPYC 9V74 80-Core Processor
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 2 s
+build: ok in 94 s
+publish: ok in 28 s
+GlitchPipe.exe: 78413617 bytes
+build: ready in 125 s
+  wsl-import: ok in 11 s
+  up: ok in 15 s
+  linux: ready in 29 s
+linux: exit code 0
+setup, both at once: 125 s
+
+ssh: 142 tests, 142 passed, 0 FAILED, 0 skipped, 208 s, exit code 0
+  slowest:
+    00:00:15.567 A_program_that_stops_reading_keeps_its_tab
+    00:00:14.882 A_cut_copy_leaves_no_whole_file
+    00:00:14.401 A_cut_upload_continues_where_it_stopped
+    00:00:08.431 A_tunnel_forwards_a_local_port_through_a_jump_host
+    00:00:06.299 Typing_stays_quick_during_a_copy (ToServer)
+
+steps:
+  code: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  setup: success
+  ssh: success
