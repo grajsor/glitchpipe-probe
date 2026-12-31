@@ -1,0 +1,47 @@
+2026-12-31T17:30:35.0539518+00:00 startup phase=on-startup ms=217
+2026-12-31T17:30:35.1128804+00:00 startup phase=before-window ms=276
+2026-12-31T17:30:35.2771404+00:00 startup phase=xaml-done ms=440
+2026-12-31T17:30:35.3315407+00:00 startup phase=window-built ms=495
+2026-12-31T17:30:35.3440677+00:00 startup phase=show-called ms=507
+2026-12-31T17:30:35.4630655+00:00 startup phase=loaded ms=626
+2026-12-31T17:30:35.5071582+00:00 startup phase=show-returned ms=670
+2026-12-31T17:30:35.5257389+00:00 stall priority=Input waited=299 from=MainWindow.InitializeComponent
+2026-12-31T17:30:35.5302892+00:00 startup phase=window-shown ms=693
+2026-12-31T17:30:35.5836787+00:00 focus queue focus=0x1602C0 input=0x0 active=0x1602C0 foreground=0x3020E popup=0x1C02E4 main=0x1602C0 cancel=False
+2026-12-31T17:30:35.5870672+00:00 focus question-open skipped=not-foreground focus=0x1602C0 input=0x0 active=0x1602C0 foreground=0x3020E popup=0x1C02E4 main=0x1602C0 cancel=False
+2026-12-31T17:30:35.6188527+00:00 startup phase=crash-notice-done ms=782
+2026-12-31T17:30:35.6236568+00:00 focus question-callback waited=35 focus=0x1602C0 input=0x0 active=0x1602C0 foreground=0x3020E popup=0x1C02E4 main=0x1602C0 cancel=False
+2026-12-31T17:30:35.6278461+00:00 focus question setfocus=ok focus=0x1C02E4 input=0x0 active=0x1C02E4 foreground=0x3020E popup=0x1C02E4 main=0x1602C0 cancel=False
+2026-12-31T17:30:35.6294458+00:00 stall priority=ContextIdle waited=450 from=MainWindow.InitializeComponent
+2026-12-31T17:30:35.6303410+00:00 stall priority=ContextIdle waited=438 from=MainWindow.InitializeComponent
+2026-12-31T17:30:35.6315459+00:00 stall priority=ContextIdle waited=234 from=MainWindow.BuildStrip
+2026-12-31T17:30:35.6321640+00:00 focus question-idle focus=0x1C02E4 input=0x0 active=0x1C02E4 foreground=0x3020E popup=0x1C02E4 main=0x1602C0 cancel=False
+2026-12-31T17:30:35.6831711+00:00 startup phase=questions-waited ms=846
+2026-12-31T17:30:35.7040774+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2026-12-31T17:30:35.7553412+00:00 startup phase=startup-tabs-done ms=918
+2026-12-31T17:30:35.8465167+00:00 startup phase=jumplist-done ms=1010
+2026-12-31T17:30:35.8466489+00:00 startup phase=first-idle ms=1010
+2026-12-31T17:30:36.1214822+00:00 ui-load uia-calls=5606 uia-ms=57 ui-ms=339 gen2=0
+key=0x5D hwnd=0x1602C0 time=789390
+key=0x28 hwnd=0x1602C0 time=789546
+key=0x5D hwnd=0x1602C0 time=789781
+2026-12-31T17:30:37.0984726+00:00 stall priority=Input waited=200 from=App.Main
+2026-12-31T17:30:37.1188685+00:00 ui-load uia-calls=9350 uia-ms=99 ui-ms=425 gen2=0
+2026-12-31T17:30:37.1413960+00:00 stall priority=Background waited=244 from=App.Main
+2026-12-31T17:30:37.1425537+00:00 stall priority=ContextIdle waited=247 from=App.Main
+2026-12-31T17:30:37.1430378+00:00 stall priority=ContextIdle waited=225 from=SessionView.InitializeComponent
+2026-12-31T17:30:38.1108590+00:00 ui-load uia-calls=2 uia-ms=0 ui-ms=20 gen2=0
+2026-12-31T17:30:39.1110369+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=39 gen2=0
+2026-12-31T17:30:40.1116763+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=8 gen2=0
+2026-12-31T17:30:41.1111967+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=7 gen2=0
+2026-12-31T17:30:42.1118867+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=6 gen2=0
+2026-12-31T17:30:43.1111651+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=5 gen2=0
+2026-12-31T17:30:44.1119207+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=6 gen2=0
+2026-12-31T17:30:45.1114647+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=5 gen2=0
+2026-12-31T17:30:46.1117301+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=5 gen2=0
+2026-12-31T17:30:47.1108689+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=4 gen2=0
+2026-12-31T17:30:48.1115113+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=4 gen2=0
+2026-12-31T17:30:49.1114816+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=4 gen2=0
+2026-12-31T17:30:50.1110270+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=4 gen2=0
+2026-12-31T17:30:51.1117756+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=4 gen2=0
+2026-12-31T17:30:52.1108741+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=5 gen2=0
