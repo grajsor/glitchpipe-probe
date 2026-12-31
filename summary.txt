@@ -1,0 +1,23 @@
+processor: AMD EPYC 9V74 80-Core Processor
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 89 s
+build: ok in 133 s
+publish: ok in 33 s
+GlitchPipe.exe: 78413578 bytes
+build: ready in 255 s
+  wsl-install: ok in 32 s
+  wsl-setup: ok in 103 s
+  wsl-shutdown: ok in 1 s
+  wsl-export-1: ok in 10 s
+  the image: 1985 MB
+  up: ok in 70 s
+  linux: ready in 222 s
+linux: exit code 0
+setup, both at once: 255 s
+
+steps:
+  code: success
+  save_nuget: success
+  save_sshnet: success
+  save_ubuntu: success
+  setup: success
