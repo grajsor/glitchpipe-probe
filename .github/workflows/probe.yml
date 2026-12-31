@@ -1,10 +1,10 @@
-# A one-time look at GitHub's free Windows machines: can they build GlitchPipe
-# and run its tests? Goes in a throwaway public repository, as
-# .github/workflows/probe.yml. It uses no secret and nobody else's actions.
+# The second look at GitHub's free Windows machines: every window test, split
+# over six machines, and all of that three times at once. Does each test pass
+# there, and every time? Replaces .github/workflows/probe.yml in the throwaway
+# repository. It uses no secret and nobody else's actions.
 #
-# Every step may fail without stopping the ones after it, so a green run means
-# only that the probe got to its end. The answers are in the branches
-# results-look, results-build and results-server, in summary.txt first.
+# A green run means only that the probe got to its end. The answer is in the
+# branch results-all, in summary.txt; each machine's own is results-w<part>-r<round>.
 name: probe
 
 on:
@@ -22,7 +22,9 @@ defaults:
 
 env:
   CODE_URL: https://github.com/grajsor/glitchpipe.git
-  CODE_REF: master
+  # One commit for every machine, also when master moves meanwhile.
+  CODE_COMMIT: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f
+  PARTS: '6'
   WSL_UTF8: '1'
   DOTNET_NOLOGO: '1'
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
@@ -120,8 +122,11 @@ env:
     # The code, SSH.NET with our patch, the solution, and the exe as it ships.
     function Get-Code {
         $global:LASTEXITCODE = 0
-        git clone -q --depth 1 --branch $env:CODE_REF $env:CODE_URL $code
-        if ($LASTEXITCODE -ne 0) { throw "git clone failed ($LASTEXITCODE)" }
+        git init -q $code
+        git -C $code fetch -q --depth 1 $env:CODE_URL $env:CODE_COMMIT
+        if ($LASTEXITCODE -ne 0) { throw "git fetch failed ($LASTEXITCODE)" }
+        git -C $code checkout -q --detach FETCH_HEAD
+        if ($LASTEXITCODE -ne 0) { throw "git checkout failed ($LASTEXITCODE)" }
         Say "code: $(git -C $code log -1 --format='%H %cI')"
     }
     function Build-Code {
@@ -140,6 +145,8 @@ env:
         $env:SSH_ACCEPTANCE_EXE = Join-Path $code 'GlitchPipe.exe'
         $env:SSH_REAL_INPUT = '1'
         $env:SSH_FIXTURE_UP = '1'
+        $env:SSH_KEY_TRACE_DIR = Join-Path $results 'key-traces'
+        New-Item -ItemType Directory -Force $env:SSH_KEY_TRACE_DIR | Out-Null
         if (-not (Test-Path $env:SSH_ACCEPTANCE_EXE)) { throw 'no GlitchPipe.exe to test' }
     }
 
@@ -262,7 +269,7 @@ env:
     # A dump holds a whole process, and GitHub takes no file over 100 MB.
     Get-ChildItem $results -Recurse -File | Where-Object { $_.Extension -eq '.dmp' -or $_.Length -gt 20MB } | Remove-Item -Force
     Set-Location $results
-    $branch = "results-$env:GITHUB_JOB"
+    $branch = "results-$env:RESULTS_NAME"
     $login = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$env:PUSH_TOKEN"))
     Write-Host "::add-mask::$login"
     git init -q -b $branch
@@ -276,148 +283,18 @@ env:
     if ($LASTEXITCODE -ne 0) { throw "the results could not be pushed ($LASTEXITCODE)" }
 
 jobs:
-  # ------------------------------------------------------------------ 1. look
-  look:
-    runs-on: windows-latest
-    timeout-minutes: 20
-    steps:
-      - name: The machine
-        id: machine
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say "GitHub's machine, $([DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm')) UTC"
-          Ask 'image' { "$env:ImageOS $env:ImageVersion" }
-          Ask 'windows' { $os = Get-CimInstance Win32_OperatingSystem; "$($os.Caption), $($os.Version)" }
-          Ask 'processor' { Get-CimInstance Win32_Processor | ForEach-Object { "$($_.Name), $($_.NumberOfCores) cores, $($_.NumberOfLogicalProcessors) threads" } }
-          Ask 'memory' { '{0:0.0} GB' -f ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB) }
-          Ask 'drives' { Get-PSDrive -PSProvider FileSystem | ForEach-Object { '{0}: {1:0} GB free' -f $_.Name, ($_.Free / 1GB) } }
-          Ask 'administrator' { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators') }
-          Ask 'uac' { (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System).EnableLUA }
-          Ask 'temp folder' { $env:TEMP }
-          Ask 'long paths' { (Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem).LongPathsEnabled }
-          Ask 'powershell' { $PSVersionTable.PSVersion }
-          Ask 'git' { git --version }
-          Ask 'dotnet' { dotnet --list-sdks }
-          Ask 'ssh.exe' { (Get-Command ssh.exe -All).Source }
-          Ask 'antivirus' { "real-time protection: $((Get-MpComputerStatus).RealTimeProtectionEnabled)" }
-
-      - name: The desktop
-        id: desktop
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say ''
-          Ask 'session' { "$((Get-Process -Id $PID).SessionId), the console's is $([Probe.Native]::WTSGetActiveConsoleSessionId())" }
-          Ask 'sessions' { query.exe session }
-          Ask 'interactive' { [Environment]::UserInteractive }
-          Ask 'window station' { [Probe.Native]::Station() }
-          Ask 'input desktop' { [Probe.Native]::InputDesktop() }
-          Ask 'lock' { [Probe.Native]::Lock() }
-          Ask 'explorer' { @(Get-Process explorer -ErrorAction SilentlyContinue).Count }
-          Ask 'taskbar' { [Probe.Native]::FindWindowW('Shell_TrayWnd', [NullString]::Value) -ne [IntPtr]::Zero }
-          Ask 'screen' { [Probe.Native]::Mode() }
-          Ask 'screen modes' { [Probe.Native]::Modes() }
-          Ask 'scaling' { "$([Probe.Native]::GetDpiForSystem() / 96 * 100) %" }
-          Ask 'graphics' { (Get-CimInstance Win32_VideoController).Name }
-          Ask 'picture' { Save-Picture 'desktop' }
-
-      - name: A window in front and a real click
-        id: window
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          Invoke-Expression $env:HELPERS
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          function Wait-Windows([int]$Milliseconds) {
-              $watch = [Diagnostics.Stopwatch]::StartNew()
-              while ($watch.ElapsedMilliseconds -lt $Milliseconds) { [Windows.Forms.Application]::DoEvents(); Start-Sleep -Milliseconds 20 }
-          }
-          Say ''
-          $script:clicks = 0
-          $form = [Windows.Forms.Form]@{ Text = 'probe'; Width = 500; Height = 300; StartPosition = 'CenterScreen' }
-          $button = [Windows.Forms.Button]@{ Text = 'click me'; Dock = 'Fill' }
-          $button.add_Click({ $script:clicks++ })
-          $form.Controls.Add($button)
-          $form.Show()
-          Wait-Windows 1000
-          Say "in front when it opens: $([Probe.Native]::GetForegroundWindow() -eq $form.Handle)"
-          $null = [Probe.Native]::SetForegroundWindow($form.Handle)
-          Wait-Windows 1000
-          Say "in front when it asks: $([Probe.Native]::GetForegroundWindow() -eq $form.Handle)"
-          $middle = $button.PointToScreen([Drawing.Point]::new($button.Width / 2, $button.Height / 2))
-          [Probe.Native]::Click($middle.X, $middle.Y)
-          Wait-Windows 1000
-          Say "real clicks that arrived: $script:clicks of 1"
-          Ask 'picture' { Save-Picture 'window' }
-          $form.Close()
-
-      - name: A bigger screen
-        id: screen
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say ''
-          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
-          Start-Sleep 2
-          Ask 'screen now' { [Probe.Native]::Mode() }
-          Ask 'picture' { Save-Picture 'desktop-big' }
-
-      - name: WSL as it comes
-        id: wsl
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          Invoke-Expression $env:HELPERS
-          Say ''
-          Ask 'wsl --version' { wsl.exe --version }
-          Ask 'wsl --status' { wsl.exe --status }
-          Ask 'wsl --list' { wsl.exe --list --verbose }
-          Ask 'hypervisor' { (Get-CimInstance Win32_ComputerSystem).HypervisorPresent }
-          Ask 'nested virtualization' { "firmware: $((Get-CimInstance Win32_Processor | Select-Object -First 1).VirtualizationFirmwareEnabled)" }
-
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
-
-  # ----------------------------------------- 2. build and tests without a server
-  build:
+  windows:
+    name: part ${{ matrix.part }}, round ${{ matrix.round }}
     runs-on: windows-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+        round: [1, 2, 3]
     env:
-      # The window tests that never connect to the test server.
-      WINDOW_TESTS: >-
-        Settings_ok_apply_cancel_and_defaults
-        Closing_the_last_tab_leaves_the_empty_state
-        Tab_pills_reorder_by_dragging
-        The_window_comes_back_where_it_was
-        Two_thousand_saved_sessions_open_and_filter
-        Import_from_ssh_config
-        Import_from_putty
-        Import_from_securecrt
-        Import_limit_refuses_over_100
-        Export_a_whole_profile
-        Drawer_lists_the_sessions_or_says_why_it_cannot
-        Drawer_drags_land_where_they_are_dropped
-        Drawer_drags_follow_the_filter_and_outside_changes
-        Clicks_in_the_drawers_menus_and_the_cards_drop_downs_keep_them_open
-        A_local_tab_runs_a_program_and_restarts_after_it_exits
-        Command_line_errors_end_their_tabs_without_dialogs
-        A_window_that_starts_maximized_keeps_its_edges_on_screen
-        The_maximized_window_stops_at_the_taskbar
-        A_start_deletes_an_old_unpacked_copy_of_the_app
-        Real_input_clicks_a_button
-        The_form_is_a_dialog_over_the_window
-        Settings_is_a_dialog_over_the_window
-        An_ended_tab_greys_its_menu_and_the_grip_resizes
-        Many_tabs_scroll_with_fixed_arrows
-        The_form_and_its_forwards_fit_and_edit
-        The_rdp_ended_card_fits
+      PART: ${{ matrix.part }}
+      RESULTS_NAME: w${{ matrix.part }}-r${{ matrix.round }}
     steps:
       - name: Get the code
         id: code
@@ -427,93 +304,7 @@ jobs:
           # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
           $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
           "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
-          Get-Code
-
-      - name: Build
-        id: build
-        continue-on-error: true
-        timeout-minutes: 30
-        run: |
-          Invoke-Expression $env:HELPERS
-          Build-Code
-
-      - name: Unit tests
-        id: unit
-        continue-on-error: true
-        timeout-minutes: 20
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Tests 'unit' 'TestCategory!=Acceptance&TestCategory!=WindowsRdp&FullyQualifiedName!~LiveTests&FullyQualifiedName!~TerminalNativeTests'
-
-      - name: Terminal control tests
-        id: terminal
-        continue-on-error: true
-        timeout-minutes: 15
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Tests 'terminal' 'FullyQualifiedName~TerminalNativeTests'
-
-      - name: Stand-in for the server's files
-        id: standin
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          # Every window test wants a password file and the server's public host
-          # key before it starts, also one that never connects. Nothing answers to these.
-          $out = Join-Path $code 'tests\sshd\out'
-          New-Item -ItemType Directory -Force $out | Out-Null
-          $type = [Text.Encoding]::ASCII.GetBytes('ssh-ed25519')
-          $key = [byte[]](0, 0, 0, $type.Length) + $type + [byte[]](0, 0, 0, 32) + [Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
-          [IO.File]::WriteAllText("$out\host_ed25519.pub", "ssh-ed25519 $([Convert]::ToBase64String($key)) stand-in`n")
-          [IO.File]::WriteAllText("$out\password", "no-server-here`n")
-
-      - name: Window tests, the screen as it comes
-        id: windows
-        continue-on-error: true
-        timeout-minutes: 25
-        run: |
-          Invoke-Expression $env:HELPERS
-          Set-WindowTestEnvironment
-          Say ''
-          Ask 'screen' { [Probe.Native]::Mode() }
-          try { Invoke-Tests 'windows' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
-          finally { Ask 'picture after' { Save-Picture 'after-windows' } }
-
-      - name: Window tests, a bigger screen
-        id: windows_big
-        continue-on-error: true
-        timeout-minutes: 25
-        run: |
-          Invoke-Expression $env:HELPERS
-          Set-WindowTestEnvironment
-          Say ''
-          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
-          Start-Sleep 2
-          Ask 'screen' { [Probe.Native]::Mode() }
-          try { Invoke-Tests 'windows-big' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
-          finally { Ask 'picture after' { Save-Picture 'after-windows-big' } }
-
-      - name: Publish the results
-        if: always()
-        env:
-          PUSH_TOKEN: ${{ github.token }}
-          STEPS: ${{ toJSON(steps) }}
-        run: |
-          Invoke-Expression $env:HELPERS
-          Invoke-Expression $env:PUBLISH
-
-  # ------------------------------------------------- 3. the test server in WSL
-  server:
-    runs-on: windows-latest
-    timeout-minutes: 150
-    steps:
-      - name: Get the code
-        id: code
-        continue-on-error: true
-        run: |
-          Invoke-Expression $env:HELPERS
-          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
-          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
           Get-Code
 
       - name: Ubuntu in WSL
@@ -584,33 +375,31 @@ jobs:
           Say ''
           Build-Code
 
-      - name: SSH tests
-        id: ssh
+      - name: This machine's part of the tests
+        id: split
         continue-on-error: true
-        timeout-minutes: 30
-        env:
-          SSH_FIXTURE_UP: '1'
+        timeout-minutes: 5
         run: |
           Invoke-Expression $env:HELPERS
-          Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
+          Set-Location $code
+          $lines = @(dotnet test tests\Ssh.Tests\Ssh.Tests.csproj -c Release --no-build --list-tests --filter TestCategory=Acceptance)
+          if ($LASTEXITCODE -ne 0) { throw "the tests could not be listed ($LASTEXITCODE)" }
+          [string[]]$all = @($lines | Where-Object { $_ -match '^    \S' } | ForEach-Object { ($_.Trim() -split '[ (]')[0] } | Select-Object -Unique)
+          if ($all.Count -lt 100) { throw "only $($all.Count) window tests were listed" }
+          [Array]::Sort($all, [StringComparer]::Ordinal)
+          # These stop the test server and start it again: last, as in the nightly.
+          $restart = 'Five_tabs_and_a_server_going_away', 'A_lost_connection_retries_then_waits_for_r',
+              'The_form_connects_refuses_and_asks', 'Reconnect_asks_for_the_proxy_password'
+          $mine = @(for ($i = [int]$env:PART - 1; $i -lt $all.Count; $i += [int]$env:PARTS) { $all[$i] })
+          [IO.File]::WriteAllLines("$results\all-tests.txt", $all)
+          [IO.File]::WriteAllLines("$results\mine.txt", [string[]]@($mine | Where-Object { $_ -notin $restart }))
+          [IO.File]::WriteAllLines("$results\mine-restart.txt", [string[]]@($mine | Where-Object { $_ -in $restart }))
+          Say "part $env:PART of ${env:PARTS}: $($mine.Count) of $($all.Count) window tests"
 
-      - name: A handful of window tests
+      - name: Window tests
         id: windows
         continue-on-error: true
-        timeout-minutes: 30
-        env:
-          # The terminal, copies, the form and host keys, a remote desktop, real clicks, and speed.
-          WINDOW_TESTS: >-
-            Connected_tab_programs_paste_and_close
-            Connected_tab_clicks_and_double_clicks
-            Files_opens_beside_the_terminal
-            F5_copies_both_ways
-            The_form_and_host_keys
-            Rdp_opens_a_saved_session_and_fits_the_tab
-            A_question_stays_behind_another_app_in_front
-            A_flood_stays_bounded_and_ctrl_c_is_prompt
-            The_click_drift_setting_decides_when_a_move_is_a_drag
-            Drawer_opens_over_a_session_without_resizing_it
+        timeout-minutes: 45
         run: |
           Invoke-Expression $env:HELPERS
           Set-WindowTestEnvironment
@@ -618,10 +407,25 @@ jobs:
           Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
           Start-Sleep 2
           Ask 'screen' { [Probe.Native]::Mode() }
-          try { Invoke-Tests 'windows' ('Name=' + (-split $env:WINDOW_TESTS -join '|Name=')) }
+          try { Invoke-Tests 'windows' ('TestCategory=Acceptance&(Name=' + ([IO.File]::ReadAllLines("$results\mine.txt") -join '|Name=') + ')') }
           finally { Ask 'picture after' { Save-Picture 'after-windows' } }
 
-      - name: The server's logs
+      - name: Window tests that restart the server
+        id: restart
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          Invoke-Expression $env:HELPERS
+          $names = [IO.File]::ReadAllLines("$results\mine-restart.txt")
+          if ($names.Count -eq 0) { Say 'no restart tests in this part'; exit 0 }
+          Set-WindowTestEnvironment
+          Say ''
+          Say "asked for 1920 x 1080, Windows answered $([Probe.Native]::SetMode(1920, 1080)) (0 is yes)"
+          Start-Sleep 2
+          Ask 'screen' { [Probe.Native]::Mode() }
+          Invoke-Tests 'restart' ('TestCategory=Acceptance&(Name=' + ($names -join '|Name=') + ')')
+
+      - name: Logs and pictures
         id: logs
         if: always()
         continue-on-error: true
@@ -631,8 +435,96 @@ jobs:
           # Only the logs: the keys and the password in that folder stay here.
           $logs = Join-Path $results 'server-logs'
           New-Item -ItemType Directory -Force $logs | Out-Null
-          Copy-Item (Join-Path $code 'tests\sshd\out\*.log') $logs
-          Ask 'wsl at the end' { wsl.exe --list --verbose }
+          Copy-Item (Join-Path $code 'tests\sshd\out\*.log') $logs -ErrorAction Continue
+          # The pictures some tests take when they fail.
+          Copy-Item (Join-Path $env:TEMP 'ssh-screen-*.png') $results -ErrorAction Continue
+
+      - name: Publish the results
+        if: always()
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          Invoke-Expression $env:HELPERS
+          Invoke-Expression $env:PUBLISH
+
+  # Every machine's results side by side.
+  all:
+    needs: windows
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      RESULTS_NAME: all
+    steps:
+      - name: Count
+        id: count
+        continue-on-error: true
+        run: |
+          Invoke-Expression $env:HELPERS
+          $work = Join-Path $env:USERPROFILE 'parts'
+          $url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
+          $rounds = 1..3
+          $all = @()
+          $seen = @{} # test -> round -> outcome, seconds, message
+          Say "commit $env:CODE_COMMIT"
+          foreach ($round in $rounds) {
+              foreach ($part in 1..[int]$env:PARTS) {
+                  $name = "w$part-r$round"
+                  $folder = Join-Path $work $name
+                  git clone -q --depth 1 --branch "results-$name" $url $folder
+                  if ($LASTEXITCODE -ne 0) { Say "${name}: NO RESULTS"; continue }
+                  # An older run's branch would count as this one's.
+                  if ((git -C $folder log -1 --format=%s) -ne "run $env:GITHUB_RUN_ID") { Say "${name}: NO RESULTS FROM THIS RUN"; continue }
+                  if ($all.Count -eq 0 -and (Test-Path "$folder\all-tests.txt")) { $all = [IO.File]::ReadAllLines("$folder\all-tests.txt") }
+                  $count = 0; $bad = 0; $seconds = 0.0
+                  foreach ($trx in Get-ChildItem $folder -Recurse -Filter *.trx) {
+                      $xml = [xml]::new()
+                      $xml.Load($trx.FullName)
+                      foreach ($result in $xml.SelectNodes("//*[local-name()='UnitTestResult']")) {
+                          $test = ($result.GetAttribute('testName') -split '[ (]')[0]
+                          $took = $result.GetAttribute('duration')
+                          $time = if ($took) { [TimeSpan]::Parse($took, [Globalization.CultureInfo]::InvariantCulture).TotalSeconds } else { 0.0 }
+                          $node = $result.SelectSingleNode(".//*[local-name()='Message']")
+                          $outcome = switch ($result.GetAttribute('outcome')) { 'Passed' { 'passed' } { $_ -in 'NotExecuted', 'Inconclusive' } { 'skipped' } default { 'FAILED' } }
+                          if (-not $seen.ContainsKey($test)) { $seen[$test] = @{} }
+                          $seen[$test][$round] = @{
+                              Outcome = $outcome; Seconds = $time; Where = $name
+                              Message = if ($node) { ($node.InnerText.Trim() -split '\r?\n' | Where-Object { $_ } | Select-Object -First 4) -join ' / ' } else { '' }
+                          }
+                          $count++; $seconds += $time
+                          if ($outcome -eq 'FAILED') { $bad++ }
+                      }
+                  }
+                  Say ('{0}: {1} tests, {2} failed, {3:0} s in tests' -f $name, $count, $bad, $seconds)
+              }
+          }
+          Say ''
+          Say "$($all.Count) window tests in the list"
+          foreach ($round in $rounds) {
+              $outcomes = @($all | ForEach-Object { if ($seen.ContainsKey($_) -and $seen[$_].ContainsKey($round)) { $seen[$_][$round].Outcome } else { 'NOT RUN' } })
+              Say ("round ${round}: " + (($outcomes | Group-Object | Sort-Object Name | ForEach-Object { "$($_.Count) $($_.Name)" }) -join ', '))
+          }
+          Say ''
+          Say 'tests that did not pass in every round:'
+          $steady = 0
+          foreach ($test in $all) {
+              $row = @(foreach ($round in $rounds) { if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round)) { $seen[$test][$round].Outcome } else { 'NOT RUN' } })
+              if (@($row | Where-Object { $_ -ne 'passed' }).Count -eq 0) { $steady++; continue }
+              Say "  ${test}: $($row -join ', ')"
+              foreach ($round in $rounds) {
+                  if ($seen.ContainsKey($test) -and $seen[$test].ContainsKey($round) -and $seen[$test][$round].Outcome -ne 'passed') {
+                      Say "      $($seen[$test][$round].Where): $($seen[$test][$round].Message)"
+                  }
+              }
+          }
+          Say ''
+          Say "passed in every round: $steady of $($all.Count)"
+          Say ''
+          Say 'slowest, by their slowest round:'
+          $seen.GetEnumerator() | ForEach-Object { [pscustomobject]@{ Test = $_.Key; Seconds = ($_.Value.Values | ForEach-Object { $_.Seconds } | Measure-Object -Maximum).Maximum } } |
+              Sort-Object Seconds -Descending | Select-Object -First 15 | ForEach-Object { Say ('  {0,6:0.0} s  {1}' -f $_.Seconds, $_.Test) }
+          $global:LASTEXITCODE = 0
 
       - name: Publish the results
         if: always()
