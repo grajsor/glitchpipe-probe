@@ -1,0 +1,56 @@
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+wsl-install: ok in 36 s
+wsl-setup: ok in 8 s
+wsl: 
+    NAME            STATE           VERSION
+    * Ubuntu-26.04    Running         2
+wsl user: uid=1000(probe) gid=1000(probe) groups=1000(probe)
+wsl system: running
+wsl drive: C:\ 9p rw,noatime,aname=drvfs;path=C:\;uid=1000;gid=1000;symlinkroot=/mnt/,cache=0x5,access=client,msize=65536,trans=fd,rfd=6,wfd=6
+
+up: ok in 57 s
+sshd: 
+    OpenSSH_10.2p1 Ubuntu-2ubuntu3.8, OpenSSL 3.5.5 27 Jan 2026
+    xrdp 0.10.1
+port 2222 from Windows: answers
+port 2223 from Windows: answers
+port 2224 from Windows: answers
+port 2225 from Windows: answers
+port 3390 from Windows: answers
+
+sshnet: ok in 49 s
+build: ok in 61 s
+publish: ok in 27 s
+GlitchPipe.exe: 78413700 bytes
+
+ssh: 142 tests, 142 passed, 0 FAILED, 0 skipped, 214 s, exit code 0
+  slowest:
+    00:00:15.693 A_program_that_stops_reading_keeps_its_tab
+    00:00:14.525 A_cut_upload_continues_where_it_stopped
+    00:00:13.153 A_cut_copy_leaves_no_whole_file
+    00:00:09.564 A_tunnel_forwards_a_local_port_through_a_jump_host
+    00:00:07.698 Typing_stays_quick_during_a_copy (ToHere)
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+windows: 10 tests, 10 passed, 0 FAILED, 0 skipped, 140 s, exit code 0
+  slowest:
+    00:00:25.881 The_form_and_host_keys
+    00:00:22.963 Connected_tab_programs_paste_and_close
+    00:00:17.029 Drawer_opens_over_a_session_without_resizing_it
+    00:00:14.182 A_flood_stays_bounded_and_ctrl_c_is_prompt
+    00:00:13.500 F5_copies_both_ways
+picture after: 1920 x 1080, in after-windows.png
+wsl at the end: 
+    NAME            STATE           VERSION
+    * Ubuntu-26.04    Running         2
+
+steps:
+  build: success
+  code: success
+  fixture: success
+  logs: success
+  ssh: success
+  ubuntu: success
+  windows: success

@@ -1,0 +1,14 @@
++ uname -a
+Linux runnervm8z2it 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
++ id probe
++ useradd -m -s /bin/bash -u 1000 probe
++ echo 'probe ALL=(ALL) NOPASSWD: ALL'
++ chmod 440 /etc/sudoers.d/probe
++ printf '[boot]\nsystemd=true\n[user]\ndefault=probe\n'
++ systemctl mask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service unattended-upgrades.service
+Created symlink '/etc/systemd/system/apt-daily.timer' → '/dev/null'.
+Created symlink '/etc/systemd/system/apt-daily-upgrade.timer' → '/dev/null'.
+Created symlink '/etc/systemd/system/apt-daily.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/apt-daily-upgrade.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/unattended-upgrades.service' → '/dev/null'.
++ echo 'DPkg::Lock::Timeout "300";'
