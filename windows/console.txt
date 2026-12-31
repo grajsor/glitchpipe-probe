@@ -1,0 +1,49 @@
+Test run for C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+  Passed Clicks_in_the_drawers_menus_and_the_cards_drop_downs_keep_them_open [7 s]
+  Passed Two_thousand_saved_sessions_open_and_filter [8 s]
+  Passed Drawer_drags_land_where_they_are_dropped [16 s]
+  Passed Drawer_drags_follow_the_filter_and_outside_changes [5 s]
+  Passed Drawer_lists_the_sessions_or_says_why_it_cannot [4 s]
+  Passed Import_from_ssh_config [7 s]
+  Passed Export_a_whole_profile [15 s]
+  Passed Import_from_putty [4 s]
+  Passed Import_from_securecrt [4 s]
+  Passed Import_limit_refuses_over_100 [2 s]
+  Passed A_local_tab_runs_a_program_and_restarts_after_it_exits [5 s]
+  Passed Settings_ok_apply_cancel_and_defaults [14 s]
+  Passed Closing_the_last_tab_leaves_the_empty_state [3 s]
+  Passed Tab_pills_reorder_by_dragging [13 s]
+  Passed A_window_that_starts_maximized_keeps_its_edges_on_screen [2 s]
+  Failed The_window_comes_back_where_it_was [1 s]
+  Error Message:
+   Assertion failed. Expected values to be equal within tolerance.
+the saved left
+
+expected: 100
+actual:   24
+delta:    2
+
+Assert.AreEqual(100 * scale, bounds.Left, <delta>)
+  Stack Trace:
+     at Ssh.Tests.AcceptanceTests.The_window_comes_back_where_it_was()
+   at Ssh.Tests.AcceptanceTests.The_window_comes_back_where_it_was()
+   at Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.Execution.TestMethodInfo.ExecuteInternalAsync(Object[] arguments, CancellationTokenSource timeoutTokenSource, TestInvocationState invocationState)
+  Passed Command_line_errors_end_their_tabs_without_dialogs [1 s]
+  Passed A_start_deletes_an_old_unpacked_copy_of_the_app [1 s]
+  Passed Real_input_clicks_a_button [1 s]
+  Passed The_maximized_window_stops_at_the_taskbar [1 s]
+  Passed The_form_is_a_dialog_over_the_window [2 s]
+  Passed Settings_is_a_dialog_over_the_window [9 s]
+  Passed An_ended_tab_greys_its_menu_and_the_grip_resizes [7 s]
+  Passed Many_tabs_scroll_with_fixed_arrows [33 s]
+  Passed The_form_and_its_forwards_fit_and_edit [26 s]
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+  Passed The_rdp_ended_card_fits [14 s]
+Results File: C:\Users\runneradmin\probe-results\windows\windows.trx
+
+Total tests: 26
+     Passed: 25
+     Failed: 1
+Test Run Failed.
+ Total time: 3.6637 Minutes

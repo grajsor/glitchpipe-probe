@@ -1,0 +1,77 @@
+code: 228c8b0fc4c21e6e1982f2eac9ee71e7e3edb14f 2026-12-31T14:26:56+01:00
+sshnet: ok in 49 s
+build: ok in 74 s
+publish: ok in 27 s
+GlitchPipe.exe: 78413678 bytes
+
+unit: 811 tests, 792 passed, 0 FAILED, 19 skipped, 44 s, exit code 0
+  NotExecuted Transport_sshnet_by_cipher ("aes256-gcm@openssh.com"): Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Screens: Assert.Inconclusive. set SSH_ACCEPTANCE=1 and SSH_CATALOGUE_OUT to render the screen catalogue
+  NotExecuted Terminal_putty: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Viewer: Assert.Inconclusive. set SSH_ACCEPTANCE=1 and SSH_CATALOGUE_OUT to render the screen catalogue
+  NotExecuted The_add_message_is_the_key_as_ssh_keygen_wrote_it ("client_ecdsa384","ecdsa 384"): Assert.Inconclusive. no client_ecdsa384 in tests/sshd/out. Run: wsl.exe -e bash tests/sshd/up.sh
+  NotExecuted Transport_native_openssh_to_nul: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Terminal_mobaxterm: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Terminal_securecrt: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Terminal_mobaxterm_session: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted The_add_message_is_the_key_as_ssh_keygen_wrote_it ("client_ed25519","ed25519"): Assert.Inconclusive. no client_ed25519 in tests/sshd/out. Run: wsl.exe -e bash tests/sshd/up.sh
+  NotExecuted Readme_screenshots: Assert.Inconclusive. set SSH_SCREENSHOTS=1 (or SSH_CATALOGUE_OUT) to retake the README screenshots
+  NotExecuted Terminal_this_app: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Files_this_app_against_sftp: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted The_add_message_is_the_key_as_ssh_keygen_wrote_it ("client_rsa3072","rsa 3072"): Assert.Inconclusive. no client_rsa3072 in tests/sshd/out. Run: wsl.exe -e bash tests/sshd/up.sh
+  NotExecuted Transport_app_session_discarding: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Terminal_windows_terminal_with_openssh: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted Transport_sshnet_by_cipher ("chacha20-poly1305@openssh.com"): Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  NotExecuted The_agent_lists_adds_and_removes_keys: Assert.Inconclusive. no client_ed25519_enc in tests/sshd/out. Run: wsl.exe -e bash tests/sshd/up.sh
+  NotExecuted Terminal_keystroke_echo_latency: Initialization method Ssh.Tests.Benchmarks.Initialize threw exception. Assert.Inconclusive. set SSH_BENCH=1 to run the benchmarks (they open windows and take minutes).
+  slowest:
+    00:00:03.940 A_release_signed_by_the_scripts_verifies_and_a_changed_byte_does_not
+    00:00:02.201 A_switch_of_the_settings_folder_loses_nothing
+    00:00:02.014 A_dead_x_server_never_holds_the_writer
+    00:00:02.011 A_refused_write_lets_a_block_through
+    00:00:02.003 A_listener_whose_pipe_is_taken_waits_instead_of_spinning
+
+terminal: 22 tests, 18 passed, 0 FAILED, 4 skipped, 13 s, exit code 0
+  NotExecuted Native_output_throughput ("colour"): Assert.Inconclusive. set SSH_BENCH=1
+  NotExecuted History_memory_profile: Assert.Inconclusive. set SSH_BENCH=1 and SSH_HISTORY_SIZE to one size
+  NotExecuted Native_output_throughput ("plain"): Assert.Inconclusive. set SSH_BENCH=1
+  NotExecuted Native_output_throughput ("plain-keywords"): Assert.Inconclusive. set SSH_BENCH=1
+  slowest:
+    00:00:01.902 Ris_and_erase_scrollback_empty_the_history
+    00:00:01.326 The_controls_buffer_stops_at_32767_rows
+    00:00:01.258 The_top_of_a_full_history_scrolls_and_selects (32000)
+    00:00:01.250 The_top_of_a_full_history_scrolls_and_selects (9001)
+    00:00:01.193 ScrollToBottom_moves_the_view_and_the_scrollbar
+
+screen: 1024 x 768, 32 bit
+
+windows: 26 tests, 25 passed, 1 FAILED, 0 skipped, 221 s, exit code 1
+  Failed The_window_comes_back_where_it_was: Assertion failed. Expected values to be equal within tolerance. / the saved left / 
+  slowest:
+    00:00:33.773 Many_tabs_scroll_with_fixed_arrows
+    00:00:26.008 The_form_and_its_forwards_fit_and_edit
+    00:00:16.468 Drawer_drags_land_where_they_are_dropped
+    00:00:15.422 Export_a_whole_profile
+    00:00:14.678 Settings_ok_apply_cancel_and_defaults
+picture after: 1024 x 768, in after-windows.png
+
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+
+windows-big: 26 tests, 26 passed, 0 FAILED, 0 skipped, 220 s, exit code 0
+  slowest:
+    00:00:33.767 Many_tabs_scroll_with_fixed_arrows
+    00:00:26.152 The_form_and_its_forwards_fit_and_edit
+    00:00:16.645 Drawer_drags_land_where_they_are_dropped
+    00:00:15.128 Settings_ok_apply_cancel_and_defaults
+    00:00:14.732 Export_a_whole_profile
+picture after: 1920 x 1080, in after-windows-big.png
+
+steps:
+  build: success
+  code: success
+  standin: success
+  terminal: success
+  unit: success
+  windows: failure
+  windows_big: success

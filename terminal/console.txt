@@ -1,0 +1,32 @@
+Test run for C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+  Passed SetHistorySize_refuses_out_of_range [34 ms]
+  Passed A_history_size_applies_to_the_next_terminal [302 ms]
+  Passed Ris_and_erase_scrollback_empty_the_history [1 s]
+  Passed Find_counts_steps_wraps_and_scrolls_the_match_into_view [419 ms]
+  Passed A_find_in_a_full_history_is_quick [624 ms]
+  Passed Clearing_a_find_leaves_no_selection [71 ms]
+  Passed Select_all_selects_the_history_too [601 ms]
+  Passed A_link_is_found_at_its_cells [101 ms]
+  Passed Keywords_are_whole_words_case_ignored_and_cost_nothing_when_off [79 ms]
+  Passed A_keyword_regex_is_found_by_its_timer_and_dropped_when_its_cells_change [451 ms]
+  Passed A_hovered_link_is_reported_and_moving_away_clears_it [190 ms]
+  Passed Double_click_uses_the_set_delimiters_and_reading_leaves_the_selection [867 ms]
+  Passed Taking_the_selection_clears_it [154 ms]
+  Skipped History_memory_profile [10 ms]
+  Skipped Native_output_throughput ("plain") [1 ms]
+  Skipped Native_output_throughput ("plain-keywords") [< 1 ms]
+  Skipped Native_output_throughput ("colour") [< 1 ms]
+  Passed The_top_of_a_full_history_scrolls_and_selects (9001) [1 s]
+  Passed The_top_of_a_full_history_scrolls_and_selects (32000) [1 s]
+  Passed The_controls_buffer_stops_at_32767_rows [1 s]
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+  Passed ScrollToBottom_moves_the_view_and_the_scrollbar [1 s]
+  Passed SetSnapOnInput_accepts_both [59 ms]
+Results File: C:\Users\runneradmin\probe-results\terminal\terminal.trx
+
+Test Run Successful.
+Total tests: 22
+     Passed: 18
+    Skipped: 4
+ Total time: 11.8272 Seconds
