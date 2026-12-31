@@ -1,0 +1,67 @@
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2225 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2225.
+debug1: Forked child 6285.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 43630 on 127.0.0.1 port 2225 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 43630
+debug1: child_close: enter
+debug1: child_reap: preauth child 6285 for connection from 127.0.0.1 to 127.0.0.1 exited with status 255
+debug1: Received SIGHUP; waiting for children
+Received SIGHUP; restarting.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 2225 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2225.
+debug1: Forked child 6663.
+debug1: Set /proc/self/oom_score_adj to 0
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026
+debug1: network sockets: 7, 7
+Connection from 127.0.0.1 port 49884 on 127.0.0.1 port 2225 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+debug1: Remote protocol version 2.0, remote software version Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: compat_banner: no match: Renci.SshNet.SshClient.2026.0.1_fkshh.42
+debug1: mm_answer_state: config len 1336
+debug1: sshd-auth version OpenSSH_10.2, OpenSSL 3.5.5 27 Jan 2026 [preauth]
+debug1: permanently_set_uid: 986/65534 [preauth]
+debug1: list_hostkey_types: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: sntrup761x25519-sha512 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 0
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 4294967296 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 4294967296 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: userauth-request for user sshtest service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: PAM: initializing for "sshtest" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "127.0.0.1"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user sshtest service ssh-connection method gssapi-with-mic [preauth]
+debug1: attempt 1 failures 0 [preauth]
+Postponed gssapi-with-mic for sshtest from 127.0.0.1 port 49884 ssh2 [preauth]
+Connection closed by authenticating user sshtest 127.0.0.1 port 49884 [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: mm_reap: child exited with status 255
+debug1: do_cleanup
+debug1: PAM: cleanup
+debug1: Killing privsep child 6664
+debug1: audit_event: unhandled event 12
+debug1: child_close: enter
+debug1: child_reap: preauth child 6663 for connection from 127.0.0.1 to 127.0.0.1 exited after unsuccessful auth attempt

@@ -1,0 +1,48 @@
+processor: AMD EPYC 7763 64-Core Processor
+usable: yes
+code: 401dcc68cbce39665a94063f9b0a8532749d2da2 2026-12-31T17:54:38+01:00
+sshnet: ok in 1 s
+build: ok in 107 s
+publish: ok in 24 s
+GlitchPipe.exe: 78413499 bytes
+build: ready in 134 s
+  wsl-import: ok in 12 s
+  up: ok in 19 s
+  linux: ready in 33 s
+linux: exit code 0
+setup, both at once: 134 s
+rights: Mandatory Label\High Mandatory Level:(NW)
+asked for 1920 x 1080, Windows answered 0 (0 is yes)
+screen: 1920 x 1080, 32 bit
+minimized: WindowsTerminal
+minimized: wslsettings
+
+part 5 of 6: 31 of 189 window tests, taken after 4 s
+pointer parked: True
+
+part5: 29 tests, 29 passed, 0 FAILED, 0 skipped, 313 s, exit code 0
+  slowest:
+    00:00:42.633 The_file_keys_work
+    00:00:24.605 Forwards_warn_refuse_and_the_card_follows_the_tab
+    00:00:24.578 A_background_tab_shows_new_output
+    00:00:16.593 Drawer_opens_over_a_session_without_resizing_it
+    00:00:15.821 Connected_tab_clicks_and_double_clicks
+pointer parked: True
+
+part5-restart: 2 tests, 2 passed, 0 FAILED, 0 skipped, 47 s, exit code 0
+  slowest:
+    00:00:27.762 The_form_connects_refuses_and_asks
+    00:00:17.504 Reconnect_asks_for_the_proxy_password
+picture after: 1920 x 1080, in after-windows.png
+no part left after 370 s
+
+steps:
+  code: success
+  logs: success
+  processor: success
+  restore_nuget: success
+  restore_sshnet: success
+  restore_ubuntu: success
+  rights: success
+  setup: success
+  windows: success
