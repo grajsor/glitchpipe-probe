@@ -1,0 +1,26 @@
+2026-12-31T17:30:07.8854970+00:00 startup phase=on-startup ms=173
+2026-12-31T17:30:07.9374458+00:00 startup phase=before-window ms=225
+2026-12-31T17:30:08.0539126+00:00 startup phase=xaml-done ms=341
+2026-12-31T17:30:08.0870607+00:00 startup phase=window-built ms=374
+2026-12-31T17:30:08.0957244+00:00 startup phase=show-called ms=383
+2026-12-31T17:30:08.1784296+00:00 startup phase=loaded ms=466
+2026-12-31T17:30:08.2229693+00:00 startup phase=show-returned ms=510
+2026-12-31T17:30:08.2436356+00:00 stall priority=Input waited=224 from=MainWindow.InitializeComponent
+2026-12-31T17:30:08.2500976+00:00 startup phase=window-shown ms=537
+2026-12-31T17:30:08.2752825+00:00 startup phase=crash-notice-done ms=562
+2026-12-31T17:30:08.2755709+00:00 startup phase=questions-waited ms=563
+2026-12-31T17:30:08.3918116+00:00 startup phase=first-terminal ms=679
+2026-12-31T17:30:08.3954533+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:30:08.4077473+00:00 startup phase=restore-built ms=695
+2026-12-31T17:30:08.4139310+00:00 startup phase=restore-connects ms=701
+2026-12-31T17:30:08.4342498+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:30:08.4466759+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:30:08.4585877+00:00 stall priority=Background waited=243 from=App.OnStartup
+2026-12-31T17:30:08.4588806+00:00 stall priority=ContextIdle waited=476 from=MainWindow.InitializeComponent
+2026-12-31T17:30:08.4602934+00:00 stall priority=ContextIdle waited=468 from=MainWindow.InitializeComponent
+2026-12-31T17:30:08.4612413+00:00 stall priority=ContextIdle waited=329 from=MainWindow.BuildStrip
+2026-12-31T17:30:08.5267161+00:00 startup phase=jumplist-done ms=814
+2026-12-31T17:30:08.5268225+00:00 startup phase=first-idle ms=814
+2026-12-31T17:30:08.7852663+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:30:08.8164939+00:00 startup phase=startup-tabs-done ms=1104
+2026-12-31T17:30:08.9352723+00:00 ui-load uia-calls=3135 uia-ms=27 ui-ms=401 gen2=0
