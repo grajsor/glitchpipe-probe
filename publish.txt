@@ -1,0 +1,17 @@
+
+== ssh.net ==
+
+== publish ==
+SDK 11.0.101
+  Determining projects to restore...
+  Restored C:\Users\runneradmin\glitchpipe\src\Ssh.App\Ssh.App.csproj (in 49 ms).
+  Ssh.App -> C:\Users\runneradmin\glitchpipe\src\Ssh.App\bin\Release\net11.0-windows\win-x64\GlitchPipe.dll
+C:\Program Files\dotnet\sdk\11.0.101\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.Publish.targets(1345,5): warning NETSDK1244: 'IncludeAllContentForSelfExtract' enables a legacy compatibility mode that extracts all managed assemblies to disk at startup. Prefer the default in-memory single-file behavior by removing the 'IncludeAllContentForSelfExtract' property from your project. [C:\Users\runneradmin\glitchpipe\src\Ssh.App\Ssh.App.csproj]
+  Ssh.App -> C:\Users\runneradmin\glitchpipe\artifacts\publish\
+built C:\Users\runneradmin\glitchpipe\GlitchPipe.exe (78,413,563 bytes, 74.8 MiB)
+
+phase timings:
+  ssh.net            0.8 s
+  publish           21.2 s
+  overhead           0.2 s
+  total             22.3 s

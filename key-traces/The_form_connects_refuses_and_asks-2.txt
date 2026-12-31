@@ -1,0 +1,221 @@
+2026-12-31T17:08:17.9795027+00:00 startup phase=on-startup ms=174
+2026-12-31T17:08:18.0499276+00:00 startup phase=before-window ms=244
+2026-12-31T17:08:18.2297222+00:00 startup phase=xaml-done ms=424
+2026-12-31T17:08:18.2817718+00:00 startup phase=window-built ms=476
+2026-12-31T17:08:18.2971913+00:00 startup phase=show-called ms=492
+2026-12-31T17:08:18.4101248+00:00 startup phase=loaded ms=604
+2026-12-31T17:08:18.4626653+00:00 startup phase=show-returned ms=657
+2026-12-31T17:08:18.4882078+00:00 stall priority=Input waited=313 from=MainWindow.InitializeComponent
+2026-12-31T17:08:18.4922577+00:00 startup phase=window-shown ms=687
+2026-12-31T17:08:18.5176190+00:00 startup phase=crash-notice-done ms=712
+2026-12-31T17:08:18.5179864+00:00 startup phase=questions-waited ms=712
+2026-12-31T17:08:18.7296417+00:00 startup phase=startup-tabs-done ms=924
+2026-12-31T17:08:18.7351812+00:00 stall priority=Input waited=306 from=MainWindow.<.ctor>b__574_15
+2026-12-31T17:08:18.7368631+00:00 stall priority=Input waited=296 from=App.OnStartup
+2026-12-31T17:08:18.7370633+00:00 stall priority=Input waited=244 from=MainWindow.ShowBuildAge
+2026-12-31T17:08:18.7676998+00:00 stall priority=Background waited=312 from=App.OnStartup
+2026-12-31T17:08:18.7790252+00:00 stall priority=ContextIdle waited=661 from=MainWindow.InitializeComponent
+2026-12-31T17:08:18.7797576+00:00 stall priority=ContextIdle waited=646 from=MainWindow.InitializeComponent
+2026-12-31T17:08:18.7807738+00:00 stall priority=ContextIdle waited=432 from=MainWindow.BuildStrip
+2026-12-31T17:08:18.8301451+00:00 startup phase=jumplist-done ms=1024
+2026-12-31T17:08:18.8302541+00:00 startup phase=first-idle ms=1025
+2026-12-31T17:08:19.0486952+00:00 ui-load uia-calls=2254 uia-ms=64 ui-ms=409 gen2=0
+2026-12-31T17:08:19.4033585+00:00 stall priority=Input waited=202 from=App.Main
+2026-12-31T17:08:19.4698774+00:00 stall priority=Background waited=273 from=App.Main
+2026-12-31T17:08:19.4702107+00:00 stall priority=ContextIdle waited=273 from=App.Main
+2026-12-31T17:08:20.0488838+00:00 ui-load uia-calls=1121 uia-ms=50 ui-ms=74 gen2=0
+2026-12-31T17:08:21.0538382+00:00 ui-load uia-calls=3278 uia-ms=46 ui-ms=1672 gen2=0
+2026-12-31T17:08:21.2100072+00:00 startup phase=first-terminal ms=3404
+2026-12-31T17:08:21.2329112+00:00 ssh-connect runneradmin@127.0.0.1:1
+2026-12-31T17:08:22.0487027+00:00 ui-load uia-calls=2121 uia-ms=31 ui-ms=162 gen2=0
+2026-12-31T17:08:23.0475200+00:00 ui-load uia-calls=33 uia-ms=0 ui-ms=1 gen2=0
+2026-12-31T17:08:23.5273471+00:00 ssh-connect runneradmin@127.0.0.1:1
+2026-12-31T17:08:24.0627652+00:00 ui-load uia-calls=125 uia-ms=2 ui-ms=39 gen2=0
+2026-12-31T17:08:25.0532072+00:00 ui-load uia-calls=42 uia-ms=0 ui-ms=1 gen2=0
+2026-12-31T17:08:25.9041188+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:08:26.0477906+00:00 ui-load uia-calls=1989 uia-ms=23 ui-ms=111 gen2=0
+2026-12-31T17:08:27.0471212+00:00 ui-load uia-calls=6714 uia-ms=142 ui-ms=295 gen2=0
+2026-12-31T17:08:27.1400946+00:00 stall priority=Input waited=464 from=App.Main
+2026-12-31T17:08:27.1403714+00:00 stall priority=Input waited=462 from=MainWindow.RegisterTab
+2026-12-31T17:08:27.1408360+00:00 stall priority=Input waited=463 from=SessionView.set_IsActive
+2026-12-31T17:08:27.1411699+00:00 stall priority=Input waited=445 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1856070+00:00 stall priority=Background waited=511 from=App.Main
+2026-12-31T17:08:27.1859792+00:00 stall priority=Background waited=490 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1862708+00:00 stall priority=Background waited=490 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1863965+00:00 stall priority=Background waited=490 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1866231+00:00 stall priority=Background waited=490 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1894442+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1896192+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1897034+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1898175+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1898873+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1899632+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1900266+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1902021+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1902650+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1903255+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1903821+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1904725+00:00 stall priority=Background waited=493 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1905493+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1907628+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1908900+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1920963+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1922379+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1923108+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1923783+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1924388+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1924980+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1926930+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1927921+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1928667+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1929282+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1929886+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1930477+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1931073+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1931659+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1932595+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1933183+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1934130+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1934710+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1935266+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1935828+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1936391+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1936948+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1937643+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1938193+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1938753+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1939317+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1940280+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1941101+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1941747+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1942318+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1942886+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1943458+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1944023+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1944653+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1945244+00:00 stall priority=Background waited=494 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1945977+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1946983+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1949244+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1949868+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1952633+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1953237+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1953825+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1954400+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1955022+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1955610+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1956208+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1956772+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1957336+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1957897+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1958478+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1959038+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1959599+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1960175+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1960743+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1961299+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1961853+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1962418+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1962982+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1963541+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1964112+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1964665+00:00 stall priority=Background waited=495 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1965587+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1966169+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1967061+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1968464+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1969087+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1969677+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1970589+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1971172+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1973020+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1973942+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1974530+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1976292+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1976877+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1978739+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1979433+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1980021+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1980605+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1981176+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1981735+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1982309+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1982864+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1983426+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1983974+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1984520+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1985079+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1985636+00:00 stall priority=Background waited=496 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1987279+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1988632+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1990247+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1991169+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1993079+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1993656+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1994886+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1995480+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1996053+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1996617+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1997174+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1997737+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1998295+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1998855+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.1999420+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2000317+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2000930+00:00 stall priority=Background waited=498 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2001578+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2003442+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2004519+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2005233+00:00 stall priority=Background waited=497 from=SessionView.RefreshFormButtons
+2026-12-31T17:08:27.2005806+00:00 stall priority=ContextIdle waited=527 from=App.Main
+2026-12-31T17:08:28.0478965+00:00 ui-load uia-calls=2228 uia-ms=22 ui-ms=529 gen2=0
+2026-12-31T17:08:29.0477628+00:00 ui-load uia-calls=70 uia-ms=1 ui-ms=2 gen2=0
+2026-12-31T17:08:30.0476084+00:00 ui-load uia-calls=70 uia-ms=1 ui-ms=5 gen2=0
+2026-12-31T17:08:31.0480040+00:00 ui-load uia-calls=72 uia-ms=1 ui-ms=2 gen2=0
+2026-12-31T17:08:32.0471488+00:00 ui-load uia-calls=10916 uia-ms=115 ui-ms=265 gen2=0
+2026-12-31T17:08:33.0512735+00:00 ui-load uia-calls=1770 uia-ms=38 ui-ms=81 gen2=0
+2026-12-31T17:08:34.0706423+00:00 ui-load uia-calls=2567 uia-ms=24 ui-ms=1701 gen2=0
+2026-12-31T17:08:34.3044420+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:08:34.5133259+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:08:35.0545197+00:00 ui-load uia-calls=13031 uia-ms=168 ui-ms=217 gen2=0
+2026-12-31T17:08:35.3111790+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:35.3332793+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:08:35.5036500+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5060784+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5063518+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5064892+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5065697+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5066283+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5066660+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5067025+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5067412+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5067737+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5068053+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5068352+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5068644+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:35.5419967+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:36.0478760+00:00 ui-load uia-calls=5125 uia-ms=53 ui-ms=113 gen2=0
+2026-12-31T17:08:36.2848028+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:36.4908898+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0x1A02A2
+2026-12-31T17:08:36.4945627+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:36.4988215+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:08:37.0381488+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:37.0597427+00:00 ui-load uia-calls=1927 uia-ms=20 ui-ms=56 gen2=0
+2026-12-31T17:08:37.1950778+00:00 focus queue focus=0x1A02A2 input=0x0 active=0x230308 foreground=0x230308 popup=0xB0078 main=0x230308 cancel=False
+2026-12-31T17:08:37.2047577+00:00 focus question-open setfocus=ok focus=0xB0078 input=0x20002 active=0xB0078 foreground=0xB0078 popup=0xB0078 main=0x230308 cancel=False
+2026-12-31T17:08:37.2097407+00:00 focus question-callback waited=4 focus=0xB0078 input=0x0 active=0xB0078 foreground=0xB0078 popup=0xB0078 main=0x230308 cancel=False
+2026-12-31T17:08:37.2110103+00:00 focus question-idle focus=0xB0078 input=0x0 active=0xB0078 foreground=0xB0078 popup=0xB0078 main=0x230308 cancel=False
+2026-12-31T17:08:38.0473967+00:00 ui-load uia-calls=10946 uia-ms=152 ui-ms=322 gen2=0
+2026-12-31T17:08:38.2946784+00:00 ssh-connect sshtest@127.0.0.1:2222
+2026-12-31T17:08:38.6671258+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:38.6808536+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
+2026-12-31T17:08:38.9958634+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xE0392
+2026-12-31T17:08:38.9962972+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xE0392
+2026-12-31T17:08:38.9964545+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xE0392
+2026-12-31T17:08:38.9965411+00:00 filter char char=printable decision=pass scrolled=0->0 hwnd=0xE0392
+2026-12-31T17:08:39.0268395+00:00 filter char char=0x0D decision=pass scrolled=0->0 hwnd=0xE0392
+2026-12-31T17:08:39.0431893+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2026-12-31T17:08:39.0466006+00:00 ui-load uia-calls=11528 uia-ms=130 ui-ms=268 gen2=0
+2026-12-31T17:08:40.0558985+00:00 ui-load uia-calls=15797 uia-ms=191 ui-ms=283 gen2=0
+2026-12-31T17:08:40.0949252+00:00 ssh-connect sshtest@127.0.0.1:2225
+2026-12-31T17:08:41.0484808+00:00 ui-load uia-calls=14129 uia-ms=171 ui-ms=250 gen2=0
