@@ -1,8 +1,7 @@
-# The tenth look at GitHub's free Windows machines, 2 of them: does our test
-# server run on WSL 1, which starts no virtual machine, and do the SSH tests
-# pass against it? One with Ubuntu 26.04, one with 24.04. No window tests, no
-# secret; the only action is GitHub's own cache. The answers are in the branches
-# results-wsl1-<Ubuntu>.
+# The eleventh look at GitHub's free Windows machines, 2 of them: the tenth
+# again, with what stopped it worked around. On WSL 1 systemd's helper cannot
+# read its files, and with it Ubuntu 26.04's openssh-server is not installed.
+# The answers are in the branches results-wsl1-again-<machine>.
 name: probe
 
 on:
@@ -352,6 +351,15 @@ env:
     # Without systemd a package would start its own server from its init script.
     printf '#!/bin/sh\nexit 101\n' >/usr/sbin/policy-rc.d
     chmod 755 /usr/sbin/policy-rc.d
+    # On WSL 1 these two fail on their own files, and take openssh-server's
+    # install with them; they would make the users and folders made here.
+    for helper in systemd-sysusers systemd-tmpfiles; do
+      dpkg-divert --local --rename --add "/usr/bin/$helper"
+      printf '#!/bin/sh\nexit 0\n' >"/usr/bin/$helper"
+      chmod 755 "/usr/bin/$helper"
+    done
+    getent group _ssh || groupadd --system _ssh
+    id sshd || useradd --system --no-create-home --home-dir /run/sshd --shell /usr/sbin/nologin --gid nogroup sshd
     packages=$(sed -n 's/^for p in \(openssh-server.*\); do$/\1/p' glitchpipe/tests/sshd/up.sh)
     test -n "$packages"
     export DEBIAN_FRONTEND=noninteractive
@@ -398,9 +406,14 @@ env:
     wsl.exe --set-default $ubuntu
     if ($LASTEXITCODE -ne 0) { throw "$ubuntu is not there ($LASTEXITCODE)" }
     Start-Process wsl.exe -ArgumentList '-e', 'sleep', 'infinity' -WindowStyle Hidden
+    wsl.exe -u root -e mkdir -p -m 755 /run/sshd
     Set-Location $code
     try { Invoke-Timed 'up' { wsl.exe -e bash tests/sshd/up.sh } }
-    catch { Get-Content "$results\up.txt" -Tail 8 | ForEach-Object { Say "  $_" }; throw }
+    catch {
+        Get-Content "$results\up.txt" -Tail 8 | ForEach-Object { Say "  $_" }
+        Ask 'server logs' { wsl.exe -u root -e bash -c 'cd tests/sshd/out && tail -n 15 *.log krb5/*.log' }
+        throw
+    }
     Say ('linux: ready in {0:0} s' -f $began.Elapsed.TotalSeconds)
 
   SETUP: |
@@ -435,16 +448,16 @@ env:
 
 jobs:
   tests:
-    name: WSL 1, Ubuntu ${{ matrix.ubuntu }}
+    name: WSL 1, machine ${{ matrix.machine }}
     runs-on: windows-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        ubuntu: ['26.04', '24.04']
+        machine: [1, 2]
     env:
-      UBUNTU: ${{ matrix.ubuntu }}
-      RESULTS_NAME: wsl1-${{ matrix.ubuntu }}
+      UBUNTU: '26.04'
+      RESULTS_NAME: wsl1-again-${{ matrix.machine }}
     steps:
       - name: Get the code
         id: code
@@ -485,13 +498,15 @@ jobs:
 
       - name: SSH tests
         id: ssh
-        if: steps.setup.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 20
         env:
           SSH_FIXTURE_UP: '1'
         run: |
           Invoke-Expression $env:HELPERS
+          # Also when only a part of the test server is missing, such as RDP.
+          $client = [Net.Sockets.TcpClient]::new('127.0.0.1', 2222)
+          $client.Dispose()
           Invoke-Tests 'ssh' 'FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests'
 
       - name: Publish the results
