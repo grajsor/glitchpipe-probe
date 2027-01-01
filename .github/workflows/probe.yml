@@ -1,24 +1,16 @@
-# Can one of GitHub's free Windows machines be its own remote desktop? Then the
-# real-Windows RDP tests, which today need a machine in our own network, could
-# run there too. Three machines try the same, so that one's luck is seen.
+# Second look at Remote Desktop on GitHub's Windows machines, only at one
+# question: by which address does Ubuntu (WSL) reach the Remote Desktop of the
+# machine it runs on? The two tests through a jump host need one that works
+# from Ubuntu and from Windows itself. Nothing of the app is built or tested.
 #
-# For the throwaway repository glitchpipe-probe, IN PLACE OF its
-# .github/workflows/probe.yml: that older file starts by itself at every push.
-# This one starts only by hand: Actions, probe-rdp, Run workflow.
-#
-# What it does to the machine, which GitHub throws away afterwards: switches
-# Remote Desktop on, and makes an ordinary user with a password made up there.
-# It opens nothing in the firewall, and nobody can connect to these machines
-# from outside. It uses no secret of ours and nobody else's actions.
-#
-# Left out: the two tests through a jump host, which need Linux beside it.
-#
-# A step may fail without stopping the publishing, so a green run means only
-# that the probe got to its end. The answers: branches results-rdp-1 to -3,
-# summary.txt first. Everybody can read them.
-name: probe-rdp
+# For the throwaway repository glitchpipe-probe, in place of its
+# .github/workflows/probe.yml. The push starts it. No secret of ours, and
+# nobody else's actions. The answers: branches results-rdp2-1 to -3.
+name: probe-rdp-2
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 # Only to write the results-* branches of this repository.
@@ -31,10 +23,8 @@ defaults:
 
 env:
   CODE_URL: https://github.com/grajsor/glitchpipe.git
-  # One commit for every machine, also when master moves meanwhile.
   CODE_COMMIT: d130f0ecac92c7569e38c6e38a71b6fb452a92e1
-  DOTNET_NOLOGO: '1'
-  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  WSL_UTF8: '1'
   # Each step runs these first: Invoke-Expression $env:HELPERS
   HELPERS: |
     Set-StrictMode -Version 3
@@ -60,273 +50,127 @@ env:
         Say "${What}: $answer"
     }
 
-    # A program that must succeed, with its time and its whole output in a file.
-    function Invoke-Timed([string]$What, [scriptblock]$Work) {
-        $watch = [Diagnostics.Stopwatch]::StartNew()
-        $global:LASTEXITCODE = 0
-        & $Work 2>&1 | Tee-Object -FilePath (Join-Path $results "$What.txt") | Out-Host
-        if ($LASTEXITCODE -ne 0) {
-            Say ('{0}: FAILED after {1:0} s, exit code {2}' -f $What, $watch.Elapsed.TotalSeconds, $LASTEXITCODE)
-            throw "$What ended with $LASTEXITCODE"
-        }
-        Say ('{0}: ok in {1:0} s' -f $What, $watch.Elapsed.TotalSeconds)
-    }
-
-    function Invoke-Tests([string]$Label, [string]$Filter) {
-        Set-Location $code
-        $folder = Join-Path $results $Label
-        New-Item -ItemType Directory -Force $folder | Out-Null
-        $watch = [Diagnostics.Stopwatch]::StartNew()
-        dotnet test tests\Ssh.Tests\Ssh.Tests.csproj -c Release --no-build --filter $Filter `
-            --results-directory $folder --blame-hang-timeout 8m --blame-hang-dump-type none `
-            --logger "trx;LogFileName=$Label.trx" --logger 'console;verbosity=normal' `
-            -- RunConfiguration.TreatNoTestsAsError=true 2>&1 | Tee-Object -FilePath (Join-Path $folder 'console.txt') | Out-Host
-        $exit = $LASTEXITCODE
-        $trx = Join-Path $folder "$Label.trx"
-        if (-not (Test-Path $trx)) { throw "$Label left no result file, exit code $exit; see $Label/console.txt" }
-        $xml = [xml]::new()
-        $xml.Load($trx)
-        $ran = @($xml.SelectNodes("//*[local-name()='UnitTestResult']"))
-        $passed = @($ran | Where-Object { $_.GetAttribute('outcome') -eq 'Passed' }).Count
-        Say ''
-        Say ('{0}: {1} of {2} tests passed, {3:0} s' -f $Label, $passed, $ran.Count, $watch.Elapsed.TotalSeconds)
-        foreach ($test in $ran) {
-            $time = $test.GetAttribute('duration')
-            $line = "  $($test.GetAttribute('outcome')) $(if ($time) { $time.Substring(0, 10) }) $($test.GetAttribute('testName'))"
-            $node = $test.SelectSingleNode(".//*[local-name()='Message']")
-            if ($node) { $line += ': ' + (($node.InnerText.Trim() -split '\r?\n' | Select-Object -First 3) -join ' / ') }
-            Say $line
-        }
-        # A skipped test is no answer either.
-        if ($exit -ne 0 -or $passed -ne $ran.Count) { throw "${Label}: not every test passed" }
-    }
-
-    # What answers on the remote desktop port, asked as a client asks first.
-    function Get-RdpAnswer([string]$Address) {
+    # What answers on a remote desktop port, asked as a client asks first.
+    function Get-RdpAnswer([string]$Address, [int]$Port = 3389) {
         $client = [Net.Sockets.TcpClient]::new()
         try {
-            if (-not $client.ConnectAsync($Address, 3389).Wait(3000)) { return 'no answer' }
+            if (-not $client.ConnectAsync($Address, $Port).Wait(5000)) { return 'no answer' }
             $stream = $client.GetStream()
             $stream.ReadTimeout = 5000
             $stream.Write([byte[]](3, 0, 0, 19, 14, 0xE0, 0, 0, 0, 0, 0, 1, 0, 8, 0, 3, 0, 0, 0), 0, 19)
             $answer = [byte[]]::new(19)
             $read = $stream.Read($answer, 0, 19)
-            if ($read -lt 19 -or $answer[5] -ne 0xD0) { return "something else ($read bytes)" }
-            if ($answer[11] -ne 2) { return "remote desktop, but it refused (code $($answer[15]))" }
-            return 'remote desktop, ' + $(switch ($answer[15]) { 0 { 'old security' } 1 { 'TLS' } 2 { 'network level authentication' } default { "protocol $_" } })
+            if ($read -lt 19 -or $answer[5] -ne 0xD0 -or $answer[11] -ne 2) { return "no remote desktop ($read bytes)" }
+            return 'REMOTE DESKTOP'
         }
         catch { return "no answer: $($_.Exception.GetBaseException().Message)" }
         finally { $client.Dispose() }
     }
 
-    function Save-Picture([string]$Name) {
-        Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-        $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
-        $bitmap = [Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
-        $graphics = [Drawing.Graphics]::FromImage($bitmap)
-        try {
-            $graphics.CopyFromScreen($bounds.Left, $bounds.Top, 0, 0, $bounds.Size)
-            $bitmap.Save((Join-Path $results "$Name.png"), [Drawing.Imaging.ImageFormat]::Png)
-        }
-        finally { $graphics.Dispose(); $bitmap.Dispose() }
-        "$($bounds.Width) x $($bounds.Height), in $Name.png"
+    # The same question, asked by Ubuntu.
+    function Get-UbuntuAnswer([string]$Address) {
+        Set-Location $results
+        [IO.File]::WriteAllText("$results\reach.sh", $env:REACH)
+        $answer = (wsl.exe -e bash ./reach.sh $Address 2>&1 | Out-String).Trim()
+        $global:LASTEXITCODE = 0
+        $answer
     }
+  REACH: |
+    # 19 bytes back, the sixth d0 and the twelfth 02: a remote desktop server.
+    answer=$(timeout 8 bash -c '
+      exec 3<>"/dev/tcp/$1/${2:-3389}" || exit 1
+      printf "\x03\x00\x00\x13\x0e\xe0\x00\x00\x00\x00\x00\x01\x00\x08\x00\x03\x00\x00\x00" >&3
+      head -c 19 <&3 | od -An -v -tx1 | tr -d " \n"' reach "$1" "$2" 2>&1)
+    code=$?
+    case "$answer" in
+      03000013??d0??????????02*) echo 'REMOTE DESKTOP' ;;
+      *) echo "no answer (code $code) ${answer:0:160}" ;;
+    esac
 
 jobs:
-  rdp:
+  address:
     name: machine ${{ matrix.machine }}
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         machine: [1, 2, 3]
     env:
-      RESULTS_NAME: rdp-${{ matrix.machine }}
+      RESULTS_NAME: rdp2-${{ matrix.machine }}
     steps:
-      - name: The machine as it comes
-        id: look
-        continue-on-error: true
+      # First of all: starting WSL 2 can freeze a machine with this processor
+      # for good (https://github.com/actions/runner-images/issues/14938).
+      - name: Processor
+        id: processor
         run: |
           Invoke-Expression $env:HELPERS
-          $ts = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server'
-          Ask 'windows' { $os = Get-CimInstance Win32_OperatingSystem; "$($os.Caption) $($os.Version)" }
-          Ask 'processor' { (Get-CimInstance Win32_Processor | Select-Object -First 1).Name }
-          Ask 'remote desktop refused (1 is yes)' { Get-ItemPropertyValue $ts fDenyTSConnections }
-          Ask 'rules from a policy' { reg.exe query 'HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services' /s }
-          Ask 'service' { Get-Service TermService | Format-List Status, StartType }
-          Ask 'server role for more sessions' { (Get-WindowsFeature RDS-RD-Server).InstallState }
-          Ask 'port 3389' { Get-RdpAnswer '127.0.0.1' }
-          Ask 'firewall' { Get-NetFirewallProfile -PolicyStore ActiveStore | Format-Table Name, Enabled, DefaultInboundAction }
-          Ask 'firewall, remote desktop' { Get-NetFirewallRule -Group '@FirewallAPI.dll,-28752' | Format-Table Name, Enabled, Direction, Action }
-          Ask 'sessions' { qwinsta.exe }
+          $name = (Get-CimInstance Win32_Processor | Select-Object -First 1).Name.Trim()
+          if (-not $name) { throw 'the processor has no name' }
+          $usable = $name -notmatch '9V45'
+          Say "processor: $name$(if (-not $usable) { ', NOT USED' })"
+          "usable=$("$usable".ToLowerInvariant())" | Add-Content $env:GITHUB_OUTPUT -Encoding utf8
 
-      # Question 1. Without it nothing below runs, and the build is saved.
-      - name: Remote Desktop, switched on
-        id: remote
-        continue-on-error: true
-        timeout-minutes: 5
-        run: |
-          Invoke-Expression $env:HELPERS
-          $ts = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server'
-          Set-ItemProperty $ts fDenyTSConnections 0
-          Set-ItemProperty "$ts\WinStations\RDP-Tcp" UserAuthentication 1 # as Windows has it by default
-          Start-Service TermService
-          function Wait-Port {
-              foreach ($second in 1..20) {
-                  if ((Get-RdpAnswer '127.0.0.1') -like 'remote desktop,*') { return $true }
-                  Start-Sleep 1
-              }
-              $false
-          }
-          $open = Wait-Port
-          if (-not $open) {
-              Say 'the port did not open by itself: the service is started again'
-              Restart-Service TermService -Force
-              $open = Wait-Port
-          }
-          foreach ($address in '127.0.0.1', '127.0.0.2', $env:COMPUTERNAME) { Ask "port 3389 at $address" { Get-RdpAnswer $address } }
-          Ask 'sessions' { qwinsta.exe }
-          if (-not $open) { throw 'Remote Desktop does not answer' }
-
-      - name: A user for it
-        id: user
-        if: steps.remote.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 5
-        run: |
-          Invoke-Expression $env:HELPERS
-          # 14 characters: net.exe asks a question above that.
-          $letters = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-          $password = 'Rd7' + -join (1..11 | ForEach-Object { $letters[[Security.Cryptography.RandomNumberGenerator]::GetInt32($letters.Length)] })
-          Write-Host "::add-mask::$password"
-          net.exe user rdptest $password /add | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "the user could not be made ($LASTEXITCODE)" }
-          net.exe localgroup 'Remote Desktop Users' rdptest /add | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "the user may not log on remotely ($LASTEXITCODE)" }
-          # Some tests log on with a wrong password on purpose, and a new Windows Server locks an account after ten.
-          net.exe accounts /lockoutthreshold:0 | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "the lock-out could not be switched off ($LASTEXITCODE)" }
-          # A first logon would otherwise show a welcome and ask about privacy, in front of what the tests type.
-          reg.exe add 'HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE' /v DisablePrivacyExperience /t REG_DWORD /d 1 /f | Out-Host
-          reg.exe add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' /v EnableFirstLogonAnimation /t REG_DWORD /d 0 /f | Out-Host
-          # The user's folders are made now, so that the first test does not wait for them.
-          Ask 'first use of the account' {
-              $login = [pscredential]::new("$env:COMPUTERNAME\rdptest", (ConvertTo-SecureString $password -AsPlainText -Force))
-              $first = Start-Process cmd.exe -ArgumentList '/c exit 0' -Credential $login -LoadUserProfile -WorkingDirectory "$env:SystemRoot\System32" -PassThru
-              if (-not $first.WaitForExit(90000)) { throw 'still going after 90 s' }
-              "ok, its folder is there: $(Test-Path "$env:SystemDrive\Users\rdptest")"
-          }
-          "SSH_WINRDP_USER=rdptest", "SSH_WINRDP_PASSWORD=$password", "SSH_WINRDP_DOMAIN_USER=$env:COMPUTERNAME\rdptest" |
-              Add-Content $env:GITHUB_ENV -Encoding utf8
-          $global:LASTEXITCODE = 0
-
-      - name: The code and its build
-        id: build
-        if: steps.user.outcome == 'success'
+      - name: Ubuntu and the test server, as the real build starts them
+        id: linux
+        if: steps.processor.outputs.usable == 'true'
         continue-on-error: true
         timeout-minutes: 20
         run: |
           Invoke-Expression $env:HELPERS
-          # TEMP is a short name there (RUNNER~1), which tests that compare paths would trip over.
-          $temp = Join-Path $env:USERPROFILE 'AppData\Local\Temp'
-          "TEMP=$temp", "TMP=$temp" | Add-Content $env:GITHUB_ENV -Encoding utf8
           git init -q $code
           git -C $code fetch -q --depth 1 $env:CODE_URL $env:CODE_COMMIT
           if ($LASTEXITCODE -ne 0) { throw "git fetch failed ($LASTEXITCODE)" }
           git -C $code checkout -q --detach FETCH_HEAD
           if ($LASTEXITCODE -ne 0) { throw "git checkout failed ($LASTEXITCODE)" }
-          Say "code: $(git -C $code log -1 --format='%H %cI')"
-          Set-Location $code
-          Invoke-Timed 'sshnet' { pwsh -NoProfile -File external/sshnet/build.ps1 }
-          Invoke-Timed 'build' { dotnet build ssh.slnx -c Release }
-          Invoke-Timed 'publish' { pwsh -NoProfile -File build.ps1 -NoTest -NoUpdateCheck }
+          pwsh -NoProfile -File "$code\ci\github\linux.ps1"
+          $exit = $LASTEXITCODE
+          Get-Content "$code\artifacts\github\linux.txt" -ErrorAction Ignore | ForEach-Object { Say "  $_" }
+          if ($exit -ne 0) { throw "linux.ps1 ended with $exit" }
 
-      # As ci/github/setup.ps1 does it for the other window tests.
-      - name: The desktop
-        id: desktop
-        if: steps.build.outcome == 'success'
+      - name: The address
+        id: address
+        if: steps.linux.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 8
         run: |
           Invoke-Expression $env:HELPERS
-          Set-Location $code
-          icacls.exe GlitchPipe.exe /setintegritylevel High | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "icacls ended with $LASTEXITCODE" }
-          # In a scope of its own: the file has a Say of its own too.
-          & { $logName = 'probe.txt'; . .\ci\github\common.ps1 }
-          $answer = [GitHubDesktop]::Resize(1920, 1080)
-          Start-Sleep 2
-          Say "screen: $([GitHubDesktop]::Size()) (Windows answered $answer, 0 is yes)"
-          foreach ($other in Get-Process WindowsTerminal -ErrorAction Ignore | Where-Object { $_.MainWindowHandle -ne 0 }) {
-              [GitHubDesktop]::Minimize($other.MainWindowHandle)
-              Say "minimized: $($other.ProcessName)"
-          }
-          Say "pointer parked: $([GitHubDesktop]::ParkPointer())"
-          "SSH_ACCEPTANCE_EXE=$code\GlitchPipe.exe", "SSH_WINRDP_OUT=$results\rdp-logs" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          # As Ubuntu sees it: where it sends everything that is not its own.
+          $route = (wsl.exe -e ip -4 route show default | Out-String).Trim()
+          $gateway = if ($route -match 'via (\d+\.\d+\.\d+\.\d+)') { $Matches[1] } else { '' }
+          Say "Ubuntu's way out: $route"
+          Ask "Windows' own addresses" { Get-NetIPAddress -AddressFamily IPv4 | Sort-Object InterfaceAlias | Format-Table InterfaceAlias, IPAddress -AutoSize }
+          Ask 'firewall, remote desktop' { Get-NetFirewallRule -Group '@FirewallAPI.dll,-28752' | Format-Table Name, Enabled, Profile, Action -AutoSize }
+          if (-not $gateway) { throw 'Ubuntu has no way out' }
+          Ask "it is one of Windows' own" { @(Get-NetIPAddress -AddressFamily IPv4).IPAddress -contains $gateway }
 
-      # Question 2: Windows' own client may refuse the computer it runs on. By
-      # which of its addresses does it not? One simple test, until it passes.
-      - name: One logon, by address
-        id: first
-        if: steps.desktop.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 15
-        run: |
-          Invoke-Expression $env:HELPERS
-          $good = $null
-          $try = 0
-          foreach ($address in '127.0.0.1', '127.0.0.2', $env:COMPUTERNAME) {
-              $try++
-              $env:SSH_WINRDP_HOST = $address
-              try { Invoke-Tests "first-$try" 'Name=Connects_logs_on_and_resizes_in_place'; $good = $address }
-              catch { Say "$address does not do: $($_.Exception.Message)" }
-              Ask 'sessions' { qwinsta.exe }
-              if ($good) { break }
-              Ask 'picture' { Save-Picture "after-first-$try" }
+          Say ''
+          Say "Windows to itself at ${gateway}: $(Get-RdpAnswer $gateway)"
+          Say "Ubuntu to 127.0.0.1, which is Ubuntu: $(Get-UbuntuAnswer '127.0.0.1')"
+          $reached = Get-UbuntuAnswer $gateway
+          Say "Ubuntu to Windows at ${gateway}: $reached"
+          if ($reached -ne 'REMOTE DESKTOP') {
+              # Is it the firewall? One rule, for Ubuntu's network only.
+              $null = New-NetFirewallRule -DisplayName 'probe' -Direction Inbound -Action Allow -Protocol TCP -LocalPort 3389 -RemoteAddress "$gateway/20"
+              $reached = Get-UbuntuAnswer $gateway
+              Say "the same with a firewall rule of its own: $reached"
           }
-          if (-not $good) { throw 'the app could not log on to its own machine by any address' }
-          Say "the address that does: $good"
-          "SSH_WINRDP_HOST=$good" | Add-Content $env:GITHUB_ENV -Encoding utf8
+
+          # As the tests do it: through the test server as the jump host.
+          $ssh = "$env:ProgramFiles\Git\usr\bin\ssh.exe"
+          $arguments = '-N', '-p', '2222', '-i', "`"$code\tests\sshd\out\client_ed25519`"", '-L', "127.0.0.1:13389:${gateway}:3389",
+              '-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', 'sshtest@127.0.0.1'
+          $tunnel = Start-Process $ssh -ArgumentList $arguments -NoNewWindow -PassThru -RedirectStandardError "$results\ssh.txt"
+          $through = 'no answer'
+          foreach ($second in 1..15) {
+              Start-Sleep 1
+              $through = Get-RdpAnswer '127.0.0.1' 13389
+              if ($through -eq 'REMOTE DESKTOP' -or $tunnel.HasExited) { break }
+          }
+          Say "Windows through the jump host to ${gateway}: $through"
+          if (-not $tunnel.HasExited) { $tunnel.Kill() }
+          if ($reached -ne 'REMOTE DESKTOP' -or $through -ne 'REMOTE DESKTOP') { throw 'not reached' }
           $global:LASTEXITCODE = 0
-
-      # Question 3: is one machine fast enough for both ends? 15 of the 17.
-      - name: The remote desktop tests
-        id: tests
-        if: steps.first.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 25
-        run: |
-          Invoke-Expression $env:HELPERS
-          try {
-              Invoke-Tests 'all' ('TestCategory=WindowsRdp' +
-                  '&Name!=A_refused_password_does_not_ask_the_jump_host_again' +
-                  '&Name!=Through_a_jump_host_a_dropped_tunnel_ends_the_tab_and_closes_its_port')
-          }
-          finally { Ask 'picture' { Save-Picture 'after-all' } }
-          $global:LASTEXITCODE = 0
-
-      # Windows' own account of it: who logged on, and why not.
-      - name: What Windows noted
-        id: events
-        if: always() && steps.user.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          Invoke-Expression $env:HELPERS
-          Ask 'sessions at the end' { qwinsta.exe }
-          foreach ($log in 'LocalSessionManager', 'RemoteConnectionManager') {
-              Ask "events, $log" {
-                  $events = @(Get-WinEvent -LogName "Microsoft-Windows-TerminalServices-$log/Operational" -MaxEvents 400 | Sort-Object RecordId)
-                  $events | ForEach-Object { '{0:HH:mm:ss.fff} {1} {2}' -f $_.TimeCreated, $_.Id, ($_.Message -replace '\s+', ' ') } |
-                      Set-Content (Join-Path $results "events-$log.txt") -Encoding utf8
-                  ($events | Group-Object Id | Sort-Object Name | ForEach-Object { "$($_.Count) x $($_.Name)" }) -join ', '
-              }
-          }
-          Ask 'refused logons' {
-              (Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 100 | Group-Object { $_.Properties[9].Value } |
-                  ForEach-Object { '{0} x 0x{1:X8}' -f $_.Count, ([long]$_.Name -band 0xFFFFFFFFL) }) -join ', '
-          }
 
       - name: Publish the results
         if: always()
@@ -338,20 +182,6 @@ jobs:
           Say ''
           Say 'steps:'
           foreach ($step in ($env:STEPS | ConvertFrom-Json -AsHashtable).GetEnumerator()) { Say "  $($step.Key): $($step.Value.outcome)" }
-          # A dump holds a whole process, and GitHub takes no file over 100 MB.
-          Get-ChildItem $results -Recurse -File | Where-Object { $_.Extension -eq '.dmp' -or $_.Length -gt 20MB } | Remove-Item -Force
-          # These branches are public. The password is worth nothing after the run, but it does not belong there.
-          if ($env:SSH_WINRDP_PASSWORD) {
-              $plain = $env:SSH_WINRDP_PASSWORD
-              $wide = $plain.ToCharArray() -join "`0"
-              foreach ($file in Get-ChildItem $results -Recurse -File) {
-                  $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($file.FullName))
-                  if ($text.Contains($plain) -or $text.Contains($wide)) {
-                      Remove-Item $file.FullName -Force
-                      Say "left out, the password is in it: $($file.Name)"
-                  }
-              }
-          }
           Get-Content $summary -Raw | ForEach-Object { "``````text`n$_`n``````" } | Add-Content $env:GITHUB_STEP_SUMMARY -Encoding utf8
           Set-Location $results
           $branch = "results-$env:RESULTS_NAME"
@@ -359,7 +189,6 @@ jobs:
           Write-Host "::add-mask::$login"
           git init -q -b $branch
           git config core.autocrlf false
-          git config core.longpaths true
           git config user.name probe
           git config user.email probe@example.invalid
           git add -A
