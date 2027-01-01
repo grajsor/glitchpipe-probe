@@ -1,0 +1,62 @@
+2027-01-01T01:22:57.2261458+00:00 startup phase=on-startup ms=478
+2027-01-01T01:22:57.3083006+00:00 startup phase=before-window ms=560
+2027-01-01T01:22:57.4873577+00:00 startup phase=xaml-done ms=739
+2027-01-01T01:22:57.5505461+00:00 startup phase=window-built ms=803
+2027-01-01T01:22:57.5649123+00:00 startup phase=show-called ms=817
+2027-01-01T01:22:57.7086461+00:00 startup phase=loaded ms=961
+2027-01-01T01:22:57.7549014+00:00 startup phase=show-returned ms=1007
+2027-01-01T01:22:57.7766539+00:00 stall priority=Input waited=347 from=MainWindow.InitializeComponent
+2027-01-01T01:22:57.7816714+00:00 startup phase=window-shown ms=1034
+2027-01-01T01:22:57.8472757+00:00 startup phase=crash-notice-done ms=1099
+2027-01-01T01:22:57.8476992+00:00 startup phase=questions-waited ms=1100
+2027-01-01T01:22:57.8738373+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2027-01-01T01:22:57.9355851+00:00 startup phase=startup-tabs-done ms=1188
+2027-01-01T01:22:57.9406665+00:00 stall priority=Input waited=217 from=MainWindow.<.ctor>b__574_15
+2027-01-01T01:22:57.9434384+00:00 stall priority=Input waited=214 from=App.OnStartup
+2027-01-01T01:22:57.9660310+00:00 stall priority=Background waited=222 from=App.OnStartup
+2027-01-01T01:22:57.9733008+00:00 stall priority=ContextIdle waited=597 from=MainWindow.InitializeComponent
+2027-01-01T01:22:57.9745475+00:00 stall priority=ContextIdle waited=585 from=MainWindow.InitializeComponent
+2027-01-01T01:22:57.9755505+00:00 stall priority=ContextIdle waited=350 from=MainWindow.BuildStrip
+2027-01-01T01:22:58.0384408+00:00 startup phase=jumplist-done ms=1290
+2027-01-01T01:22:58.0385505+00:00 startup phase=first-idle ms=1291
+2027-01-01T01:22:58.3066436+00:00 ui-load uia-calls=2919 uia-ms=69 ui-ms=331 gen2=0
+key=0x5D hwnd=0x90014 time=921265
+2027-01-01T01:22:59.3033921+00:00 stall priority=Input waited=743 from=App.Main
+2027-01-01T01:22:59.3060641+00:00 stall priority=Input waited=744 from=App.Main
+2027-01-01T01:22:59.3066376+00:00 stall priority=Input waited=743 from=App.Main
+2027-01-01T01:22:59.3083080+00:00 stall priority=Input waited=745 from=App.Main
+2027-01-01T01:22:59.3196204+00:00 ui-load uia-calls=1514 uia-ms=45 ui-ms=796 gen2=0
+2027-01-01T01:22:59.3219750+00:00 stall priority=Inactive waited=760 from=App.Main
+2027-01-01T01:22:59.3268289+00:00 stall priority=Inactive waited=754 from=Overlay.Close
+2027-01-01T01:22:59.3365536+00:00 stall priority=Input waited=671 from=SessionView.set_IsActive
+2027-01-01T01:22:59.3402207+00:00 stall priority=Background waited=780 from=App.Main
+2027-01-01T01:22:59.3414408+00:00 stall priority=ContextIdle waited=781 from=App.Main
+2027-01-01T01:22:59.3423738+00:00 stall priority=ContextIdle waited=776 from=App.Main
+2027-01-01T01:22:59.3428563+00:00 stall priority=ContextIdle waited=743 from=SessionView.InitializeComponent
+2027-01-01T01:23:00.3059160+00:00 ui-load uia-calls=4106 uia-ms=93 ui-ms=105 gen2=0
+2027-01-01T01:23:00.6082910+00:00 stall priority=Input waited=224 from=SessionView.ShowPhase
+2027-01-01T01:23:00.6086368+00:00 stall priority=Input waited=210 from=RdpView.FocusDesktop
+2027-01-01T01:23:00.6092823+00:00 stall priority=Background waited=225 from=SessionView.RefreshFormButtons
+2027-01-01T01:23:00.6095662+00:00 stall priority=Background waited=225 from=SessionView.RefreshFormButtons
+2027-01-01T01:23:00.6097769+00:00 stall priority=Background waited=208 from=RdpView.FocusDesktop
+2027-01-01T01:23:00.6099418+00:00 stall priority=ContextIdle waited=204 from=App.Main
+2027-01-01T01:23:01.3108218+00:00 ui-load uia-calls=1558 uia-ms=35 ui-ms=310 gen2=0
+2027-01-01T01:23:01.8910245+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+key=0x5D hwnd=0x90014 time=924843
+2027-01-01T01:23:02.3185170+00:00 ui-load uia-calls=3506 uia-ms=113 ui-ms=318 gen2=1
+2027-01-01T01:23:02.3430163+00:00 startup phase=first-terminal ms=5595
+2027-01-01T01:23:02.3491576+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2027-01-01T01:23:02.3773135+00:00 ssh-connect rdptest@127.0.0.1:65528
+2027-01-01T01:23:02.4245037+00:00 stall priority=Input waited=259 from=App.Main
+2027-01-01T01:23:02.4265771+00:00 stall priority=Input waited=260 from=App.Main
+2027-01-01T01:23:02.4275153+00:00 stall priority=Input waited=258 from=App.Main
+2027-01-01T01:23:02.4283614+00:00 stall priority=Input waited=259 from=App.Main
+2027-01-01T01:23:02.4295018+00:00 stall priority=Inactive waited=260 from=App.Main
+2027-01-01T01:23:02.4371631+00:00 stall priority=Inactive waited=260 from=Overlay.Close
+2027-01-01T01:23:02.4491101+00:00 stall priority=Background waited=282 from=App.Main
+2027-01-01T01:23:02.4507361+00:00 stall priority=ContextIdle waited=285 from=App.Main
+2027-01-01T01:23:02.4524182+00:00 stall priority=ContextIdle waited=267 from=SessionView.InitializeComponent
+2027-01-01T01:23:03.3055018+00:00 ui-load uia-calls=6110 uia-ms=143 ui-ms=268 gen2=1
+2027-01-01T01:23:04.3054950+00:00 ui-load uia-calls=5325 uia-ms=128 ui-ms=129 gen2=1
+2027-01-01T01:23:04.4950372+00:00 focus terminal caller=FocusTerminalByItself active=True card=False front=1 own=1
+2027-01-01T01:23:05.0653632+00:00 focus terminal caller=RefreshFocus active=True card=False front=1 own=1
