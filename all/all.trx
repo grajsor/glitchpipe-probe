@@ -1,0 +1,610 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7748af41-832e-4aa5-b67c-069c70da7418" name="runneradmin@runnervm8z2it 2027-01-01 01:22:45" runUser="runnervm8z2it\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2027-01-01T01:22:45.4272978+00:00" queuing="2027-01-01T01:22:45.4272985+00:00" start="2027-01-01T01:22:39.2109064+00:00" finish="2027-01-01T01:25:23.2665216+00:00" />
+  <TestSettings name="default" id="35f4c048-970f-4e4b-9c8d-925a6b229cd4">
+    <Deployment runDeploymentRoot="runneradmin_runnervm8z2it_2027-01-01_01_22_45" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a92ddb67-98aa-45aa-9c94-9621ee920168" testId="16a1aa4a-1eaf-8e7b-b6f6-13ea122f8e8f" testName="Connects_logs_on_and_resizes_in_place" computerName="runnervm8z2it" duration="00:00:05.4184572" startTime="2027-01-01T01:22:45.4106951+00:00" endTime="2027-01-01T01:22:50.8306260+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a92ddb67-98aa-45aa-9c94-9621ee920168">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:22:46.762 started: win&#xD;
+01:22:48.109 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:22:48.433 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:22:49.303 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:22:49.656 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:22:50.240 status='connected · rdp · 1088×724 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:22:47.242 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:47.311 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:47.368 connect 1268x764 clipboard=on
+01:22:47.406 authentication level 2
+01:22:47.797 warning-displayed
+01:22:48.485 warning-dismissed
+01:22:48.558 connected
+01:22:48.581 rdp-network quality=4 bandwidth=512 rtt=0
+01:22:48.881 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:48.913 login-complete
+01:22:48.921 can-auto-reconnect true
+01:22:49.030 rdp-network quality=4 bandwidth=4821 rtt=0
+01:22:49.222 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:49.336 size-changed 1088x725 RdpView=1088x725 &lt;- ContentPresenter=1088x725 &lt;- ContentControl=1088x725 &lt;- Border=1096x733 &lt;- Grid=1096x756 &lt;- ContentPresenter=1096x756 &lt;- Border=1096x756 &lt;- SessionView=1096x756 &lt;- TabGroupsPanel=1096x756 &lt;- Grid=1096x756 &lt;- Grid=1100x800 &lt;- ContentPresenter=1100x800 &lt;- AdornerDecorator=1100x800 &lt;- Border=1100x800 &lt;- MainWindow=1100x800
+01:22:49.637 fit 1088x724 dip=1088x725 control=1268x764 RdpView=1088x725 &lt;- ContentPresenter=1088x725 &lt;- ContentControl=1088x725 &lt;- Border=1096x733 &lt;- Grid=1096x756 &lt;- ContentPresenter=1096x756 &lt;- Border=1096x756 &lt;- SessionView=1096x756 &lt;- TabGroupsPanel=1096x756 &lt;- Grid=1096x756 &lt;- Grid=1100x800 &lt;- ContentPresenter=1100x800 &lt;- AdornerDecorator=1100x800 &lt;- Border=1100x800 &lt;- MainWindow=1100x800
+01:22:49.643 resize in-place 1088x724
+01:22:49.902 size-changed 888x575 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650
+01:22:50.202 fit 888x572 dip=888x575 control=1088x724 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650
+01:22:50.203 resize in-place 888x572
+01:22:50.769 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1c04dac3-9971-4c68-841b-1bb884ee34cd" testId="12eff431-6fe9-86c6-9cdf-6eecb8ebe08d" testName="Ending_the_session_from_inside_closes_the_tab (&quot;logoff&quot;,12,&quot;you signed out of the remote session&quot;)" computerName="runnervm8z2it" duration="00:00:17.8822183" startTime="2027-01-01T01:24:04.1604413+00:00" endTime="2027-01-01T01:24:22.0434554+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c04dac3-9971-4c68-841b-1bb884ee34cd">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:24:05.384 started: win&#xD;
+01:24:06.643 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:24:06.969 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:24:07.898 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:24:19.792 typed Win+R, logoff, Enter (attempt 1)&#xD;
+01:24:20.021 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:24:21.984 status='disconnected · you signed out of the remote session' pill='win closed' ended=True&#xD;
+rdp trace:
+01:24:05.834 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:05.897 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:05.968 connect 1268x764 clipboard=on
+01:24:06.002 authentication level 2
+01:24:06.349 warning-displayed
+01:24:07.016 warning-dismissed
+01:24:07.091 connected
+01:24:07.114 rdp-network quality=1 bandwidth=512 rtt=400
+01:24:07.422 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:07.455 login-complete
+01:24:07.461 can-auto-reconnect false
+01:24:07.666 rdp-network quality=4 bandwidth=4009 rtt=0
+01:24:07.714 can-auto-reconnect true
+01:24:07.765 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:21.845 rdp-network quality=4 bandwidth=-1 rtt=0
+01:24:21.852 disconnected reason=2
+01:24:21.855 extended-reason 12
+01:24:21.912 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a8590d27-d682-4202-be1a-a9d9f70a928e" testId="149d380d-3aef-8855-93e4-d3247855a6c0" testName="unknown user" computerName="runnervm8z2it" duration="00:00:02.2387778" startTime="2027-01-01T01:23:58.2229660+00:00" endTime="2027-01-01T01:24:00.4620234+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8590d27-d682-4202-be1a-a9d9f70a928e">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:23:59.195 started: win&#xD;
+01:24:00.438 status='disconnected · login failed' pill='win' ended=True&#xD;
+rdp trace:
+01:23:59.660 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:59.722 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:59.724 connect 1268x764 clipboard=on
+01:23:59.759 authentication level 2
+01:24:00.117 disconnected reason=2055
+01:24:00.120 extended-reason 0
+01:24:00.243 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a7166e4d-6954-42d7-b817-4d86e61476e6" testId="18fb351d-73ca-83c0-9e44-75c460efc522" testName="wrong password" computerName="runnervm8z2it" duration="00:00:02.3833129" startTime="2027-01-01T01:23:55.8337276+00:00" endTime="2027-01-01T01:23:58.2209159+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7166e4d-6954-42d7-b817-4d86e61476e6">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:23:56.941 started: win&#xD;
+01:23:58.191 status='disconnected · login failed' pill='win' ended=True&#xD;
+rdp trace:
+01:23:57.371 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:57.436 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:57.438 connect 1268x764 clipboard=on
+01:23:57.476 authentication level 2
+01:23:57.856 disconnected reason=2055
+01:23:57.859 extended-reason 0
+01:23:58.007 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="acd54122-18a3-41b6-b801-f715cc3d2765" testId="187f1ae1-b4d2-8aff-a8ba-ac5b7679922e" testName="A_resize_by_reconnecting_lands_at_the_new_size" computerName="runnervm8z2it" duration="00:00:26.4346947" startTime="2027-01-01T01:24:39.9939339+00:00" endTime="2027-01-01T01:25:06.4297147+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acd54122-18a3-41b6-b801-f715cc3d2765">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:24:41.041 started: win&#xD;
+01:24:42.259 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:24:42.589 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:24:43.529 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:24:43.819 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:24:44.484 status='resizing to 1088×724 by reconnecting' pill='win' ended=False&#xD;
+01:24:54.584 status='connected · rdp · 1088×724 @100% · resized by reconnecting · clipboard shared' pill='win' ended=False&#xD;
+01:24:54.938 status='connected · rdp · 1088×724 @100% · resized by reconnecting · clipboard shared' pill='win' ended=False&#xD;
+01:24:55.619 status='resizing to 888×572 by reconnecting' pill='win' ended=False&#xD;
+01:25:06.260 status='connected · rdp · 888×572 @100% · resized by reconnecting · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:24:41.490 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:41.556 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:41.558 connect 1268x764 clipboard=on
+01:24:41.594 authentication level 2
+01:24:41.961 warning-displayed
+01:24:42.635 warning-dismissed
+01:24:42.709 connected
+01:24:42.732 rdp-network quality=4 bandwidth=512 rtt=0
+01:24:43.043 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:43.113 login-complete
+01:24:43.140 can-auto-reconnect true
+01:24:43.227 rdp-network quality=4 bandwidth=7766 rtt=0
+01:24:43.449 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:43.556 size-changed 1088x725 RdpView=1088x725 &lt;- ContentPresenter=1088x725 &lt;- ContentControl=1088x725 &lt;- Border=1096x733 &lt;- Grid=1096x756 &lt;- ContentPresenter=1096x756 &lt;- Border=1096x756 &lt;- SessionView=1096x756 &lt;- TabGroupsPanel=1096x756 &lt;- Grid=1096x756 &lt;- Grid=1100x800 &lt;- ContentPresenter=1100x800 &lt;- AdornerDecorator=1100x800 &lt;- Border=1100x800 &lt;- MainWindow=1100x800
+01:24:43.857 fit 1088x724 dip=1088x725 control=1268x764 RdpView=1088x725 &lt;- ContentPresenter=1088x725 &lt;- ContentControl=1088x725 &lt;- Border=1096x733 &lt;- Grid=1096x756 &lt;- ContentPresenter=1096x756 &lt;- Border=1096x756 &lt;- SessionView=1096x756 &lt;- TabGroupsPanel=1096x756 &lt;- Grid=1096x756 &lt;- Grid=1100x800 &lt;- ContentPresenter=1100x800 &lt;- AdornerDecorator=1100x800 &lt;- Border=1100x800 &lt;- MainWindow=1100x800
+01:24:43.884 resize reconnect-started 1088x724
+01:24:43.890 rdp-network quality=4 bandwidth=-1 rtt=0
+01:24:43.913 auto-reconnecting reason=0 attempt=1
+01:24:53.997 auto-reconnected
+01:24:54.001 rdp-network quality=4 bandwidth=512 rtt=0
+01:24:54.214 login-complete
+01:24:54.215 can-auto-reconnect true
+01:24:54.395 rdp-network quality=4 bandwidth=6498 rtt=0
+01:24:54.521 fit 1088x724 dip=1088x725 control=1088x724 RdpView=1088x725 &lt;- ContentPresenter=1088x725 &lt;- ContentControl=1088x725 &lt;- Border=1096x733 &lt;- Grid=1096x756 &lt;- ContentPresenter=1096x756 &lt;- Border=1096x756 &lt;- SessionView=1096x756 &lt;- TabGroupsPanel=1096x756 &lt;- Grid=1096x756 &lt;- Grid=1100x800 &lt;- ContentPresenter=1100x800 &lt;- AdornerDecorator=1100x800 &lt;- Border=1100x800 &lt;- MainWindow=1100x800
+01:24:54.696 size-changed 888x575 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650
+01:24:55.002 fit 888x572 dip=888x575 control=1088x724 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650
+01:24:55.010 resize reconnect-started 888x572
+01:24:55.032 auto-reconnecting reason=0 attempt=1
+01:25:05.140 auto-reconnected
+01:25:05.143 rdp-network quality=4 bandwidth=512 rtt=0
+01:25:05.472 fit 888x572 dip=888x575 control=888x572 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650
+01:25:05.566 login-complete
+01:25:05.567 can-auto-reconnect true
+01:25:05.627 rdp-network quality=4 bandwidth=2729 rtt=0
+01:25:05.674 rdp-network quality=4 bandwidth=9905 rtt=0
+01:25:05.876 fit 888x572 dip=888x575 control=888x572 RdpView=888x575 &lt;- ContentPresenter=888x575 &lt;- ContentControl=888x575 &lt;- Border=896x583 &lt;- Grid=896x606 &lt;- ContentPresenter=896x606 &lt;- Border=896x606 &lt;- SessionView=896x606 &lt;- TabGroupsPanel=896x606 &lt;- Grid=896x606 &lt;- Grid=900x650 &lt;- ContentPresenter=900x650 &lt;- AdornerDecorator=900x650 &lt;- Border=900x650 &lt;- MainWindow=900x650</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="93b5d55c-73a3-4455-8d7d-80aac40b7272" testId="1d270757-08ed-8ad6-b071-8a2527209648" testName="The_full_screen_hotkey_asks_the_app" computerName="runnervm8z2it" duration="00:00:06.6572862" startTime="2027-01-01T01:25:16.5057050+00:00" endTime="2027-01-01T01:25:23.1666373+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="93b5d55c-73a3-4455-8d7d-80aac40b7272">
+      <Output>
+        <StdOut>the app's top-level window classes: Popup, Window&#xD;
+&#xD;
+&#xD;
+&#xD;
+TestContext Messages:&#xD;
+01:25:17.891 started: win&#xD;
+01:25:19.502 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:25:19.807 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:25:21.088 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:25:18.577 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:18.667 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:18.707 connect 1268x764 clipboard=on
+01:25:18.753 authentication level 2
+01:25:19.180 warning-displayed
+01:25:20.026 warning-dismissed
+01:25:20.114 connected
+01:25:20.136 rdp-network quality=4 bandwidth=512 rtt=0
+01:25:20.472 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:20.548 login-complete
+01:25:20.558 can-auto-reconnect true
+01:25:20.741 rdp-network quality=4 bandwidth=4618 rtt=0
+01:25:20.864 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:21.094 request-go-full-screen
+01:25:21.124 size-changed 1908x1045 RdpView=1908x1045 &lt;- ContentPresenter=1908x1045 &lt;- ContentControl=1908x1045 &lt;- Border=1916x1053 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:21.165 size-changed 1920x1080 RdpView=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- ContentControl=1920x1080 &lt;- Border=1920x1080 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:21.181 connection-bar hidden
+01:25:21.477 fit 1920x1080 dip=1920x1080 control=1268x764 RdpView=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- ContentControl=1920x1080 &lt;- Border=1920x1080 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:21.484 resize in-place 1920x1080
+01:25:22.658 request-leave-full-screen
+01:25:22.684 size-changed 1908x1045 RdpView=1908x1045 &lt;- ContentPresenter=1908x1045 &lt;- ContentControl=1908x1045 &lt;- Border=1916x1053 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1276x1036 &lt;- Grid=1276x1036 &lt;- Grid=1280x1080 &lt;- ContentPresenter=1280x1080 &lt;- AdornerDecorator=1280x1080 &lt;- Border=1280x1080 &lt;- MainWindow=1280x1080
+01:25:22.695 size-changed 1268x1005 RdpView=1268x1005 &lt;- ContentPresenter=1268x1005 &lt;- ContentControl=1268x1005 &lt;- Border=1276x1013 &lt;- Grid=1276x1036 &lt;- ContentPresenter=1276x1036 &lt;- Border=1276x1036 &lt;- SessionView=1276x1036 &lt;- TabGroupsPanel=1276x1036 &lt;- Grid=1276x1036 &lt;- Grid=1280x1080 &lt;- ContentPresenter=1280x1080 &lt;- AdornerDecorator=1280x1080 &lt;- Border=1280x1080 &lt;- MainWindow=1280x1080
+01:25:22.720 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:23.092 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f346207c-e116-4b35-b3e5-b046ef2ed437" testId="122eb5b7-dd95-8aa8-bb79-841a40f8b576" testName="Ending_the_session_from_inside_closes_the_tab (&quot;tsdiscon&quot;,11,&quot;the remote session was disconnected from inside it&quot;)" computerName="runnervm8z2it" duration="00:00:17.9439492" startTime="2027-01-01T01:24:22.0461690+00:00" endTime="2027-01-01T01:24:39.9909866+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f346207c-e116-4b35-b3e5-b046ef2ed437">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:24:23.038 started: win&#xD;
+01:24:24.225 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:24:24.543 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:24:26.658 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:24:38.822 typed Win+R, tsdiscon, Enter (attempt 1)&#xD;
+01:24:39.188 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:24:23.487 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:23.550 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:23.552 connect 1268x764 clipboard=on
+01:24:23.585 authentication level 2
+01:24:23.945 warning-displayed
+01:24:24.584 warning-dismissed
+01:24:24.650 connected
+01:24:24.678 rdp-network quality=1 bandwidth=512 rtt=400
+01:24:24.988 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:25.004 rdp-network quality=4 bandwidth=6486 rtt=0
+01:24:25.588 login-complete
+01:24:25.595 can-auto-reconnect true
+01:24:25.897 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:39.745 rdp-network quality=4 bandwidth=-1 rtt=0
+01:24:39.757 disconnected reason=2
+01:24:39.789 extended-reason 11
+01:24:39.925 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="1829221b-a286-4437-aa42-acc9817ee5ab" testId="1b61ee4f-9666-8420-85f3-52559371b260" testName="A_dialog_password_is_saved_after_the_logon_completes" computerName="runnervm8z2it" duration="00:00:05.4276001" startTime="2027-01-01T01:22:39.8885269+00:00" endTime="2027-01-01T01:22:45.3611868+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1829221b-a286-4437-aa42-acc9817ee5ab">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:22:43.618 status='disconnected · login failed' pill='win' ended=True&#xD;
+01:22:44.033 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:22:44.253 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:22:45.322 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:22:42.399 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:42.463 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:42.643 connect 1268x764 clipboard=on
+01:22:42.708 authentication level 2
+01:22:43.239 disconnected reason=2055
+01:22:43.241 extended-reason 0
+01:22:43.359 disposed
+01:22:43.742 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:43.746 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:43.746 connect 1268x764 clipboard=on
+01:22:43.746 authentication level 2
+01:22:43.801 warning-displayed
+01:22:44.299 warning-dismissed
+01:22:44.388 connected
+01:22:44.413 rdp-network quality=4 bandwidth=512 rtt=0
+01:22:44.731 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:44.956 login-complete
+01:22:44.989 can-auto-reconnect true
+01:22:45.034 rdp-network quality=4 bandwidth=9040 rtt=0
+01:22:45.034 rdp-network quality=4 bandwidth=9040 rtt=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fcff8c97-829e-485e-9d00-ea2ace2210ce" testId="1bb7936c-eab0-8559-a161-7f12895a7235" testName="A_domain_user_finds_its_saved_password" computerName="runnervm8z2it" duration="00:00:03.6939121" startTime="2027-01-01T01:24:00.4639670+00:00" endTime="2027-01-01T01:24:04.1581921+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fcff8c97-829e-485e-9d00-ea2ace2210ce">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:24:01.468 started: win&#xD;
+01:24:02.673 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:24:03.089 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:24:04.062 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:24:01.923 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:01.990 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:01.993 connect 1268x764 clipboard=on
+01:24:02.027 authentication level 2
+01:24:02.387 warning-displayed
+01:24:03.138 warning-dismissed
+01:24:03.226 connected
+01:24:03.251 rdp-network quality=4 bandwidth=512 rtt=0
+01:24:03.570 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:24:03.610 login-complete
+01:24:03.621 can-auto-reconnect true
+01:24:03.780 rdp-network quality=4 bandwidth=6329 rtt=0
+01:24:03.780 rdp-network quality=4 bandwidth=6329 rtt=0
+01:24:03.924 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4e366af3-aec6-4cbf-a0f4-3911e8cf0279" testId="101fd544-b25c-8222-b49a-30cb101d6f7e" testName="A_long_drop_ends_the_tab_failed" computerName="runnervm8z2it" duration="00:00:31.6083143" startTime="2027-01-01T01:23:18.8572330+00:00" endTime="2027-01-01T01:23:50.4669385+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e366af3-aec6-4cbf-a0f4-3911e8cf0279">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:23:20.246 started: win&#xD;
+01:23:21.471 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:23:21.790 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:23:22.658 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:23:23.852 status='reconnecting · attempt 1 of 1' pill='win reconnecting' ended=False&#xD;
+01:23:50.159 status='disconnected · Remote Desktop can't connect to the remote computer for one of these reasons: 1) Remote access to the server is not enabled 2) The remote computer is turned off 3) The remote computer is not available on the network Make sure the remote computer is turned on and connected to the network, and that remote access is enabled.' pill='win failed' ended=True&#xD;
+01:23:50.194 gave up after 27 s&#xD;
+rdp trace:
+01:23:20.700 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:20.769 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:20.771 connect 1268x764 clipboard=on
+01:23:20.806 authentication level 2
+01:23:21.181 warning-displayed
+01:23:21.829 warning-dismissed
+01:23:21.905 connected
+01:23:22.112 rdp-network quality=1 bandwidth=512 rtt=400
+01:23:22.255 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:22.293 login-complete
+01:23:22.305 can-auto-reconnect true
+01:23:22.474 rdp-network quality=4 bandwidth=2435 rtt=0
+01:23:22.522 rdp-network quality=4 bandwidth=9707 rtt=0
+01:23:22.609 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:23.668 rdp-network quality=4 bandwidth=-1 rtt=0
+01:23:23.693 auto-reconnecting reason=0 attempt=1
+01:23:49.708 auto-reconnecting reason=0 attempt=2
+01:23:49.768 disconnected reason=516
+01:23:49.771 extended-reason 0
+01:23:49.829 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ba4d6e78-bf98-473b-bc86-cbe9eab021f4" testId="13aa89ba-023e-8427-bb14-308810d583c0" testName="Full_screen_resizes_the_remote_desktop_to_the_monitor" computerName="runnervm8z2it" duration="00:00:10.0709684" startTime="2027-01-01T01:25:06.4322334+00:00" endTime="2027-01-01T01:25:16.5037008+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba4d6e78-bf98-473b-bc86-cbe9eab021f4">
+      <Output>
+        <StdOut>the app's top-level window classes: Popup, Window&#xD;
+&#xD;
+&#xD;
+&#xD;
+TestContext Messages:&#xD;
+01:25:07.846 started: keys&#xD;
+01:25:09.327 status='connecting to 127.0.0.1' pill='keys connecting' ended=False&#xD;
+01:25:09.631 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:25:10.727 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='keys' ended=False&#xD;
+01:25:14.295 Run dialog pixels: 98974 changed, bounds 13,458,1170,620&#xD;
+rdp trace:
+01:25:08.363 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:08.425 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:08.611 connect 1268x764 clipboard=on
+01:25:08.647 authentication level 2
+01:25:09.034 warning-displayed
+01:25:09.678 warning-dismissed
+01:25:09.758 connected
+01:25:09.780 rdp-network quality=4 bandwidth=512 rtt=0
+01:25:10.102 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:10.163 login-complete
+01:25:10.176 can-auto-reconnect true
+01:25:10.514 rdp-network quality=4 bandwidth=10509 rtt=0
+01:25:10.515 rdp-network quality=4 bandwidth=10509 rtt=0
+01:25:10.515 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:11.152 size-changed 1908x1045 RdpView=1908x1045 &lt;- ContentPresenter=1908x1045 &lt;- ContentControl=1908x1045 &lt;- Border=1916x1053 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:11.170 size-changed 1920x1080 RdpView=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- ContentControl=1920x1080 &lt;- Border=1920x1080 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:11.183 keys hook on
+01:25:11.480 fit 1920x1080 dip=1920x1080 control=1268x764 RdpView=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- ContentControl=1920x1080 &lt;- Border=1920x1080 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1916x1076 &lt;- Grid=1916x1076 &lt;- Grid=1920x1080 &lt;- ContentPresenter=1920x1080 &lt;- AdornerDecorator=1920x1080 &lt;- Border=1920x1080 &lt;- MainWindow=1920x1080
+01:25:11.486 resize in-place 1920x1080
+01:25:13.693 keys sent LWin
+01:25:13.694 keys sent LWin R
+01:25:13.694 keys sent LWin R
+01:25:13.695 keys sent LWin
+01:25:14.598 request-go-full-screen
+01:25:14.599 keys hook off left full screen
+01:25:14.625 size-changed 1908x1045 RdpView=1908x1045 &lt;- ContentPresenter=1908x1045 &lt;- ContentControl=1908x1045 &lt;- Border=1916x1053 &lt;- Grid=1916x1076 &lt;- ContentPresenter=1916x1076 &lt;- Border=1916x1076 &lt;- SessionView=1916x1076 &lt;- TabGroupsPanel=1276x1036 &lt;- Grid=1276x1036 &lt;- Grid=1280x1080 &lt;- ContentPresenter=1280x1080 &lt;- AdornerDecorator=1280x1080 &lt;- Border=1280x1080 &lt;- MainWindow=1280x1080
+01:25:14.633 size-changed 1268x1005 RdpView=1268x1005 &lt;- ContentPresenter=1268x1005 &lt;- ContentControl=1268x1005 &lt;- Border=1276x1013 &lt;- Grid=1276x1036 &lt;- ContentPresenter=1276x1036 &lt;- Border=1276x1036 &lt;- SessionView=1276x1036 &lt;- TabGroupsPanel=1276x1036 &lt;- Grid=1276x1036 &lt;- Grid=1280x1080 &lt;- ContentPresenter=1280x1080 &lt;- AdornerDecorator=1280x1080 &lt;- Border=1280x1080 &lt;- MainWindow=1280x1080
+01:25:14.664 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:14.687 connection-bar hidden
+01:25:14.973 fit 1268x764 dip=1268x765 control=1920x1080 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:25:14.973 resize in-place 1268x764
+01:25:16.434 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="62e63ce1-9ddd-4caa-bad3-adaafe4ebd2a" testId="122f5891-b931-85c1-b07d-b37bbc230ad2" testName="A_short_drop_reconnects_and_resizes_again" computerName="runnervm8z2it" duration="00:00:16.3676432" startTime="2027-01-01T01:23:02.4857149+00:00" endTime="2027-01-01T01:23:18.8537564+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62e63ce1-9ddd-4caa-bad3-adaafe4ebd2a">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:23:03.782 started: win&#xD;
+01:23:05.076 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:23:05.404 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:23:06.351 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:23:07.904 status='reconnecting · attempt 1 of 3' pill='win reconnecting' ended=False&#xD;
+01:23:18.409 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:23:18.827 status='connected · rdp · 1136×744 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:23:04.305 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:04.371 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:04.373 connect 1268x764 clipboard=on
+01:23:04.409 authentication level 2
+01:23:04.785 warning-displayed
+01:23:05.453 warning-dismissed
+01:23:05.525 connected
+01:23:05.775 rdp-network quality=1 bandwidth=512 rtt=400
+01:23:05.870 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:05.956 login-complete
+01:23:05.993 can-auto-reconnect true
+01:23:06.308 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:07.364 rdp-network quality=4 bandwidth=-1 rtt=0
+01:23:07.587 auto-reconnecting reason=0 attempt=1
+01:23:17.668 auto-reconnected
+01:23:17.889 rdp-network quality=1 bandwidth=512 rtt=400
+01:23:17.911 login-complete
+01:23:17.912 can-auto-reconnect true
+01:23:18.213 size-changed 1138x745 RdpView=1138x745 &lt;- ContentPresenter=1138x745 &lt;- ContentControl=1138x745 &lt;- Border=1146x753 &lt;- Grid=1146x776 &lt;- ContentPresenter=1146x776 &lt;- Border=1146x776 &lt;- SessionView=1146x776 &lt;- TabGroupsPanel=1146x776 &lt;- Grid=1146x776 &lt;- Grid=1150x820 &lt;- ContentPresenter=1150x820 &lt;- AdornerDecorator=1150x820 &lt;- Border=1150x820 &lt;- MainWindow=1150x820
+01:23:18.514 fit 1136x744 dip=1138x745 control=1268x764 RdpView=1138x745 &lt;- ContentPresenter=1138x745 &lt;- ContentControl=1138x745 &lt;- Border=1146x753 &lt;- Grid=1146x776 &lt;- ContentPresenter=1146x776 &lt;- Border=1146x776 &lt;- SessionView=1146x776 &lt;- TabGroupsPanel=1146x776 &lt;- Grid=1146x776 &lt;- Grid=1150x820 &lt;- ContentPresenter=1150x820 &lt;- AdornerDecorator=1150x820 &lt;- Border=1150x820 &lt;- MainWindow=1150x820
+01:23:18.519 resize in-place 1136x744</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8fcce555-b124-4042-b424-7dda753aff1d" testId="11c294c8-ab0b-8a15-9580-9901940a3fc6" testName="Switching_to_an_rdp_tab_gives_the_remote_desktop_the_keyboard" computerName="runnervm8z2it" duration="00:00:07.5697236" startTime="2027-01-01T01:22:50.8357750+00:00" endTime="2027-01-01T01:22:58.4058773+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8fcce555-b124-4042-b424-7dda753aff1d">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:22:52.249 started: win&#xD;
+01:22:53.531 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:22:53.834 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:22:54.989 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:22:58.039 round 1: the other tab ended&#xD;
+01:22:58.042 round 1, other tab: focus in HwndTerminalClass&#xD;
+01:22:58.176 round 1, rdp tab: focus in IHWindowClass after 47 ms&#xD;
+01:22:58.238 round 2, other tab: focus in HwndWrapper[GlitchPipe;;a072ef4e-1e0f-4c8b-8d59-a857073b9fc5]&#xD;
+01:22:58.378 round 2, rdp tab: focus in IHWindowClass after 49 ms&#xD;
+rdp trace:
+01:22:52.728 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:52.793 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:52.852 connect 1268x764 clipboard=on
+01:22:52.889 authentication level 2
+01:22:53.240 warning-displayed
+01:22:53.877 warning-dismissed
+01:22:53.957 connected
+01:22:53.979 rdp-network quality=4 bandwidth=512 rtt=0
+01:22:54.298 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:54.361 login-complete
+01:22:54.373 can-auto-reconnect true
+01:22:54.683 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:22:54.697 rdp-network quality=4 bandwidth=808 rtt=0
+01:22:54.764 rdp-network quality=4 bandwidth=7667 rtt=0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="27bee5f6-d0ee-4ef4-a9d7-c94263810f47" testId="187cc468-666a-8ced-8a77-8c971f512a9d" testName="Cancelling_a_reconnect_closes_the_tab" computerName="runnervm8z2it" duration="00:00:05.3565486" startTime="2027-01-01T01:23:50.4709357+00:00" endTime="2027-01-01T01:23:55.8278168+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27bee5f6-d0ee-4ef4-a9d7-c94263810f47">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:23:51.517 started: win&#xD;
+01:23:52.710 status='connecting to 127.0.0.1' pill='win connecting' ended=False&#xD;
+01:23:53.028 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:23:54.099 status='connected · rdp · 1268×764 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:23:55.315 status='reconnecting · attempt 1 of 3' pill='win reconnecting' ended=False&#xD;
+01:23:55.696 status='disconnected · you stopped reconnecting' pill='win closed' ended=True&#xD;
+rdp trace:
+01:23:51.966 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:52.031 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:52.034 connect 1268x764 clipboard=on
+01:23:52.069 authentication level 2
+01:23:52.432 warning-displayed
+01:23:53.066 warning-dismissed
+01:23:53.144 connected
+01:23:53.439 rdp-network quality=1 bandwidth=512 rtt=400
+01:23:53.481 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:53.610 login-complete
+01:23:53.615 can-auto-reconnect true
+01:23:53.923 fit 1268x764 dip=1268x765 control=1268x764 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:55.119 rdp-network quality=4 bandwidth=-1 rtt=0
+01:23:55.144 auto-reconnecting reason=0 attempt=1
+01:23:55.403 reconnect cancelled
+01:23:55.545 disposed</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="233a1461-d020-41b0-8f33-ef4e74a82393" testId="1d90dbcd-548e-8d2a-852d-05afe9e169e4" testName="A_resize_while_connecting_waits_for_the_logon" computerName="runnervm8z2it" duration="00:00:04.0749024" startTime="2027-01-01T01:22:58.4085775+00:00" endTime="2027-01-01T01:23:02.4836855+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="233a1461-d020-41b0-8f33-ef4e74a82393">
+      <Output>
+        <StdOut>TestContext Messages:&#xD;
+01:22:59.731 started: win&#xD;
+01:23:00.912 resized to 1000x700 under the certificate question&#xD;
+01:23:00.931 dialog 'Remote Desktop Connection': BannerAccessibilityWrapperWindow The remote computer could not be authenticated due to problems with its security certificate. It may be unsafe to proceed. Name in the certificate from the remote computer: runnervm8z2it The following errors were encountered while validating the remote computer's certificate: The certificate is not from a trusted certifying authority. Do you want to connect despite these certificate errors?&#xD;
+01:23:02.101 status='connected · rdp · 988×624 @100% · clipboard shared' pill='win' ended=False&#xD;
+01:23:02.334 status='connected · rdp · 988×624 @100% · clipboard shared' pill='win' ended=False&#xD;
+rdp trace:
+01:23:00.266 size-changed 1268x765 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:00.331 fit 1268x764 dip=1268x765 control=0x0 RdpView=1268x765 &lt;- ContentPresenter=1268x765 &lt;- ContentControl=1268x765 &lt;- Border=1276x773 &lt;- Grid=1276x796 &lt;- ContentPresenter=1276x796 &lt;- Border=1276x796 &lt;- SessionView=1276x796 &lt;- TabGroupsPanel=1276x796 &lt;- Grid=1276x796 &lt;- Grid=1280x840 &lt;- ContentPresenter=1280x840 &lt;- AdornerDecorator=1280x840 &lt;- Border=1280x840 &lt;- MainWindow=1280x840
+01:23:00.334 connect 1268x764 clipboard=on
+01:23:00.367 authentication level 2
+01:23:00.730 warning-displayed
+01:23:00.910 size-changed 988x625 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+01:23:00.974 warning-dismissed
+01:23:01.045 connected
+01:23:01.286 rdp-network quality=1 bandwidth=512 rtt=400
+01:23:01.378 fit 988x624 dip=988x625 control=1268x764 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+01:23:01.386 resize in-place 988x624
+01:23:01.420 login-complete
+01:23:01.424 can-auto-reconnect true
+01:23:01.756 rdp-network quality=4 bandwidth=6988 rtt=0
+01:23:01.758 fit 988x624 dip=988x625 control=1268x764 RdpView=988x625 &lt;- ContentPresenter=988x625 &lt;- ContentControl=988x625 &lt;- Border=996x633 &lt;- Grid=996x656 &lt;- ContentPresenter=996x656 &lt;- Border=996x656 &lt;- SessionView=996x656 &lt;- TabGroupsPanel=996x656 &lt;- Grid=996x656 &lt;- Grid=1000x700 &lt;- ContentPresenter=1000x700 &lt;- AdornerDecorator=1000x700 &lt;- Border=1000x700 &lt;- MainWindow=1000x700
+01:23:01.759 resize control-stale 988x624
+01:23:01.759 resize in-place 988x624</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="A_short_drop_reconnects_and_resizes_again" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="122f5891-b931-85c1-b07d-b37bbc230ad2">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="62e63ce1-9ddd-4caa-bad3-adaafe4ebd2a" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_short_drop_reconnects_and_resizes_again" />
+    </UnitTest>
+    <UnitTest name="A_resize_while_connecting_waits_for_the_logon" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1d90dbcd-548e-8d2a-852d-05afe9e169e4">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="233a1461-d020-41b0-8f33-ef4e74a82393" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_resize_while_connecting_waits_for_the_logon" />
+    </UnitTest>
+    <UnitTest name="unknown user" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="149d380d-3aef-8855-93e4-d3247855a6c0">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="a8590d27-d682-4202-be1a-a9d9f70a928e" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Wrong_credentials_say_login_failed_with_no_prompt" />
+    </UnitTest>
+    <UnitTest name="A_resize_by_reconnecting_lands_at_the_new_size" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="187f1ae1-b4d2-8aff-a8ba-ac5b7679922e">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="acd54122-18a3-41b6-b801-f715cc3d2765" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_resize_by_reconnecting_lands_at_the_new_size" />
+    </UnitTest>
+    <UnitTest name="A_long_drop_ends_the_tab_failed" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="101fd544-b25c-8222-b49a-30cb101d6f7e">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="4e366af3-aec6-4cbf-a0f4-3911e8cf0279" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_long_drop_ends_the_tab_failed" />
+    </UnitTest>
+    <UnitTest name="Ending_the_session_from_inside_closes_the_tab (&quot;tsdiscon&quot;,11,&quot;the remote session was disconnected from inside it&quot;)" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="122eb5b7-dd95-8aa8-bb79-841a40f8b576">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="f346207c-e116-4b35-b3e5-b046ef2ed437" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Ending_the_session_from_inside_closes_the_tab" />
+    </UnitTest>
+    <UnitTest name="Ending_the_session_from_inside_closes_the_tab (&quot;logoff&quot;,12,&quot;you signed out of the remote session&quot;)" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="12eff431-6fe9-86c6-9cdf-6eecb8ebe08d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="1c04dac3-9971-4c68-841b-1bb884ee34cd" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Ending_the_session_from_inside_closes_the_tab" />
+    </UnitTest>
+    <UnitTest name="A_domain_user_finds_its_saved_password" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1bb7936c-eab0-8559-a161-7f12895a7235">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="fcff8c97-829e-485e-9d00-ea2ace2210ce" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_domain_user_finds_its_saved_password" />
+    </UnitTest>
+    <UnitTest name="Cancelling_a_reconnect_closes_the_tab" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="187cc468-666a-8ced-8a77-8c971f512a9d">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="27bee5f6-d0ee-4ef4-a9d7-c94263810f47" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Cancelling_a_reconnect_closes_the_tab" />
+    </UnitTest>
+    <UnitTest name="wrong password" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="18fb351d-73ca-83c0-9e44-75c460efc522">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="a7166e4d-6954-42d7-b817-4d86e61476e6" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Wrong_credentials_say_login_failed_with_no_prompt" />
+    </UnitTest>
+    <UnitTest name="A_dialog_password_is_saved_after_the_logon_completes" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1b61ee4f-9666-8420-85f3-52559371b260">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="1829221b-a286-4437-aa42-acc9817ee5ab" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="A_dialog_password_is_saved_after_the_logon_completes" />
+    </UnitTest>
+    <UnitTest name="Connects_logs_on_and_resizes_in_place" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="16a1aa4a-1eaf-8e7b-b6f6-13ea122f8e8f">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="a92ddb67-98aa-45aa-9c94-9621ee920168" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Connects_logs_on_and_resizes_in_place" />
+    </UnitTest>
+    <UnitTest name="Full_screen_resizes_the_remote_desktop_to_the_monitor" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="13aa89ba-023e-8427-bb14-308810d583c0">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="ba4d6e78-bf98-473b-bc86-cbe9eab021f4" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Full_screen_resizes_the_remote_desktop_to_the_monitor" />
+    </UnitTest>
+    <UnitTest name="The_full_screen_hotkey_asks_the_app" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="1d270757-08ed-8ad6-b071-8a2527209648">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="93b5d55c-73a3-4455-8d7d-80aac40b7272" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="The_full_screen_hotkey_asks_the_app" />
+    </UnitTest>
+    <UnitTest name="Switching_to_an_rdp_tab_gives_the_remote_desktop_the_keyboard" storage="c:\users\runneradmin\glitchpipe\tests\ssh.tests\bin\release\net11.0-windows\ssh.tests.dll" id="11c294c8-ab0b-8a15-9580-9901940a3fc6">
+      <TestCategory>
+        <TestCategoryItem TestCategory="WindowsRdp" />
+      </TestCategory>
+      <Execution id="8fcce555-b124-4042-b424-7dda753aff1d" />
+      <TestMethod codeBase="C:\Users\runneradmin\glitchpipe\tests\Ssh.Tests\bin\Release\net11.0-windows\Ssh.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="Ssh.Tests.WindowsRdpTests" name="Switching_to_an_rdp_tab_gives_the_remote_desktop_the_keyboard" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="16a1aa4a-1eaf-8e7b-b6f6-13ea122f8e8f" executionId="a92ddb67-98aa-45aa-9c94-9621ee920168" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12eff431-6fe9-86c6-9cdf-6eecb8ebe08d" executionId="1c04dac3-9971-4c68-841b-1bb884ee34cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="149d380d-3aef-8855-93e4-d3247855a6c0" executionId="a8590d27-d682-4202-be1a-a9d9f70a928e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="18fb351d-73ca-83c0-9e44-75c460efc522" executionId="a7166e4d-6954-42d7-b817-4d86e61476e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="187f1ae1-b4d2-8aff-a8ba-ac5b7679922e" executionId="acd54122-18a3-41b6-b801-f715cc3d2765" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d270757-08ed-8ad6-b071-8a2527209648" executionId="93b5d55c-73a3-4455-8d7d-80aac40b7272" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="122eb5b7-dd95-8aa8-bb79-841a40f8b576" executionId="f346207c-e116-4b35-b3e5-b046ef2ed437" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b61ee4f-9666-8420-85f3-52559371b260" executionId="1829221b-a286-4437-aa42-acc9817ee5ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bb7936c-eab0-8559-a161-7f12895a7235" executionId="fcff8c97-829e-485e-9d00-ea2ace2210ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="101fd544-b25c-8222-b49a-30cb101d6f7e" executionId="4e366af3-aec6-4cbf-a0f4-3911e8cf0279" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13aa89ba-023e-8427-bb14-308810d583c0" executionId="ba4d6e78-bf98-473b-bc86-cbe9eab021f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="122f5891-b931-85c1-b07d-b37bbc230ad2" executionId="62e63ce1-9ddd-4caa-bad3-adaafe4ebd2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11c294c8-ab0b-8a15-9580-9901940a3fc6" executionId="8fcce555-b124-4042-b424-7dda753aff1d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="187cc468-666a-8ced-8a77-8c971f512a9d" executionId="27bee5f6-d0ee-4ef4-a9d7-c94263810f47" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d90dbcd-548e-8d2a-852d-05afe9e169e4" executionId="233a1461-d020-41b0-8f33-ef4e74a82393" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="15" executed="15" passed="15" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <RunInfos>
+      <RunInfo computerName="runnervm8z2it" outcome="Warning" timestamp="2027-01-01T01:25:23.2494520+00:00">
+        <Text>Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

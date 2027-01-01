@@ -1,0 +1,46 @@
+2027-01-01T01:25:06.6837779+00:00 startup phase=on-startup ms=204
+2027-01-01T01:25:06.8934754+00:00 startup phase=before-window ms=414
+2027-01-01T01:25:07.0498744+00:00 startup phase=xaml-done ms=570
+2027-01-01T01:25:07.1007252+00:00 startup phase=window-built ms=621
+2027-01-01T01:25:07.1120339+00:00 startup phase=show-called ms=633
+2027-01-01T01:25:07.2297404+00:00 startup phase=loaded ms=750
+2027-01-01T01:25:07.2720665+00:00 startup phase=show-returned ms=793
+2027-01-01T01:25:07.2847846+00:00 stall priority=Input waited=285 from=MainWindow.InitializeComponent
+2027-01-01T01:25:07.2880723+00:00 startup phase=window-shown ms=809
+2027-01-01T01:25:07.4069906+00:00 startup phase=crash-notice-done ms=928
+2027-01-01T01:25:07.4073202+00:00 startup phase=questions-waited ms=928
+2027-01-01T01:25:07.4293457+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2027-01-01T01:25:07.4858551+00:00 startup phase=startup-tabs-done ms=1006
+2027-01-01T01:25:07.4960046+00:00 stall priority=Input waited=251 from=MainWindow.<.ctor>b__574_15
+2027-01-01T01:25:07.4987477+00:00 stall priority=Input waited=249 from=App.OnStartup
+2027-01-01T01:25:07.5165355+00:00 stall priority=Background waited=251 from=App.OnStartup
+2027-01-01T01:25:07.5221964+00:00 stall priority=ContextIdle waited=568 from=MainWindow.InitializeComponent
+2027-01-01T01:25:07.5229622+00:00 stall priority=ContextIdle waited=557 from=MainWindow.InitializeComponent
+2027-01-01T01:25:07.5242635+00:00 stall priority=ContextIdle waited=365 from=MainWindow.BuildStrip
+2027-01-01T01:25:07.7495048+00:00 startup phase=jumplist-done ms=1270
+2027-01-01T01:25:07.7496514+00:00 startup phase=first-idle ms=1270
+2027-01-01T01:25:07.8860821+00:00 ui-load uia-calls=2331 uia-ms=28 ui-ms=491 gen2=0
+key=0x5D hwnd=0x130140 time=596937
+2027-01-01T01:25:08.8862655+00:00 ui-load uia-calls=1744 uia-ms=27 ui-ms=42 gen2=0
+2027-01-01T01:25:08.9530312+00:00 stall priority=Input waited=865 from=App.Main
+2027-01-01T01:25:08.9533540+00:00 stall priority=Input waited=863 from=App.Main
+2027-01-01T01:25:08.9535548+00:00 stall priority=Input waited=861 from=App.Main
+2027-01-01T01:25:08.9536388+00:00 stall priority=Input waited=861 from=App.Main
+2027-01-01T01:25:08.9537755+00:00 stall priority=Inactive waited=860 from=App.Main
+2027-01-01T01:25:08.9572684+00:00 stall priority=Inactive waited=855 from=Overlay.Close
+2027-01-01T01:25:08.9609333+00:00 stall priority=Input waited=778 from=SessionView.set_IsActive
+2027-01-01T01:25:08.9620035+00:00 stall priority=Background waited=871 from=App.Main
+2027-01-01T01:25:08.9620848+00:00 stall priority=ContextIdle waited=873 from=App.Main
+2027-01-01T01:25:08.9624142+00:00 stall priority=ContextIdle waited=863 from=App.Main
+2027-01-01T01:25:08.9625846+00:00 stall priority=ContextIdle waited=833 from=SessionView.InitializeComponent
+2027-01-01T01:25:10.0213740+00:00 ui-load uia-calls=4050 uia-ms=44 ui-ms=1003 gen2=0
+2027-01-01T01:25:10.8948523+00:00 ui-load uia-calls=3018 uia-ms=36 ui-ms=502 gen2=1
+2027-01-01T01:25:11.8857837+00:00 ui-load uia-calls=769 uia-ms=12 ui-ms=132 gen2=1
+2027-01-01T01:25:12.9003841+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=6 gen2=1
+2027-01-01T01:25:13.8953703+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=11 gen2=1
+2027-01-01T01:25:14.8854829+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=14 gen2=1
+2027-01-01T01:25:15.8862607+00:00 ui-load uia-calls=0 uia-ms=0 ui-ms=16 gen2=1
+2027-01-01T01:25:16.1581301+00:00 focus queue focus=0xB026E input=0x0 active=0x130140 foreground=0x130140 popup=0xE0246 main=0x130140 cancel=False
+2027-01-01T01:25:16.1691317+00:00 focus question-open setfocus=ok focus=0xE0246 input=0x0 active=0xE0246 foreground=0xE0246 popup=0xE0246 main=0x130140 cancel=False
+2027-01-01T01:25:16.1753135+00:00 focus question-callback waited=6 focus=0xE0246 input=0x0 active=0xE0246 foreground=0xE0246 popup=0xE0246 main=0x130140 cancel=False
+2027-01-01T01:25:16.1769766+00:00 focus question-idle focus=0xE0246 input=0x0 active=0xE0246 foreground=0xE0246 popup=0xE0246 main=0x130140 cancel=False
