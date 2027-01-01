@@ -1,0 +1,31 @@
+processor: AMD EPYC 9V74 80-Core Processor
+  wsl-install: 41 s
+  wsl-packages: 104 s
+  wsl-restart: 1 s
+  wsl-default: 0 s
+  up: 16 s
+Ubuntu's way out: default via 192.168.240.1 dev eth0 proto kernel onlink
+Windows' own addresses: 
+    InterfaceAlias                     IPAddress
+    --------------                     ---------
+    Ethernet 3                         10.1.0.137
+    Loopback Pseudo-Interface 1        127.0.0.1
+    vEthernet (WSL (Hyper-V firewall)) 192.168.240.1
+firewall, remote desktop: 
+    Name                          Enabled                 Profile Action
+    ----                          -------                 ------- ------
+    RemoteDesktop-Shadow-In-TCP      True Domain, Private, Public  Allow
+    RemoteDesktop-UserMode-In-TCP    True Domain, Private, Public  Allow
+    RemoteDesktop-UserMode-In-UDP    True Domain, Private, Public  Allow
+it is one of Windows' own: True
+
+Windows to itself at 192.168.240.1: REMOTE DESKTOP
+Ubuntu to 127.0.0.1, which is Ubuntu: no answer (code 1) reach: connect: Connection refused
+reach: line 2: /dev/tcp/127.0.0.1/3389: Connection refused
+Ubuntu to Windows at 192.168.240.1: REMOTE DESKTOP
+Windows through the jump host to 192.168.240.1: REMOTE DESKTOP
+
+steps:
+  processor: success
+  linux: success
+  address: success
