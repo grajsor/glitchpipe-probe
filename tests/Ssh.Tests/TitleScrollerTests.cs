@@ -1,4 +1,7 @@
 using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
@@ -58,11 +61,40 @@ public sealed class TitleScrollerTests
         </DataTemplate>
         """;
 
-    private static void InWindow(Action<Window, TextBlock, TextBlock, Pill> test)
+    private static readonly Stopwatch s_clock = new();
+    private static readonly List<string> s_steps = [];
+    private static readonly int[] s_done = new int[16];
+
+    private static void Step(string what)
     {
+        lock (s_steps)
+        {
+            s_steps.Add($"{what}@{s_clock.ElapsedMilliseconds}");
+        }
+    }
+
+    private static string Seen()
+    {
+        lock (s_steps)
+        {
+            return string.Join(' ', s_steps) + " | work done by priority: " +
+                string.Join(' ', Enumerable.Range(0, 11).Where(i => s_done[i] > 0).Select(i => $"{(DispatcherPriority)i}={s_done[i]}"));
+        }
+    }
+
+    private static void InWindow(Action<Window, TextBlock, TextBlock, Pill> test, [CallerMemberName] string name = "")
+    {
+        lock (s_steps)
+        {
+            s_steps.Clear();
+            Array.Clear(s_done);
+        }
+
         Exception? failure = null;
         var thread = new Thread(() =>
         {
+            Step("thread");
+            Dispatcher.CurrentDispatcher.Hooks.OperationCompleted += (_, e) => s_done[Math.Max(0, (int)e.Operation.Priority)]++;
             var pill = new Pill { Title = Title };
             var twin = new TextBlock
             {
@@ -95,8 +127,10 @@ public sealed class TitleScrollerTests
             TextOptions.SetTextFormattingMode(window, TextFormattingMode.Display);
             try
             {
+                Step("show");
                 window.Show();
                 Settle(window);
+                Step("test");
                 TextBlock title = Find<TextBlock>(host) ?? throw new InvalidOperationException("no title in the template");
                 test(window, title, twin, pill);
             }
@@ -106,12 +140,32 @@ public sealed class TitleScrollerTests
             }
             finally
             {
+                Step("close");
                 window.Close();
+                Step("end");
             }
         });
         thread.SetApartmentState(ApartmentState.STA);
+        using Process self = Process.GetCurrentProcess();
+        TimeSpan cpu = self.TotalProcessorTime;
+        s_clock.Restart();
         thread.Start();
-        Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(10)), "the scroller thread finished");
+        bool inTime = thread.Join(TimeSpan.FromSeconds(10));
+        self.Refresh();
+        string line = $"{name} inTime={inTime} ms={s_clock.ElapsedMilliseconds} cpu={(self.TotalProcessorTime - cpu).TotalMilliseconds:0} {Seen()}";
+        if (!inTime)
+        {
+            bool later = thread.Join(TimeSpan.FromSeconds(80));
+            self.Refresh();
+            line += $"{Environment.NewLine}   LATER ended={later} ms={s_clock.ElapsedMilliseconds} cpu={(self.TotalProcessorTime - cpu).TotalMilliseconds:0} {Seen()}";
+        }
+
+        if (Environment.GetEnvironmentVariable("REPEAT_LOG") is { Length: > 0 } log)
+        {
+            File.AppendAllText(log, line + Environment.NewLine);
+        }
+
+        Assert.IsTrue(inTime, "the scroller thread finished");
         if (failure is UnitTestAssertException assertion)
         {
             throw assertion;
@@ -126,10 +180,15 @@ public sealed class TitleScrollerTests
     /// <summary>Layout, then everything queued behind it (SizeChanged and the like).</summary>
     private static void Settle(Window window)
     {
+        Step("layout");
         window.UpdateLayout();
+        Step("idle");
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+        Step("layout");
         window.UpdateLayout();
+        Step("idle");
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
+        Step("settled");
     }
 
     private static T? Find<T>(DependencyObject root)
