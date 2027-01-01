@@ -56,7 +56,7 @@ public sealed record CopyReport(int Copied, IReadOnlyList<CopyProblem> Skipped, 
     /// </summary>
     internal bool PermissionsRefused { get; init; }
 
-    /// <summary>It waited behind a copy that was stopped, and was stopped with it.</summary>
+    /// <summary>It waited behind a copy that was stopped, and was stopped with it, or its tab was closing.</summary>
     internal bool NeverBegan { get; init; }
 
     /// <summary>Synchronise deletes were held back, as an earlier copy failed, was skipped or stopped (PLAN.md 7.1).</summary>

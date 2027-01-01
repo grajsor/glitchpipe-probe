@@ -4938,7 +4938,8 @@ and close <title>?`, and the window's close question counts running copies, file
 terminal tabs. The local pane works throughout. A copy's folder names from the server are
 checked before they are joined to a path here, a refused write ends its copy, a
 failure does not end the rest of its folder, `Stop` empties the queue, an F5
-during a copy joins it, a copy added as the queue ends is not lost, a part is
+during a copy joins it, a copy added as the queue ends is not lost, one added
+once its tab is closing is refused as `stopped` and writes nothing, a part is
 removed on a late failure, and closing the tab closes the channel off the UI
 thread. A selected link is resolved to its target's kind, size and time; a
 planted part link is removed as a link. F5 in the drive list says `a drive

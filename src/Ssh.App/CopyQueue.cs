@@ -156,6 +156,9 @@ public sealed partial class CopyQueue(LocalFiles here, RemoteFiles server, Conti
     private bool _running;
     private volatile bool _stopped;
 
+    /// <summary>The tab closed, so this queue takes no more work; set for good under <see cref="_gate"/>.</summary>
+    private bool _takesNoMore;
+
     private long _stoppedAt;
     private SftpClient? _copy;
 
@@ -274,22 +277,38 @@ public sealed partial class CopyQueue(LocalFiles here, RemoteFiles server, Conti
 
     private void Enqueue(Batch[] batches)
     {
+        bool refused;
         lock (_gate)
+        {
+            refused = _takesNoMore;
+            if (!refused)
+            {
+                foreach (Batch batch in batches)
+                {
+                    _queue.Enqueue(batch);
+                }
+
+                if (_running)
+                {
+                    return;
+                }
+
+                _running = true;
+                _stopped = false;
+                _caller = SynchronizationContext.Current;
+                _idle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            }
+        }
+
+        if (refused)
         {
             foreach (Batch batch in batches)
             {
-                _queue.Enqueue(batch);
+                batch.Stopped = true;
+                Complete(batch);
             }
 
-            if (_running)
-            {
-                return;
-            }
-
-            _running = true;
-            _stopped = false;
-            _caller = SynchronizationContext.Current;
-            _idle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            return;
         }
 
         _ = Task.Run(RunAsync);
@@ -430,6 +449,11 @@ public sealed partial class CopyQueue(LocalFiles here, RemoteFiles server, Conti
     /// <summary>Stops, waits up to 5 s for cleanup, and closes the channel.</summary>
     public async Task CloseAsync()
     {
+        lock (_gate)
+        {
+            _takesNoMore = true;
+        }
+
         _closed.Cancel();
         Stop();
         if (IsRunning)

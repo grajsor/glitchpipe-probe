@@ -10,7 +10,7 @@ param(
     [Parameter(Mandatory)][string]$After,
     [int]$Place = $env:PLACE,
     [int]$Try = $env:TRY,
-    [int]$Parts = 7,
+    [int]$Parts = 8,
     # The record can lag behind; a step that ended before ours must be in it.
     [int]$Wait = 20,
     # A saved answer in place of GitHub's, to try the rule out.

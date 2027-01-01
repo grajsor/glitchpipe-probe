@@ -331,7 +331,7 @@ WSL or write `%TEMP%` (a Low integrity label): [TOOLING.md](TOOLING.md#tests).
 | The command line's row: inside the window, at least 108 high, below the keys, above the status, 6 px wider than the panes on each side | `The_file_panes_line_up` |
 | A pane is the one in use only after a key or click; Insert marks and moves down, also from a row the arrows selected; a re-read keeps the row and the arrows go on from it; Shift+Down/Up extend and shrink the selection, Down then leaves one row; the window's close question counts terminal tabs | `The_file_tab_keys_arrows_and_sftp_refusal`, `Closing_during_a_copy_asks` |
 | Between two folders of this PC a copy or a move replaces nothing unasked and takes no original, one with the name of the copy's own part file neither | `Copying_skips_what_it_must` |
-| The queue: Stop empties it, a later Add still runs, batches have their own reports, a typed copy overwrites (the server keeps its mode, a private file on this PC its access rules), CloseAsync cleans up, a folder name cannot leave its target, a refused write ends its copy, one failure does not end the folder, and Try Again asks about a file that came there meanwhile | `A_stopped_queue_is_empty`, `Two_batches_have_their_own_reports`, `A_typed_copy_replaces`, `Closing_a_queue_cleans_up`, `A_folder_cannot_leave_its_target`, `A_full_disk_ends_the_copy`, `One_failure_does_not_end_the_folder` |
+| The queue: Stop empties it, a later Add still runs, batches have their own reports, a typed copy overwrites (the server keeps its mode, a private file on this PC its access rules), CloseAsync cleans up and refuses what is added from then on, a folder name cannot leave its target, a refused write ends its copy, one failure does not end the folder, and Try Again asks about a file that came there meanwhile | `A_stopped_queue_is_empty`, `Two_batches_have_their_own_reports`, `A_typed_copy_replaces`, `Closing_a_queue_cleans_up`, `A_folder_cannot_leave_its_target`, `A_full_disk_ends_the_copy`, `One_failure_does_not_end_the_folder` |
 | The commands: listings and moving, safe names, get/put both ways, `rm` never follows a link and refuses the folder you are in, names and rights, a new file never empties one that is there, Tab completion | `Commands_list_and_move`, `Names_cannot_move_the_cursor`, `Get_and_put`, `Rm_never_follows_a_link`, `Rm_refuses_the_folder_you_are_in`, `Changing_names_and_rights`, `Tab_completes` |
 | The command line's words and wildcards, a folder's name that no shell can run, the editor's keys, history, paste and one-row drawing, and a refused upload write | `FileWordsTests`, `LineEditorTests`, `PacedStreamTests` |
 | Every typed path keeps its root (`/shh-root-*` stays at the root, `C:\Win*` on C:); `rm` refuses the folder you are in through a link; `get *.log` copies every match; local names ignore case; a slash target must be a folder; the drives are refused | `A_path_keeps_its_root`, `Rm_refuses_the_folder_you_are_in`, `Get_and_put` |
@@ -518,8 +518,9 @@ WSL or write `%TEMP%` (a Low integrity label): [TOOLING.md](TOOLING.md#tests).
 
 `WindowsRdpTests` (`TestCategory=WindowsRdp`) check what only a real Windows
 RDP host shows. Nightly only (slow; the fixture's xrdp tests cover RDP): the
-nightly gate runs them with `build.ps1 -WindowsRdp`; they are skipped unless a
-host is named. How to run them: [TOOLING.md](TOOLING.md#windows-host-tests).
+nightly gate runs them with `build.ps1 -WindowsRdp`, and the build on GitHub
+against its own machine; they are skipped unless a host is named. How to run
+them: [TOOLING.md](TOOLING.md#windows-host-tests).
 Last run: 2026-12-01, Windows 11 Enterprise (`wintest`), through a Raspberry Pi
 as the jump host.
 

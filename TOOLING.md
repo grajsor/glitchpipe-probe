@@ -1233,7 +1233,8 @@ Run only the tests a change touches while working, the whole set before
 a release. Each test writes `test.log` (every status change) and
 `rdp-trace.txt` under `SSH_WINRDP_OUT`.
 
-**Nightly only.** These tests are slow, and the fixture's xrdp tests on
+**Nightly only,** but for [the build on GitHub](#the-build-on-github), which is its own host.
+These tests are slow, and the fixture's xrdp tests on
 `FIXTURE_HOST` already cover RDP fast (the user), so only the nightly runs
 them, or a run told to explicitly: `build.ps1 -WindowsRdp`, or the focus
 workflow's `windows_rdp` input. Without that, `build.ps1` forgets
@@ -1883,12 +1884,12 @@ the run, its log and its timings stay in Forgejo's run list, with the zip
 ### The build on GitHub
 
 Each push to `master` that changes more than documents is built and tested on GitHub's free Windows machines too, in 10 to 12
-minutes: every unit, terminal, SSH and window test. **It only informs.** Nothing waits for it, and the nightly and a release's own run
-keep the final say. Not there: the real-Windows RDP tests (`TestCategory=WindowsRdp`), the benchmarks and the pictures.
+minutes: every unit, terminal, SSH and window test, and the real-Windows RDP tests. **It only informs.** Nothing waits for it, and the nightly and a release's own run
+keep the final say. Not there: the benchmarks and the pictures.
 
-**How it runs** (`.github/workflows`, `ci/github`). `tests.yml` has seven places, and `machine.yml` is one of them: `setup.ps1` builds the app
+**How it runs** (`.github/workflows`, `ci/github`). `tests.yml` has eight places, and `machine.yml` is one of them: `setup.ps1` builds the app
 while `linux.ps1` starts Ubuntu with the test server in WSL, then `tests.ps1` runs one part of the tests after another. Parts 1 to 6 are
-the window tests, dealt out by name; part 7 is the rest. The last job, `count` (`report.ps1`), is red unless every test that
+the window tests, dealt out by name; part 8 is the real-Windows RDP tests; part 7 is the rest. The last job, `count` (`report.ps1`), is red unless every test that
 `--list-tests` names has run and passed. A skipped test counts as failed. The places build without the code analyzers, which take a third of
 the build; the job `code checks` builds once with them, so a warning still makes the run red.
 
@@ -1898,10 +1899,13 @@ the build; the job `code checks` builds once with them, so a warning still makes
   fixed it, the check and the tries 2 to 4 can go.
 - **Who takes which part** is read from GitHub's own record of the run, so the workflow needs no right to write: the first machine to end
   its `Setup` takes part 1, and every later end of a `Setup` or a `Share` the next one (`next-part.ps1`). The names of these steps and jobs are
-  part of that. With only three usable places it takes 18 minutes.
+  part of that. With only three usable places it took 18 minutes, before there was a part 8.
 - **Before the window tests** the exe gets High rights, as Explorer has them there and Windows lets no program drop files onto one with more; the
   screen becomes 1920 x 1080; GitHub's own windows are minimized; and the real pointer is parked on the taskbar. Without these, tests
   for dragging, focus and saved layouts fail there.
+- **The real-Windows RDP tests** have the machine itself as their host, a Windows Server 2025 (`remote-desktop.ps1`): Remote Desktop is on there
+  already, and a user with a password made up on the spot logs on beside the desktop. The address is Windows' own on WSL's network, as the jump
+  host, the test server, has to reach it too. The Windows 11 host of the nightly keeps the final say.
 - **The cache** holds our SSH.NET build, NuGet's packages and a ready-made Ubuntu, each under a key made from the files it comes from. The
   first run after a change to `tests/sshd/up.sh`, `ci/github/ubuntu.sh` or `linux.ps1` makes a new Ubuntu and takes about two minutes longer. A broken one is
   replaced by itself. To throw it all away: Actions, Caches, on GitHub.

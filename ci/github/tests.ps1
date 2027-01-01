@@ -1,10 +1,11 @@
 #!/usr/bin/env pwsh
-# tests.ps1 - one of the seven parts of the tests, on GitHub's machines. Parts
-# 1 to 6 are the window tests, dealt out by name; part 7 is all the others.
+# tests.ps1 - one of the eight parts of the tests, on GitHub's machines. Parts
+# 1 to 6 are the window tests, dealt out by name; part 8 is the real-Windows RDP
+# tests, with the machine as its own host; part 7 is all the others.
 # Failed tests don't make it fail: report.ps1 judges them all together. A
 # result file that is missing does.
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidateRange(1, 7)][int]$Part)
+param([Parameter(Mandatory)][ValidateRange(1, 8)][int]$Part)
 
 $logName = 'tests.txt'
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -38,8 +39,8 @@ function Invoke-Tests([string]$Label, [string]$Filter) {
 }
 
 # What must have a result in the end, whichever machine runs it. The left out
-# ones measure, take pictures or need a machine of ours.
-$counted = 'TestCategory!=Benchmark&TestCategory!=Catalogue&TestCategory!=Screenshots&TestCategory!=WindowsRdp'
+# ones measure or take pictures.
+$counted = 'TestCategory!=Benchmark&TestCategory!=Catalogue&TestCategory!=Screenshots'
 $expected = Join-Path $out 'expected.txt'
 if (-not (Test-Path $expected)) { [IO.File]::WriteAllLines($expected, [string[]]@(Get-Tests $counted)) }
 
@@ -67,10 +68,16 @@ try {
             try { Invoke-Timed 'up-again' { wsl.exe -e bash tests/sshd/up.sh } } catch { Say 'the test server did not come back' }
         }
     }
+    elseif ($Part -eq 8) {
+        Say "part ${Part}: the real-Windows RDP tests"
+        $env:SSH_ACCEPTANCE_EXE = Join-Path $repo 'GlitchPipe.exe'
+        & (Join-Path $PSScriptRoot 'remote-desktop.ps1')
+        Invoke-Tests "part$Part" 'TestCategory=WindowsRdp'
+    }
     else {
         Say "part ${Part}: the SSH, unit and terminal tests"
         Invoke-Tests "part$Part-ssh" "$counted&(FullyQualifiedName~LiveTests|FullyQualifiedName~AgentKeyringTests)"
-        Invoke-Tests "part$Part-unit" "$counted&TestCategory!=Acceptance&FullyQualifiedName!~LiveTests&FullyQualifiedName!~AgentKeyringTests&FullyQualifiedName!~TerminalNativeTests"
+        Invoke-Tests "part$Part-unit" "$counted&TestCategory!=Acceptance&TestCategory!=WindowsRdp&FullyQualifiedName!~LiveTests&FullyQualifiedName!~AgentKeyringTests&FullyQualifiedName!~TerminalNativeTests"
         Invoke-Tests "part$Part-terminal" "$counted&FullyQualifiedName~TerminalNativeTests"
     }
 }

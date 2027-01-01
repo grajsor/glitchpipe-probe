@@ -2087,6 +2087,7 @@ public sealed partial class LiveTests
         string local = Path.Combine(_directory, "local");
         Directory.CreateDirectory(local);
         File.WriteAllBytes(Path.Combine(local, "big.bin"), new byte[20000000]);
+        File.WriteAllText(Path.Combine(local, "late.txt"), "late");
         try
         {
             string[] hostKey = File.ReadAllText(Path.Combine(OutDirectory, "host_ed25519.pub")).Split(' ', StringSplitOptions.RemoveEmptyEntries);
@@ -2104,8 +2105,13 @@ public sealed partial class LiveTests
                         [new CopyItem(CopyDirection.ToServer, local, new FileEntry("big.bin", FileKind.File, 20000000, DateTime.UtcNow, false), remote)]);
                     await started.Task.WaitAsync(TimeSpan.FromSeconds(30));
                     var watch = Stopwatch.StartNew();
-                    await queue.CloseAsync().WaitAsync(TimeSpan.FromSeconds(6));
+                    Task closing = queue.CloseAsync();
+                    Task<CopyReport> late = queue.Add(
+                        [new CopyItem(CopyDirection.ToServer, local, new FileEntry("late.txt", FileKind.File, 4, DateTime.UtcNow, false), remote)]);
+                    await closing.WaitAsync(TimeSpan.FromSeconds(6));
                     Assert.IsTrue(watch.Elapsed < TimeSpan.FromSeconds(6), $"the close took {watch.Elapsed.TotalSeconds:0.0} s");
+                    CopyReport refused = await late.WaitAsync(TimeSpan.FromSeconds(30));
+                    Assert.IsTrue(refused is { Stopped: true, NeverBegan: true, Copied: 0 }, $"a closing queue takes no more work: {refused.Summary}");
                     Assert.AreEqual(string.Empty, RemoteRun($"ls -A '{remote}'").Trim(), "the server folder is empty");
                 }
             }

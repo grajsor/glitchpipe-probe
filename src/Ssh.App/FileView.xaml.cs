@@ -983,14 +983,13 @@ public partial class FileView : UserControl, IAppTab, IFileDesk
             drag.Stop();
         }
 
-        CopyQueue? queue = _queue;
-        _queue = null;
-        if (queue is not null)
-        {
-            // The copy's last report must not bring the closed tab back.
-            queue.Progressed -= OnQueueProgress;
-            queue.Finished -= OnQueueFinished;
-        }
+        // It stays, closed: otherwise Queue() would start a new one for late work, and nobody would close that.
+        CopyQueue queue = _queue ??= new CopyQueue(_local, _files, _continued);
+        _queueFiles = _files;
+
+        // The copy's last report must not bring the closed tab back.
+        queue.Progressed -= OnQueueProgress;
+        queue.Finished -= OnQueueFinished;
 
         RemoteFiles files = _files;
         Task renaming = _renameWork;
@@ -999,14 +998,12 @@ public partial class FileView : UserControl, IAppTab, IFileDesk
         _edits = null;
         DeleteViewCopies([.. _viewCopies]);
         _viewCopies.Clear();
+        Task closing = queue.CloseAsync();
         AddEnd(renaming);
-        AddEnd(queue?.Idle ?? Task.CompletedTask);
+        AddEnd(queue.Idle);
         _ = Task.Run(async () =>
         {
-            if (queue is not null)
-            {
-                await queue.CloseAsync().ConfigureAwait(false);
-            }
+            await closing.ConfigureAwait(false);
 
             // The name being renamed, and one set aside for the others, still need the connection.
             await renaming.ConfigureAwait(false);
