@@ -73,6 +73,25 @@ public sealed class TitleScrollerTests
         }
     }
 
+    /// <summary>What every thread of this process does now, by Microsoft's dotnet-stack.</summary>
+    private static string Stacks()
+    {
+        try
+        {
+            using Process tool = Process.Start(new ProcessStartInfo(Environment.GetEnvironmentVariable("REPEAT_STACK") ?? "dotnet-stack", $"report -p {Environment.ProcessId}")
+            {
+                RedirectStandardOutput = true,
+                UseShellExecute = false,
+            })!;
+            Task<string> text = tool.StandardOutput.ReadToEndAsync();
+            return text.Wait(TimeSpan.FromSeconds(40)) ? text.Result : "no stacks in 40 s";
+        }
+        catch (Exception ex)
+        {
+            return $"no stacks: {ex.Message}";
+        }
+    }
+
     private static string Seen()
     {
         lock (s_steps)
@@ -150,11 +169,20 @@ public sealed class TitleScrollerTests
         TimeSpan cpu = self.TotalProcessorTime;
         s_clock.Restart();
         thread.Start();
-        bool inTime = thread.Join(TimeSpan.FromSeconds(10));
+        int limit = int.TryParse(Environment.GetEnvironmentVariable("REPEAT_LIMIT"), out int given) ? given : 10000;
+        long seen = 0, pause = 0; // the longest time this thread, which only waits, did not get its turn
+        bool inTime;
+        while (!(inTime = thread.Join(50)) && s_clock.ElapsedMilliseconds < limit)
+        {
+            pause = Math.Max(pause, s_clock.ElapsedMilliseconds - seen);
+            seen = s_clock.ElapsedMilliseconds;
+        }
+
         self.Refresh();
-        string line = $"{name} inTime={inTime} ms={s_clock.ElapsedMilliseconds} cpu={(self.TotalProcessorTime - cpu).TotalMilliseconds:0} {Seen()}";
+        string line = $"{name} inTime={inTime} ms={s_clock.ElapsedMilliseconds} cpu={(self.TotalProcessorTime - cpu).TotalMilliseconds:0} pause={pause} {Seen()}";
         if (!inTime)
         {
+            line += Environment.NewLine + Stacks();
             bool later = thread.Join(TimeSpan.FromSeconds(80));
             self.Refresh();
             line += $"{Environment.NewLine}   LATER ended={later} ms={s_clock.ElapsedMilliseconds} cpu={(self.TotalProcessorTime - cpu).TotalMilliseconds:0} {Seen()}";
