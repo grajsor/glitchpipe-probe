@@ -1889,7 +1889,7 @@ keep the final say. Not there: the benchmarks and the pictures.
 
 **How it runs** (`.github/workflows`, `ci/github`). `tests.yml` has eight places, and `machine.yml` is one of them: `setup.ps1` builds the app
 while `linux.ps1` starts Ubuntu with the test server in WSL, then `tests.ps1` runs one part of the tests after another. Parts 1 to 6 are
-the window tests, dealt out by name; part 8 is the real-Windows RDP tests; part 7 is the rest. The last job, `count` (`report.ps1`), is red unless every test that
+the window tests, dealt out by the time they take; part 8 is the real-Windows RDP tests; part 7 is the rest. The last job, `count` (`report.ps1`), is red unless every test that
 `--list-tests` names has run and passed. A skipped test counts as failed. The places build without the code analyzers, which take a third of
 the build; the job `code checks` builds once with them, so a warning still makes the run red.
 
@@ -1900,6 +1900,9 @@ the build; the job `code checks` builds once with them, so a warning still makes
 - **Who takes which part** is read from GitHub's own record of the run, so the workflow needs no right to write: the first machine to end
   its `Setup` takes part 1, and every later end of a `Setup` or a `Share` the next one (`next-part.ps1`). The names of these steps and jobs are
   part of that. With only three usable places it took 18 minutes, before there was a part 8.
+- **The deal** of the window tests is by `ci/github/test-times.txt`, seconds and name, so that the parts take about the same time. A test that is not in it
+  counts as an average one, so the file needs no care at every new test. To measure anew: put the `machine-…` artifacts of a run, or of several, unpacked in one folder and run
+  `ci\github\report.ps1 -Folder <folder> -TimesFile ci\github\test-times.txt`.
 - **Before the window tests** the exe gets High rights, as Explorer has them there and Windows lets no program drop files onto one with more; the
   screen becomes 1920 x 1080; GitHub's own windows are minimized; and the real pointer is parked on the taskbar. Without these, tests
   for dragging, focus and saved layouts fail there.

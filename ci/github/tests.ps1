@@ -1,7 +1,8 @@
 #!/usr/bin/env pwsh
 # tests.ps1 - one of the eight parts of the tests, on GitHub's machines. Parts
-# 1 to 6 are the window tests, dealt out by name; part 8 is the real-Windows RDP
-# tests, with the machine as its own host; part 7 is all the others.
+# 1 to 6 are the window tests, dealt out by the time they take; part 8 is the
+# real-Windows RDP tests, with the machine as its own host; part 7 is all the
+# others.
 # Failed tests don't make it fail: report.ps1 judges them all together. A
 # result file that is missing does.
 [CmdletBinding()]
@@ -38,6 +39,31 @@ function Invoke-Tests([string]$Label, [string]$Filter) {
     if (-not (Test-Path (Join-Path $results "$Label.trx"))) { $script:trouble += $Label }
 }
 
+# The window tests of one part. Every machine works out the same deal: the
+# longest test first, each to the part with the least to do so far.
+function Get-Share([string[]]$Tests, [string[]]$Together, [int]$Part) {
+    $seconds = @{}
+    foreach ($line in Get-Content (Join-Path $PSScriptRoot 'test-times.txt')) {
+        if ($line -match '^(\d+) (\w+)$') { $seconds[$Matches[2]] = [int]$Matches[1] }
+    }
+    $known = @($seconds.Values | Sort-Object)
+    $usual = $known[[int]($known.Count / 2)] # for a test nobody has timed yet
+    $load = [double[]]::new($windowParts)
+    $mine = [Collections.Generic.List[string]]::new()
+    $give = {
+        param([string]$Test, [int]$To)
+        $load[$To] += if ($seconds.ContainsKey($Test)) { $seconds[$Test] } else { $usual }
+        if ($To -eq $Part - 1) { $mine.Add($Test) }
+    }
+    foreach ($test in $Tests | Where-Object { $_ -in $Together }) { & $give $test 0 }
+    $load[0] += 20 # their own test run, and the server's start after it
+    foreach ($test in $Tests | Where-Object { $_ -notin $Together } | Sort-Object -Stable -Descending { if ($seconds.ContainsKey($_)) { $seconds[$_] } else { $usual } }) {
+        & $give $test ([Array]::IndexOf($load, ($load | Measure-Object -Minimum).Minimum))
+    }
+    Say ('the parts, in seconds: {0}' -f (($load | ForEach-Object { [int]$_ }) -join ', '))
+    $mine
+}
+
 # What must have a result in the end, whichever machine runs it. The left out
 # ones measure or take pictures.
 $counted = 'TestCategory!=Benchmark&TestCategory!=Catalogue&TestCategory!=Screenshots'
@@ -54,10 +80,10 @@ try {
         New-Item -ItemType Directory -Force $env:SSH_KEY_TRACE_DIR | Out-Null
         [string[]]$all = @(Get-Tests "TestCategory=Acceptance&$counted" | ForEach-Object { ($_ -split '[ (]')[0] } | Select-Object -Unique)
         [Array]::Sort($all, [StringComparer]::Ordinal)
-        $mine = @(for ($i = $Part - 1; $i -lt $all.Count; $i += $windowParts) { $all[$i] })
-        # These stop the test server and start it again: last, as in the nightly.
+        # These stop the test server and start it again: all in one part, and last there, as in the nightly.
         $restart = 'Five_tabs_and_a_server_going_away', 'A_lost_connection_retries_then_waits_for_r',
             'The_form_connects_refuses_and_asks', 'Reconnect_asks_for_the_proxy_password'
+        $mine = @(Get-Share $all $restart $Part)
         Say "part ${Part}: $($mine.Count) of $($all.Count) window tests"
         $first = @($mine | Where-Object { $_ -notin $restart })
         $last = @($mine | Where-Object { $_ -in $restart })

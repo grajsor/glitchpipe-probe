@@ -5,8 +5,12 @@
 #
 # -Folder holds one folder for each machine, with processor.txt, expected.txt
 # and results/*.trx.
+#
+# -TimesFile gets what the window tests took, for tests.ps1 to deal them out by
+# (test-times.txt). By hand, now and then: an old file only makes the parts
+# uneven.
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$Folder)
+param([Parameter(Mandatory)][string]$Folder, [string]$TimesFile)
 
 $ErrorActionPreference = 'Stop'
 $summary = [Collections.Generic.List[string]]::new()
@@ -57,7 +61,7 @@ foreach ($machine in Get-ChildItem $Folder -Directory | Sort-Object { [int]($_.N
             $span = [TimeSpan]::Zero
             $null = [TimeSpan]::TryParse($result.GetAttribute('duration'), $inv, [ref]$span)
             $class = $classes[$result.GetAttribute('testId')]
-            $times.Add([pscustomobject]@{ Class = $(if ($class) { $class } else { '?' }); Test = $result.GetAttribute('testName'); Part = $trx.BaseName; Seconds = $span.TotalSeconds })
+            $times.Add([pscustomobject]@{ Class = $(if ($class) { $class } else { '?' }); Test = $result.GetAttribute('testName'); Machine = $machine.Name; Part = $trx.BaseName; Seconds = $span.TotalSeconds })
             $count++
             $outcome = $result.GetAttribute('outcome')
             if ($outcome -eq 'Passed') { continue }
@@ -74,6 +78,15 @@ foreach ($machine in Get-ChildItem $Folder -Directory | Sort-Object { [int]($_.N
     }
     $name = if (Test-Path $processor) { (Get-Content -Raw $processor).Trim() } else { 'unknown' }
     $summary.Add("| $($machine.Name) | $name | $(if ($files) { $files -join ', ' } else { 'none' }) | $count | $bad |")
+}
+
+if ($TimesFile) {
+    # A test's rows together; the middle one of its runs.
+    $lines = foreach ($test in $times | Where-Object Part -Match '^part[1-6](-|$)' | Group-Object { Get-TestName $_.Test }) {
+        $runs = @($test.Group | Group-Object Machine | ForEach-Object { ($_.Group | Measure-Object Seconds -Sum).Sum } | Sort-Object)
+        '{0} {1}' -f [Math]::Max(1, [Math]::Round($runs[[int][Math]::Floor($runs.Count / 2)])), $test.Name
+    }
+    [IO.File]::WriteAllText($TimesFile, ((@($lines) | Sort-Object { ($_ -split ' ')[1] }) -join "`n") + "`n")
 }
 
 foreach ($test in $expected.Keys | Sort-Object) {

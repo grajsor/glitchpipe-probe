@@ -54,10 +54,13 @@ while ($true) {
 if (-not $JobsFile) {
     $since = ([DateTime]::UtcNow - $queue[$number - 1].Ended).TotalSeconds
     $line = '{0}: in the record {1:0} s after its end' -f $After, $since
-    if ($since -lt $Wait) { Start-Sleep ([Math]::Ceiling($Wait - $since)) }
-    $queue = @(Get-Queue)
-    $number = Find-Place $queue
-    if (-not $number) { throw "'$After' in $me has gone from GitHub's record" }
+    # What the record still lacks can only move this place back, so behind the last part there is nothing to wait for.
+    if ($number -le $Parts) {
+        if ($since -lt $Wait) { Start-Sleep ([Math]::Ceiling($Wait - $since)) }
+        $queue = @(Get-Queue)
+        $number = Find-Place $queue
+        if (-not $number) { throw "'$After' in $me has gone from GitHub's record" }
+    }
     $line += "; place $number of $($queue.Count)"
     Write-Host "::notice title=${me}::$line" # a notice can be read without a login
     Add-Content (Join-Path $PSScriptRoot '../../artifacts/github/queue.txt') $line
