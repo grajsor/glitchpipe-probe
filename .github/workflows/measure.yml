@@ -1,0 +1,55 @@
+# Only in the probe repository: how long the build takes with and without the code checks. No WSL.
+name: measure
+on:
+  push:
+    branches: [measure]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: pwsh
+jobs:
+  build:
+    name: machine ${{ matrix.machine }}, ${{ matrix.first }} first
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4]
+        first: [with, without]
+    steps:
+      - name: Code
+        run: |
+          git init -q "$env:USERPROFILE\glitchpipe"
+          git -C "$env:USERPROFILE\glitchpipe" fetch -q --depth 1 "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git" $env:GITHUB_SHA
+          git -C "$env:USERPROFILE\glitchpipe" checkout -q --detach FETCH_HEAD
+      - name: Measure
+        env:
+          FIRST: ${{ matrix.first }}
+          DOTNET_NOLOGO: '1'
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location "$env:USERPROFILE\glitchpipe"
+          pwsh -NoProfile -File external/sshnet/build.ps1 | Out-Host
+          if ($LASTEXITCODE) { throw 'sshnet' }
+          # Only the packages, as the cache would bring them.
+          dotnet restore ssh.slnx | Out-Host
+          dotnet restore src/Ssh.App/Ssh.App.csproj -r win-x64 | Out-Host
+          $cpu = (Get-CimInstance Win32_Processor | Select-Object -First 1).Name.Trim()
+          $order = if ($env:FIRST -eq 'with') { 'with', 'without' } else { 'without', 'with' }
+          $said = foreach ($kind in $order) {
+              dotnet build-server shutdown | Out-Host
+              # A build from nothing, as on a fresh machine.
+              git clean -q -d -x -f src tests artifacts | Out-Host
+              if ($kind -eq 'without') { $env:RunAnalyzers = 'false' } else { Remove-Item Env:RunAnalyzers -ErrorAction Ignore }
+              $w = [Diagnostics.Stopwatch]::StartNew()
+              dotnet build ssh.slnx -c Release | Out-Host
+              if ($LASTEXITCODE) { throw 'build' }
+              $b = $w.Elapsed.TotalSeconds; $w.Restart()
+              pwsh -NoProfile -File build.ps1 -NoTest -NoUpdateCheck | Out-Host
+              if ($LASTEXITCODE) { throw 'publish' }
+              '{0}: build {1:0} publish {2:0} size {3}' -f $kind, $b, $w.Elapsed.TotalSeconds, (Get-Item GlitchPipe.exe).Length
+          }
+          Write-Host "::notice title=measure::$($said -join ' | ') | $cpu"
