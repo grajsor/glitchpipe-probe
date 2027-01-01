@@ -1,0 +1,107 @@
+windows: Microsoft Windows Server 2025 Datacenter 10.0.26100
+processor: AMD EPYC 7763 64-Core Processor
+remote desktop refused (1 is yes): 0
+rules from a policy: 
+    HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
+        KeepAliveEnable    REG_DWORD    0x1
+        KeepAliveInterval    REG_DWORD    0x1
+    
+    HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\Client
+        fEnableUsbBlockDeviceBySetupClass    REG_DWORD    0x1
+        fEnableUsbNoAckIsochWriteToDevice    REG_DWORD    0x50
+        fEnableUsbSelectDeviceByInterface    REG_DWORD    0x1
+    
+    HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\Client\UsbBlockDeviceBySetupClasses
+        1000    REG_SZ    {3376f4ce-ff8d-40a2-a80f-bb4359d1415c}
+    
+    HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services\Client\UsbSelectDeviceByInterfaces
+        1000    REG_SZ    {6bdd1fc6-810f-11d0-bec7-08002be2092f}
+service: 
+    Status    : Running
+    StartType : Manual
+server role for more sessions: Available
+port 3389: remote desktop, network level authentication
+firewall: 
+    Name    Enabled DefaultInboundAction
+    ----    ------- --------------------
+    Domain     True                Block
+    Private    True                Block
+    Public     True                Block
+firewall, remote desktop: 
+    Name                          Enabled Direction Action
+    ----                          ------- --------- ------
+    RemoteDesktop-Shadow-In-TCP      True   Inbound  Allow
+    RemoteDesktop-UserMode-In-TCP    True   Inbound  Allow
+    RemoteDesktop-UserMode-In-UDP    True   Inbound  Allow
+sessions: 
+    SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+     services                                            0  Disc                        
+    >console                   runneradmin               2  Active                      
+     31c5ce94259d4006a9e4                            65536  Listen                      
+     rdp-tcp                                         65537  Listen
+port 3389 at 127.0.0.1: remote desktop, network level authentication
+port 3389 at 127.0.0.2: remote desktop, network level authentication
+port 3389 at runnervm8z2it: remote desktop, network level authentication
+sessions: 
+    SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+     services                                            0  Disc                        
+    >console                   runneradmin               2  Active                      
+     31c5ce94259d4006a9e4                            65536  Listen                      
+     rdp-tcp                                         65537  Listen
+first use of the account: ok, its folder is there: True
+code: d130f0ecac92c7569e38c6e38a71b6fb452a92e1 2027-01-01T01:51:30+01:00
+sshnet: ok in 63 s
+build: ok in 74 s
+publish: ok in 25 s
+screen: 1920 x 1080 (Windows answered 0, 0 is yes)
+minimized: WindowsTerminal
+pointer parked: True
+
+first-1: 1 of 1 tests passed, 20 s
+  Passed 00:00:17.2 Connects_logs_on_and_resizes_in_place
+sessions: 
+    SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+     services                                            0  Disc                        
+                               rdptest                   1  Disc                        
+    >console                   runneradmin               2  Active                      
+     31c5ce94259d4006a9e4                            65536  Listen                      
+     rdp-tcp                                         65537  Listen
+the address that does: 127.0.0.1
+
+all: 15 of 15 tests passed, 177 s
+  Passed 00:00:06.9 The_full_screen_hotkey_asks_the_app
+  Passed 00:00:04.7 A_domain_user_finds_its_saved_password
+  Passed 00:00:18.3 Ending_the_session_from_inside_closes_the_tab ("logoff",12,"you signed out of the remote session")
+  Passed 00:00:06.7 Connects_logs_on_and_resizes_in_place
+  Passed 00:00:27.0 A_resize_by_reconnecting_lands_at_the_new_size
+  Passed 00:00:08.2 Switching_to_an_rdp_tab_gives_the_remote_desktop_the_keyboard
+  Passed 00:00:17.2 A_short_drop_reconnects_and_resizes_again
+  Passed 00:00:05.3 A_dialog_password_is_saved_after_the_logon_completes
+  Passed 00:00:06.5 Cancelling_a_reconnect_closes_the_tab
+  Passed 00:00:32.5 A_long_drop_ends_the_tab_failed
+  Passed 00:00:04.8 A_resize_while_connecting_waits_for_the_logon
+  Passed 00:00:02.9 unknown user
+  Passed 00:00:02.8 wrong password
+  Passed 00:00:10.5 Full_screen_resizes_the_remote_desktop_to_the_monitor
+  Passed 00:00:18.9 Ending_the_session_from_inside_closes_the_tab ("tsdiscon",11,"the remote session was disconnected from inside it")
+picture: 1920 x 1080, in after-all.png
+sessions at the end: 
+    SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+     services                                            0  Disc                        
+    >console                   runneradmin               2  Active                      
+                               rdptest                   3  Disc                        
+     31c5ce94259d4006a9e4                            65536  Listen                      
+     rdp-tcp                                         65537  Listen
+events, LocalSessionManager: 5 x 21, 5 x 22, 3 x 23, 17 x 24, 15 x 25, 13 x 32, 63 x 34, 1 x 39, 36 x 40, 5 x 41, 5 x 42, 12 x 54, 16 x 59
+events, RemoteConnectionManager: 12 x 1136, 2 x 1143, 17 x 1149, 40 x 20523, 12 x 20524, 22 x 258, 39 x 261, 115 x 263
+refused logons: 1 x 0xC0000064, 9 x 0xC000006A
+
+steps:
+  look: success
+  remote: success
+  user: success
+  build: success
+  desktop: success
+  first: success
+  tests: success
+  events: success

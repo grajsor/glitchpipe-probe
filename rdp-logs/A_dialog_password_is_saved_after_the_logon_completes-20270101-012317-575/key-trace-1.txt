@@ -1,0 +1,75 @@
+2027-01-01T01:23:17.8408723+00:00 startup phase=on-startup ms=241
+2027-01-01T01:23:17.9106657+00:00 startup phase=before-window ms=311
+2027-01-01T01:23:18.0982053+00:00 startup phase=xaml-done ms=498
+2027-01-01T01:23:18.1617764+00:00 startup phase=window-built ms=562
+2027-01-01T01:23:18.1764455+00:00 startup phase=show-called ms=576
+2027-01-01T01:23:18.3061320+00:00 startup phase=loaded ms=706
+2027-01-01T01:23:18.3663444+00:00 startup phase=show-returned ms=766
+2027-01-01T01:23:18.3941747+00:00 stall priority=Input waited=356 from=MainWindow.InitializeComponent
+2027-01-01T01:23:18.3978988+00:00 startup phase=window-shown ms=798
+2027-01-01T01:23:18.4539302+00:00 startup phase=crash-notice-done ms=854
+2027-01-01T01:23:18.4543158+00:00 startup phase=questions-waited ms=854
+2027-01-01T01:23:18.4800148+00:00 drawer-place Window desired=Infinity group=0,0,1276,796 bounds=0,0,300,796
+2027-01-01T01:23:18.5343794+00:00 startup phase=startup-tabs-done ms=934
+2027-01-01T01:23:18.5393839+00:00 stall priority=Input waited=213 from=MainWindow.<.ctor>b__574_15
+2027-01-01T01:23:18.5421116+00:00 stall priority=Input waited=201 from=App.OnStartup
+2027-01-01T01:23:18.5643423+00:00 stall priority=Background waited=209 from=App.OnStartup
+2027-01-01T01:23:18.5710544+00:00 stall priority=ContextIdle waited=583 from=MainWindow.InitializeComponent
+2027-01-01T01:23:18.5736307+00:00 stall priority=ContextIdle waited=572 from=MainWindow.InitializeComponent
+2027-01-01T01:23:18.5745999+00:00 stall priority=ContextIdle waited=347 from=MainWindow.BuildStrip
+2027-01-01T01:23:18.6373488+00:00 startup phase=jumplist-done ms=1037
+2027-01-01T01:23:18.6374844+00:00 startup phase=first-idle ms=1038
+2027-01-01T01:23:18.9096159+00:00 ui-load uia-calls=2785 uia-ms=51 ui-ms=295 gen2=0
+key=0x5D hwnd=0x50044 time=887531
+2027-01-01T01:23:19.4481971+00:00 stall priority=Input waited=336 from=App.Main
+2027-01-01T01:23:19.4485554+00:00 stall priority=Input waited=334 from=App.Main
+2027-01-01T01:23:19.4487678+00:00 stall priority=Input waited=332 from=App.Main
+2027-01-01T01:23:19.4489314+00:00 stall priority=Input waited=332 from=App.Main
+2027-01-01T01:23:19.4491851+00:00 stall priority=Inactive waited=333 from=App.Main
+2027-01-01T01:23:19.4535973+00:00 stall priority=Inactive waited=326 from=Overlay.Close
+2027-01-01T01:23:19.4616689+00:00 stall priority=Background waited=347 from=App.Main
+2027-01-01T01:23:19.4640494+00:00 stall priority=ContextIdle waited=352 from=App.Main
+2027-01-01T01:23:19.4644443+00:00 stall priority=ContextIdle waited=341 from=App.Main
+2027-01-01T01:23:19.4646045+00:00 stall priority=ContextIdle waited=306 from=SessionView.InitializeComponent
+2027-01-01T01:23:19.9166271+00:00 ui-load uia-calls=1400 uia-ms=55 ui-ms=432 gen2=0
+2027-01-01T01:23:20.2463826+00:00 stall priority=Input waited=641 from=ModalDialog.CloseForm
+2027-01-01T01:23:20.2466595+00:00 stall priority=Input waited=641 from=ModalDialog.CloseForm
+2027-01-01T01:23:20.2487633+00:00 stall priority=Input waited=632 from=MainWindow.<.ctor>b__574_15
+2027-01-01T01:23:20.2493409+00:00 stall priority=Input waited=630 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2496483+00:00 stall priority=Input waited=623 from=MainWindow.<.ctor>b__574_15
+2027-01-01T01:23:20.2531702+00:00 stall priority=Background waited=660 from=App.Main
+2027-01-01T01:23:20.2533276+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2537797+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2542691+00:00 stall priority=Background waited=649 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2547026+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2549065+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2553145+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2558043+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2562758+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2567013+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2568635+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2571639+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2574956+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2576966+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2579010+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2581162+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2584696+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2587809+00:00 stall priority=Background waited=647 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2589389+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2590774+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2592249+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2593927+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2597842+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2602163+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2603542+00:00 stall priority=Background waited=645 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2613301+00:00 stall priority=Background waited=644 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2614906+00:00 stall priority=Background waited=644 from=ModalDialog.ReleaseOwner
+2027-01-01T01:23:20.2616665+00:00 stall priority=ContextIdle waited=668 from=App.Main
+2027-01-01T01:23:20.9133235+00:00 ui-load uia-calls=4429 uia-ms=89 ui-ms=803 gen2=0
+2027-01-01T01:23:21.9496615+00:00 stall priority=Input waited=209 from=SessionView.ShowPhase
+2027-01-01T01:23:21.9782720+00:00 stall priority=Inactive waited=209 from=App.Main
+2027-01-01T01:23:21.9790140+00:00 stall priority=Background waited=238 from=SessionView.RefreshFormButtons
+2027-01-01T01:23:21.9793442+00:00 stall priority=Background waited=236 from=SessionView.RefreshFormButtons
+2027-01-01T01:23:21.9796802+00:00 stall priority=Background waited=217 from=RdpView.FocusDesktop
+2027-01-01T01:23:21.9798384+00:00 stall priority=ContextIdle waited=213 from=App.Main
+2027-01-01T01:23:22.3539996+00:00 ui-load uia-calls=2764 uia-ms=49 ui-ms=300 gen2=0
